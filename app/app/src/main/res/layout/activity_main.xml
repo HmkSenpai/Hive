@@ -1,25 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+    android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:clipChildren="false">
     <FrameLayout android:id="@+id/container" android:layout_width="match_parent"
         android:layout_height="0dp" android:layout_weight="1" />
-    <LinearLayout android:id="@+id/bottomNav" android:orientation="horizontal"
-        android:layout_width="match_parent" android:layout_height="66dp"
-        android:background="@color/nav" android:gravity="center_vertical" android:weightSum="3">
-        <Button android:id="@+id/navDiscussions" android:layout_width="0dp" android:layout_height="match_parent"
-            android:layout_weight="1" android:minWidth="0dp" android:paddingTop="6dp"
-            android:background="@android:color/transparent" android:stateListAnimator="@null"
-            android:drawableTop="@drawable/ic_chat" android:drawablePadding="4dp"
-            android:text="@string/nav_discussions" android:textColor="@color/white" android:textSize="10sp" />
-        <Button android:id="@+id/navActualites" android:layout_width="0dp" android:layout_height="match_parent"
-            android:layout_weight="1" android:minWidth="0dp" android:paddingTop="6dp"
-            android:background="@android:color/transparent" android:stateListAnimator="@null"
-            android:drawableTop="@drawable/ic_doc" android:drawablePadding="2dp"
-            android:text="@string/nav_actualites" android:textColor="@color/white" android:textSize="10sp" />
-        <Button android:id="@+id/navCommerce" android:layout_width="0dp" android:layout_height="match_parent"
-            android:layout_weight="1" android:minWidth="0dp" android:paddingTop="6dp"
-            android:background="@android:color/transparent" android:stateListAnimator="@null"
-            android:drawableTop="@drawable/ic_shop" android:drawablePadding="4dp"
-            android:text="@string/nav_commerce" android:textColor="@color/white" android:textSize="10sp" />
-    </LinearLayout>
+    <FrameLayout android:id="@+id/bottomNav" android:layout_width="match_parent"
+        android:layout_height="70dp" android:background="@color/nav" android:clipChildren="false">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:weightSum="3" android:gravity="bottom">
+            <TextView android:id="@+id/navDiscussions" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1"
+                android:drawableTop="@drawable/ic_chat" android:drawablePadding="2dp"
+                android:gravity="center_horizontal|bottom" android:paddingBottom="8dp"
+                android:text="@string/nav_discussions" android:textColor="@color/white"
+                android:textSize="10sp" android:clickable="true" android:focusable="true" />
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1">
+                <ImageView android:layout_width="86dp" android:layout_height="94dp"
+                    android:layout_gravity="center_horizontal|top" android:layout_marginTop="-47dp"
+                    android:src="@drawable/bg_nav_hex" android:contentDescription="@null" />
+                <TextView android:id="@+id/navActualites" android:layout_width="match_parent"
+                    android:layout_height="match_parent" android:drawableTop="@drawable/ic_doc_dark"
+                    android:drawablePadding="2dp" android:gravity="center_horizontal|bottom"
+                    android:paddingBottom="6dp" android:text="@string/nav_actualites"
+                    android:textColor="@color/white" android:textSize="10sp"
+                    android:clickable="true" android:focusable="true" />
+            </FrameLayout>
+            <TextView android:id="@+id/navCommerce" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1"
+                android:drawableTop="@drawable/ic_shop" android:drawablePadding="2dp"
+                android:gravity="center_horizontal|bottom" android:paddingBottom="8dp"
+                android:text="@string/nav_commerce" android:textColor="@color/white"
+                android:textSize="10sp" android:clickable="true" android:focusable="true" />
+        </LinearLayout>
+    </FrameLayout>
 </LinearLayout>

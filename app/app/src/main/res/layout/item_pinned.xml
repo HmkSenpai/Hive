@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical" android:layout_width="300dp" android:layout_height="185dp"
+    android:orientation="vertical" android:layout_width="325dp" android:layout_height="185dp"
     android:background="@drawable/bg_pinned_card" android:padding="16dp">
     <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:gravity="center_vertical">
-        <TextView android:id="@+id/pinnedTag" android:layout_width="wrap_content" android:layout_height="20dp"
-            android:background="@drawable/bg_tag" android:gravity="center" android:paddingHorizontal="6dp"
-            android:text="@string/feed_filter_school" android:textColor="@color/ink" android:textSize="10sp" />
+        android:layout_height="20dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/pinnedTag" android:layout_width="86dp" android:layout_height="20dp"
+            android:background="@drawable/bg_tag" android:gravity="center"
+            android:text="@string/feed_filter_school" android:textColor="@color/ink" android:textSize="12sp" />
         <TextView android:id="@+id/pinnedTime" android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:gravity="end" android:textColor="@color/white"
-            android:textSize="11sp" />
+            android:textSize="12sp" />
     </LinearLayout>
     <TextView android:id="@+id/pinnedTitle" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginTop="10dp"
-        android:textColor="@color/white" android:textSize="24sp" android:maxLines="2" />
+        android:textColor="@color/white" android:textSize="30sp" android:maxLines="1" />
     <TextView android:id="@+id/pinnedBody" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="8dp" android:maxLines="3"
-        android:textColor="@color/soft_gray" android:textSize="12sp" />
+        android:layout_height="wrap_content" android:layout_marginTop="8dp" android:maxLines="2"
+        android:textColor="@color/soft_gray" android:textSize="13sp" />
     <TextView android:id="@+id/pinnedLink" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="end"
-        android:text="@string/feed_view_announcement" android:textColor="@color/amber" android:textSize="12sp"
-        android:clickable="true" android:focusable="true" />
+        android:text="@string/feed_view_announcement" android:textColor="@color/amber"
+        android:textSize="13sp" android:clickable="true" android:focusable="true" />
 </LinearLayout>

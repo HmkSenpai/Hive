@@ -11,4 +11,5 @@
     <color name="soft_gray">#FFC0C0C0</color>
     <color name="field_border">#FFC1C1C1</color>
     <color name="nav">#FF080808</color>
+    <color name="hint">#FF706D61</color>
 </resources>
