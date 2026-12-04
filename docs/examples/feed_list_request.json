@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "type": "FEED_LIST",
+  "id": "c-feed-1",
+  "payload": {
+    "beforeId": null,
+    "limit": 20,
+    "source": "ALL"
+  }
+}

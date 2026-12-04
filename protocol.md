@@ -170,6 +170,8 @@ Les groupes `ROOM` ne sont ni créés ni quittés par l'utilisateur : le serveur
 
 `FEED_PUBLISH` et `FEED_DELETE` : rôles `COUNCIL`, `ADMIN`, `SUPERADMIN` uniquement.
 
+**Plafond des annonces épinglées** : une réponse `FEED_LIST` contient au maximum 5 publications avec `pinned: true`. L'app affiche ces cartes dans le carrousel « Épinglé » de l'accueil. Les publications épinglées au-delà du plafond sont renvoyées dans les pages suivantes (`beforeId`), sans changer la valeur de `pinned`. Ce plafond est appliqué par le serveur pour que tous les clients affichent le même nombre de cartes.
+
 ### 5.5 Fichiers et vocaux
 
 **Envoi**
@@ -262,3 +264,4 @@ Pour que l'app et le serveur avancent en parallèle :
 | Version | Date | Changement |
 |---|---|---|
 | 1 (brouillon) | 2026-11-28 | Première version |
+| 1 (brouillon) | 2026-12-04 | Plafond de 5 publications épinglées par réponse `FEED_LIST` |

@@ -1,0 +1,95 @@
+{
+  "v": 1,
+  "type": "FEED_LIST",
+  "replyTo": "c-feed-1",
+  "ok": true,
+  "payload": {
+    "posts": [
+      {
+        "id": 55,
+        "source": "INTERNAL",
+        "title": "Sortie scolaire",
+        "body": "Rendez-vous à 8 h devant le portail principal. Pensez à votre carte et à l'autorisation signée.",
+        "authorId": 2,
+        "authorLabel": "Administration",
+        "target": { "scope": "ALL" },
+        "pinned": true,
+        "urgent": false,
+        "publishedAt": 1767225600000,
+        "url": null,
+        "attachments": []
+      },
+      {
+        "id": 54,
+        "source": "INTERNAL",
+        "title": "Réunion des délégués",
+        "body": "Ordre du jour affiché au tableau d'entrée.",
+        "authorId": 3,
+        "authorLabel": "Conseil des étudiants",
+        "target": { "scope": "ALL" },
+        "pinned": true,
+        "urgent": false,
+        "publishedAt": 1767140000000,
+        "url": null,
+        "attachments": []
+      },
+      {
+        "id": 53,
+        "source": "INTERNAL",
+        "title": "Emprunt de manuels",
+        "body": "Le secrétariat distribue les manuels cette semaine.",
+        "authorId": 2,
+        "authorLabel": "Administration",
+        "target": { "scope": "ALL" },
+        "pinned": true,
+        "urgent": false,
+        "publishedAt": 1767050000000,
+        "url": null,
+        "attachments": []
+      },
+      {
+        "id": 52,
+        "source": "INTERNAL",
+        "title": "Atelier réseaux",
+        "body": "Salle B2, mercredi à 10 h.",
+        "authorId": 3,
+        "authorLabel": "Conseil des étudiants",
+        "target": { "scope": "FILIERE", "id": 4 },
+        "pinned": true,
+        "urgent": false,
+        "publishedAt": 1766960000000,
+        "url": null,
+        "attachments": []
+      },
+      {
+        "id": 51,
+        "source": "INTERNAL",
+        "title": "Vote des délégués",
+        "body": "Le scrutin est ouvert jusqu'à vendredi.",
+        "authorId": 3,
+        "authorLabel": "Conseil des étudiants",
+        "target": { "scope": "SALLE", "id": 12 },
+        "pinned": true,
+        "urgent": false,
+        "publishedAt": 1766870000000,
+        "url": null,
+        "attachments": []
+      },
+      {
+        "id": 50,
+        "source": "SCHOOL_SITE",
+        "title": "Inscriptions au concours d'excellence ouvertes",
+        "body": "Candidatures reçues jusqu'au 30 novembre, avec le bulletin du 1er semestre.",
+        "authorId": 0,
+        "authorLabel": "Site de l'école",
+        "target": { "scope": "ALL" },
+        "pinned": false,
+        "urgent": false,
+        "publishedAt": 1766780000000,
+        "url": "https://ecole.example/actualites/concours",
+        "attachments": []
+      }
+    ],
+    "hasMore": true
+  }
+}
