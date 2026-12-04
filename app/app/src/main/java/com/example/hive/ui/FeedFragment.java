@@ -1,0 +1,158 @@
+package com.example.hive.ui;
+
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import com.example.hive.R;
+import com.example.hive.data.FakeFeedRepository;
+import com.example.hive.data.FeedRepository;
+import com.example.hive.model.FeedPost;
+import com.example.hive.util.RelativeTime;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/** Écran 6 : fil d'actualités avec carrousel épinglé (5 cartes maximum). */
+public final class FeedFragment extends Fragment {
+
+    private static final int FILTER_ALL = 0;
+    private static final int FILTER_SCHOOL = 1;
+    private static final int FILTER_ROOM = 2;
+
+    private FeedRepository repository;
+    private List<FeedPost> posts;
+    private LinearLayout pinnedList;
+    private LinearLayout announcementList;
+    private EditText search;
+    private Button chipAll;
+    private Button chipSchool;
+    private Button chipRoom;
+    private int filter = FILTER_ALL;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_feed, container, false);
+
+        repository = new FakeFeedRepository();
+        posts = repository.getPosts();
+        pinnedList = view.findViewById(R.id.pinnedList);
+        announcementList = view.findViewById(R.id.announcementList);
+        search = view.findViewById(R.id.feedSearch);
+        chipAll = view.findViewById(R.id.chipAll);
+        chipSchool = view.findViewById(R.id.chipSchool);
+        chipRoom = view.findViewById(R.id.chipRoom);
+
+        renderPinned();
+        renderAnnouncements();
+        updateChips();
+
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
+            @Override public void afterTextChanged(Editable s) { renderAnnouncements(); }
+        });
+
+        chipAll.setOnClickListener(v -> selectFilter(FILTER_ALL));
+        chipSchool.setOnClickListener(v -> selectFilter(FILTER_SCHOOL));
+        chipRoom.setOnClickListener(v -> selectFilter(FILTER_ROOM));
+
+        View.OnClickListener soon = v -> Toast.makeText(requireContext(), R.string.feed_soon,
+                Toast.LENGTH_SHORT).show();
+        view.findViewById(R.id.seeAllPinned).setOnClickListener(soon);
+        view.findViewById(R.id.seeAllAnnouncements).setOnClickListener(soon);
+        return view;
+    }
+
+    private void selectFilter(int value) {
+        filter = value;
+        updateChips();
+        renderAnnouncements();
+    }
+
+    private void updateChips() {
+        chipAll.setBackgroundResource(filter == FILTER_ALL
+                ? R.drawable.bg_chip_on : R.drawable.bg_chip_off);
+        chipSchool.setBackgroundResource(filter == FILTER_SCHOOL
+                ? R.drawable.bg_chip_on : R.drawable.bg_chip_off);
+        chipRoom.setBackgroundResource(filter == FILTER_ROOM
+                ? R.drawable.bg_chip_on : R.drawable.bg_chip_off);
+    }
+
+    private void renderPinned() {
+        pinnedList.removeAllViews();
+        for (FeedPost post : repository.getPinnedPosts()) {
+            View card = LayoutInflater.from(requireContext()).inflate(
+                    R.layout.item_pinned, pinnedList, false);
+            ((TextView) card.findViewById(R.id.pinnedTag)).setText(
+                    post.getScope() == FeedPost.Scope.ALL
+                            ? R.string.feed_filter_school : R.string.feed_filter_room);
+            ((TextView) card.findViewById(R.id.pinnedTime)).setText(
+                    RelativeTime.format(post.getPublishedAt()));
+            ((TextView) card.findViewById(R.id.pinnedTitle)).setText(post.getTitle());
+            ((TextView) card.findViewById(R.id.pinnedBody)).setText(post.getBody());
+            card.findViewById(R.id.pinnedLink).setOnClickListener(v -> Toast.makeText(
+                    requireContext(), R.string.feed_soon, Toast.LENGTH_SHORT).show());
+            pinnedList.addView(card);
+        }
+    }
+
+    private void renderAnnouncements() {
+        announcementList.removeAllViews();
+        String query = search.getText().toString().trim().toLowerCase(Locale.FRENCH);
+        List<FeedPost> shown = new ArrayList<>();
+        for (FeedPost post : posts) {
+            if (post.isPinned()) {
+                continue;
+            }
+            if (filter == FILTER_SCHOOL && post.getScope() != FeedPost.Scope.ALL) {
+                continue;
+            }
+            if (filter == FILTER_ROOM && post.getScope() != FeedPost.Scope.SALLE) {
+                continue;
+            }
+            if (!query.isEmpty() && !post.getTitle().toLowerCase(Locale.FRENCH).contains(query)
+                    && !post.getBody().toLowerCase(Locale.FRENCH).contains(query)) {
+                continue;
+            }
+            shown.add(post);
+        }
+
+        if (shown.isEmpty()) {
+            TextView empty = new TextView(requireContext());
+            empty.setText(R.string.feed_empty);
+            empty.setTextColor(getResources().getColor(R.color.muted));
+            empty.setPadding(0, 24, 0, 24);
+            announcementList.addView(empty);
+            return;
+        }
+
+        for (FeedPost post : shown) {
+            View row = LayoutInflater.from(requireContext()).inflate(
+                    R.layout.item_announcement, announcementList, false);
+            ((TextView) row.findViewById(R.id.annWho)).setText(post.getAuthorLabel());
+            ((TextView) row.findViewById(R.id.annTime)).setText(
+                    RelativeTime.format(post.getPublishedAt()));
+            ((TextView) row.findViewById(R.id.annTitle)).setText(post.getTitle());
+            ((TextView) row.findViewById(R.id.annBody)).setText(post.getBody());
+            row.findViewById(R.id.annLink).setOnClickListener(v -> Toast.makeText(
+                    requireContext(), R.string.feed_soon, Toast.LENGTH_SHORT).show());
+            announcementList.addView(row);
+        }
+    }
+}

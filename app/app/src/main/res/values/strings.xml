@@ -1,9 +1,26 @@
 <resources>
     <string name="app_name">Hive</string>
-    <string name="test_title">Hive</string>
-    <string name="test_subtitle">Interface de test</string>
-    <string name="test_count">%1$d</string>
-    <string name="test_count_initial">0</string>
-    <string name="test_increment">Incrémenter</string>
-    <string name="test_reset">Réinitialiser</string>
+
+    <!-- Écran d'accueil : fil -->
+    <string name="feed_server_ip">192.168.1.10</string>
+    <string name="feed_user">Hinmaka Nyeyambe</string>
+    <string name="feed_class">ITT3-IR</string>
+    <string name="feed_pinned">Épinglé</string>
+    <string name="feed_announcements">Annonces</string>
+    <string name="feed_see_all">Tout voir</string>
+    <string name="feed_view_announcement">Voir l\'annonce</string>
+    <string name="feed_search_hint">Rechercher une information…</string>
+    <string name="feed_filter_all">Tous</string>
+    <string name="feed_filter_school">Toute l\'école</string>
+    <string name="feed_filter_room">Ma salle</string>
+    <string name="feed_empty">Aucune annonce ne correspond à ce filtre.</string>
+    <string name="feed_carousel">« Épinglé » : au maximum 5 annonces</string>
+
+    <!-- Navigation -->
+    <string name="nav_discussions">Discussions</string>
+    <string name="nav_actualites">Actualités</string>
+    <string name="nav_commerce">Commerce</string>
+    <string name="nav_unread">3</string>
+    <string name="feed_soon">Cette fonctionnalité arrive prochainement.</string>
+    <string name="nav_soon">%1$s — écran en préparation</string>
 </resources>

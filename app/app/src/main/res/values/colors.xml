@@ -2,4 +2,13 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="amber">#FFFFB000</color>
+    <color name="yellow">#FFFFBD12</color>
+    <color name="cream">#FFFFEBB8</color>
+    <color name="ink">#FF201E18</color>
+    <color name="muted">#FF757575</color>
+    <color name="light_gray">#FFDFDFDF</color>
+    <color name="soft_gray">#FFC0C0C0</color>
+    <color name="field_border">#FFC1C1C1</color>
+    <color name="nav">#FF080808</color>
 </resources>

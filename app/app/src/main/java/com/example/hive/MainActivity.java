@@ -1,44 +1,32 @@
 package com.example.hive;
 
 import android.os.Bundle;
-import android.widget.TextView;
 
-import com.google.android.material.button.MaterialButton;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
 
+import com.example.hive.ui.FeedFragment;
+import com.example.hive.ui.PlaceholderFragment;
+
+/** Hôte des trois onglets : Actualités, Discussions, Commerce. */
 public class MainActivity extends AppCompatActivity {
-
-    private int count = 0;
-    private TextView countText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
-        countText = findViewById(R.id.countText);
-        MaterialButton incrementButton = findViewById(R.id.incrementButton);
-        MaterialButton resetButton = findViewById(R.id.resetButton);
+        show(new FeedFragment());
+        findViewById(R.id.navActualites).setOnClickListener(v -> show(new FeedFragment()));
+        findViewById(R.id.navDiscussions).setOnClickListener(v -> show(
+                PlaceholderFragment.newInstance(getString(R.string.nav_discussions))));
+        findViewById(R.id.navCommerce).setOnClickListener(v -> show(
+                PlaceholderFragment.newInstance(getString(R.string.nav_commerce))));
+    }
 
-        incrementButton.setOnClickListener(v -> {
-            count++;
-            countText.setText(getString(R.string.test_count, count));
-        });
-
-        resetButton.setOnClickListener(v -> {
-            count = 0;
-            countText.setText(getString(R.string.test_count, count));
-        });
+    private void show(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.container, fragment)
+                .commit();
     }
 }
