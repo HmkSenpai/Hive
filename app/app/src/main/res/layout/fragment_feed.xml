@@ -1,93 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
-    <LinearLayout android:orientation="vertical" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:background="@color/white">
-        <FrameLayout android:layout_width="match_parent" android:layout_height="65dp"
-            android:background="@drawable/bg_header">
-            <TextView android:layout_width="wrap_content" android:layout_height="15dp"
-                android:layout_gravity="start|center_vertical" android:layout_marginStart="30dp"
-                android:background="@drawable/bg_ip_pill" android:gravity="center"
-                android:paddingHorizontal="9dp" android:text="@string/feed_server_ip"
-                android:textColor="@color/ink" android:textSize="10sp" />
-            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content"
-                android:layout_height="wrap_content" android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="52dp" android:gravity="end">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="@string/feed_user" android:textColor="@color/ink" android:textSize="16sp" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="@string/feed_class" android:textColor="@color/white" android:textSize="12sp" />
-            </LinearLayout>
-            <ImageView android:layout_width="33dp" android:layout_height="33dp"
-                android:layout_gravity="end|center_vertical" android:layout_marginEnd="16dp"
-                android:src="@drawable/ic_user" android:contentDescription="@null" />
-        </FrameLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:background="@color/white">
 
-        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
-            android:layout_height="43dp" android:gravity="center_vertical"
-            android:paddingStart="24dp" android:paddingEnd="24dp">
-            <ImageView android:layout_width="24dp" android:layout_height="23dp"
-                android:src="@drawable/ic_pin" android:contentDescription="@null" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="65dp"
+        android:background="@drawable/bg_header">
+        <TextView android:layout_width="wrap_content" android:layout_height="15dp"
+            android:layout_gravity="start|center_vertical" android:layout_marginStart="30dp"
+            android:background="@drawable/bg_ip_pill" android:gravity="center"
+            android:paddingHorizontal="9dp" android:text="@string/feed_server_ip"
+            android:textColor="@color/ink" android:textSize="10sp" />
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="52dp" android:gravity="end">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginStart="10dp" android:text="@string/feed_pinned"
-                android:textColor="@color/ink" android:textSize="20sp" />
-            <TextView android:id="@+id/seeAllPinned" android:layout_width="0dp"
-                android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end"
-                android:text="@string/feed_see_all" android:textColor="@color/amber"
-                android:textSize="14sp" android:clickable="true" android:focusable="true" />
-        </LinearLayout>
-
-        <FrameLayout android:id="@+id/pinnedStack" android:layout_width="match_parent"
-            android:layout_height="200dp">
-            <View android:layout_width="312dp" android:layout_height="168dp"
-                android:layout_gravity="start|top" android:layout_marginStart="22dp"
-                android:layout_marginTop="8dp" android:background="@drawable/bg_stack_grey" />
-            <View android:layout_width="312dp" android:layout_height="168dp"
-                android:layout_gravity="start|top" android:layout_marginStart="73dp"
-                android:layout_marginTop="8dp" android:background="@drawable/bg_stack_grey" />
-            <include layout="@layout/item_pinned" android:id="@+id/pinnedCard"
-                android:layout_width="325dp" android:layout_height="185dp"
-                android:layout_gravity="start|top" android:layout_marginStart="43dp" />
-        </FrameLayout>
-        <LinearLayout android:id="@+id/pinnedDots" android:orientation="horizontal"
-            android:layout_width="match_parent" android:layout_height="7dp"
-            android:gravity="center_horizontal" android:layout_marginTop="6dp" />
-
-        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
-            android:layout_height="43dp" android:gravity="center_vertical"
-            android:paddingStart="24dp" android:paddingEnd="24dp">
+                android:text="@string/feed_user" android:textColor="@color/ink" android:textSize="16sp" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/feed_announcements" android:textColor="@color/ink"
-                android:textSize="20sp" />
-            <TextView android:id="@+id/seeAllAnnouncements" android:layout_width="0dp"
-                android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end"
-                android:text="@string/feed_see_all" android:textColor="@color/amber"
-                android:textSize="14sp" android:clickable="true" android:focusable="true" />
+                android:text="@string/feed_class" android:textColor="@color/white" android:textSize="12sp" />
         </LinearLayout>
-        <EditText android:id="@+id/feedSearch" android:layout_width="354dp"
-            android:layout_height="44dp" android:layout_gravity="center_horizontal"
-            android:background="@drawable/bg_search" android:hint="@string/feed_search_hint"
-            android:paddingStart="44dp" android:paddingEnd="22dp" android:singleLine="true"
-            android:textColor="@color/ink" android:textColorHint="@color/hint" android:textSize="12sp" />
-        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
-            android:layout_height="20dp" android:layout_marginTop="10dp" android:gravity="center">
-            <TextView android:id="@+id/chipAll" android:layout_width="68dp" android:layout_height="20dp"
-                android:background="@drawable/bg_chip_on" android:gravity="center"
-                android:text="@string/feed_filter_all" android:textColor="@color/ink"
-                android:textSize="12sp" android:clickable="true" android:focusable="true" />
-            <TextView android:id="@+id/chipSchool" android:layout_width="96dp" android:layout_height="20dp"
-                android:layout_marginStart="9dp" android:background="@drawable/bg_chip_off"
-                android:gravity="center" android:text="@string/feed_filter_school"
-                android:textColor="@color/ink" android:textSize="12sp"
-                android:clickable="true" android:focusable="true" />
-            <TextView android:id="@+id/chipRoom" android:layout_width="96dp" android:layout_height="20dp"
-                android:layout_marginStart="9dp" android:background="@drawable/bg_chip_off"
-                android:gravity="center" android:text="@string/feed_filter_room"
-                android:textColor="@color/ink" android:textSize="12sp"
-                android:clickable="true" android:focusable="true" />
-        </LinearLayout>
+        <ImageView android:layout_width="33dp" android:layout_height="33dp"
+            android:layout_gravity="end|center_vertical" android:layout_marginEnd="16dp"
+            android:src="@drawable/ic_user" android:contentDescription="@null" />
+    </FrameLayout>
+
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
+        android:layout_height="43dp" android:gravity="center_vertical"
+        android:paddingStart="24dp" android:paddingEnd="24dp">
+        <ImageView android:layout_width="24dp" android:layout_height="23dp"
+            android:src="@drawable/ic_pin" android:contentDescription="@null" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="10dp" android:text="@string/feed_pinned"
+            android:textColor="@color/ink" android:textSize="20sp" />
+        <TextView android:id="@+id/seeAllPinned" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end"
+            android:text="@string/feed_see_all" android:textColor="@color/amber"
+            android:textSize="14sp" android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+
+    <FrameLayout android:id="@+id/pinnedStack" android:layout_width="match_parent"
+        android:layout_height="185dp">
+        <View android:layout_width="312dp" android:layout_height="168dp"
+            android:layout_gravity="start|top" android:layout_marginStart="22dp"
+            android:layout_marginTop="8dp" android:background="@drawable/bg_stack_grey" />
+        <View android:layout_width="312dp" android:layout_height="168dp"
+            android:layout_gravity="start|top" android:layout_marginStart="73dp"
+            android:layout_marginTop="8dp" android:background="@drawable/bg_stack_grey" />
+        <include layout="@layout/item_pinned" android:id="@+id/pinnedCard"
+            android:layout_width="325dp" android:layout_height="185dp"
+            android:layout_gravity="start|top" android:layout_marginStart="43dp" />
+    </FrameLayout>
+
+    <LinearLayout android:id="@+id/pinnedDots" android:orientation="horizontal"
+        android:layout_width="match_parent" android:layout_height="7dp"
+        android:gravity="center_horizontal" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
+
+    <!-- En-tête des annonces : reste fixe pendant le défilement de la liste. -->
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
+        android:layout_height="38dp" android:gravity="center_vertical"
+        android:paddingStart="24dp" android:paddingEnd="24dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/feed_announcements" android:textColor="@color/ink"
+            android:textSize="20sp" />
+        <TextView android:id="@+id/seeAllAnnouncements" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end"
+            android:text="@string/feed_see_all" android:textColor="@color/amber"
+            android:textSize="14sp" android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+
+    <EditText android:id="@+id/feedSearch" android:layout_width="354dp"
+        android:layout_height="44dp" android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_search" android:hint="@string/feed_search_hint"
+        android:drawableStart="@drawable/ic_search" android:drawableEnd="@drawable/ic_adjust"
+        android:drawablePadding="12dp" android:paddingStart="14dp" android:paddingEnd="14dp"
+        android:singleLine="true" android:textColor="@color/ink"
+        android:textColorHint="@color/hint" android:textSize="12sp" />
+
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
+        android:layout_height="20dp" android:layout_marginTop="10dp" android:layout_marginBottom="6dp"
+        android:gravity="center">
+        <TextView android:id="@+id/chipAll" android:layout_width="62dp" android:layout_height="20dp"
+            android:background="@drawable/bg_chip_on" android:gravity="center"
+            android:text="@string/feed_filter_all" android:textColor="@color/ink"
+            android:textSize="11sp" android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/chipSchool" android:layout_width="92dp" android:layout_height="20dp"
+            android:layout_marginStart="6dp" android:background="@drawable/bg_chip_off"
+            android:gravity="center" android:text="@string/feed_filter_school"
+            android:textColor="@color/ink" android:textSize="11sp"
+            android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/chipRoom" android:layout_width="84dp" android:layout_height="20dp"
+            android:layout_marginStart="6dp" android:background="@drawable/bg_chip_off"
+            android:gravity="center" android:text="@string/feed_filter_room"
+            android:textColor="@color/ink" android:textSize="11sp"
+            android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/chipSite" android:layout_width="104dp" android:layout_height="20dp"
+            android:layout_marginStart="6dp" android:background="@drawable/bg_chip_off"
+            android:gravity="center" android:text="@string/feed_filter_site"
+            android:textColor="@color/ink" android:textSize="11sp"
+            android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+
+    <ScrollView android:id="@+id/announcementsScroll" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
         <LinearLayout android:id="@+id/announcementList" android:orientation="vertical"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:paddingStart="28dp" android:paddingEnd="28dp" android:paddingTop="12dp" />
-    </LinearLayout>
-</ScrollView>
+            android:paddingStart="28dp" android:paddingEnd="28dp" android:paddingTop="6dp"
+            android:paddingBottom="12dp" />
+    </ScrollView>
+</LinearLayout>

@@ -13,6 +13,7 @@
     <string name="feed_filter_all">Tous</string>
     <string name="feed_filter_school">Toute l\'école</string>
     <string name="feed_filter_room">Ma salle</string>
+    <string name="feed_filter_site">Site de l\'école</string>
     <string name="feed_empty">Aucune annonce ne correspond à ce filtre.</string>
     <string name="feed_carousel">« Épinglé » : au maximum 5 annonces</string>
 
