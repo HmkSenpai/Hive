@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hive — Maquettes (parcours d'installation + écrans principaux)</title>
+<style>
+/* ============================================================
+   Jetons de couleur — retenus tels quels depuis la frame Figma
+   « No Ai » (deux ambres distincts : surface vs accent).
+   ============================================================ */
+:root{
+  --amber:#FFB000;        /* accent : barres, pastilles, CTA */
+  --yellow:#FFBD12;       /* surfaces : barre d'app, panneaux, pastille d'étape */
+  --cream:#FFEBB8;        /* panneau de saisie manuelle */
+  --ink:#201E18;          /* texte principal / boutons foncés */
+  --brown:#4E1800;        /* titre de l'accueil */
+  --badge:#713B00;        /* pastille de %, liens sur fond clair */
+  --hex-empty:#E9E3D6;    /* hexagone non atteint */
+  --muted:#757575;        /* texte secondaire — AA 4.6:1 sur blanc */
+  --field-border:#949494; /* contour de champ — AA 3:1 sur blanc */
+  --footer:#4A544C;       /* pied de page — AA sur blanc ET sur la pilule */
+  --placeholder:#6B6B6B;  /* valeur/placeholder du champ IP */
+
+  --sans:"Roboto","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --ui:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; padding:32px 24px 64px;
+  background:#17171a; color:#e8e6e1;
+  font-family:var(--sans);
+}
+.sr-only{
+  position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* ---------- Enête de page ---------- */
+.page-head{max-width:1080px;margin:0 auto 36px}
+.page-head h1{margin:0 0 6px;font-size:26px;font-weight:600;letter-spacing:.2px}
+.page-head p{margin:0;color:#a5a29b;font-size:14px;line-height:1.6;max-width:70ch}
+.page-head code{background:#26262b;padding:1px 6px;border-radius:4px;font-size:13px}
+
+/* ---------- Galerie ---------- */
+.gallery{display:flex;flex-wrap:wrap;gap:56px;justify-content:center;align-items:flex-start}
+.shot{margin:0}
+.shot figcaption{margin-top:14px;font-size:13px;color:#a5a29b;text-align:center;line-height:1.5}
+.shot figcaption b{display:block;color:#f0eee9;font-size:14px;font-weight:600;margin-bottom:2px}
+@media (max-width:470px){ .shot{zoom:.82} }
+
+/* ============================================================
+   Cadre d'écran — 402 × 874, identique aux frames Figma
+   ============================================================ */
+.screen{
+  position:relative;width:402px;height:874px;overflow:hidden;
+  background:#fff;border-radius:9px;color:#000;
+  box-shadow:0 18px 44px rgba(0,0,0,.45);
+}
+
+/* ---------- Barre d'application ---------- */
+.appbar{
+  position:absolute;left:0;top:0;width:402px;height:74px;
+  background:var(--yellow);border-radius:0 0 44px 44px;
+}
+.appbar__back{
+  position:absolute;left:21px;top:15px;width:44px;height:44px;
+  display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;
+}
+/* l'asset est une flèche « suivant » : la frame Figma la retourne horizontalement */
+.appbar__back img{width:37px;height:37px;display:block;transform:scaleX(-1)}
+.appbar__title{
+  position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;
+  font:400 20px/1.35 var(--sans);color:#000;pointer-events:none;
+}
+
+/* ---------- Barre de progression en hexagones ---------- */
+.progress{position:absolute;left:74px;top:100px;width:254px;height:25px}
+.progress img{display:block;width:254px;height:25px}
+.pct{
+  position:absolute;top:25px;height:21.9px;min-width:25px;padding:6px 4px 0;
+  background:url(assets/badge-pct.svg) no-repeat center/100% 100%;
+  font:400 10px/1 var(--sans);color:#fff;text-align:center;
+}
+/* position de la pastille = centre du dernier hexagone atteint */
+.s2 .pct{left:25px}
+.s3 .pct{left:127px}
+.s4 .pct{left:203px}
+/* le 100 % possède son propre export (28 px au lieu de 25 px) */
+.s5 .pct{left:228px;width:28px;height:22.45px;padding-top:6.5px;background-image:url(assets/badge-pct-100.svg)}
+
+/* ---------- En-tête d'étape ---------- */
+/* 35 px = moyenne des trois gauches utilisées dans la frame (28 / 44 / 34) */
+.step{position:absolute;left:35px;top:168px;width:343px;display:flex;gap:11px;align-items:center}
+.step__num{position:relative;flex:0 0 79px;width:79px;height:79px;display:grid;place-items:center}
+.step__num::before{
+  content:"";position:absolute;left:6.5px;top:6.5px;width:66px;height:66px;
+  border-radius:50%;background:var(--yellow);
+}
+.step__num i{position:relative;font:700 34px/1 var(--sans);font-style:normal;color:#fff}
+/* largeurs de sous-titre identiques à la frame : 248 px (étapes 1-2), 269 px (étapes 3-4) */
+.step__text{width:248px}
+.step__text h2{margin:0 0 -4px;font:500 24px/1.35 var(--sans);color:var(--ink);white-space:nowrap}
+.step__text p{margin:0;font:400 13px/1.35 var(--sans);color:var(--muted)}
+.s4 .step__text,.s5 .step__text{width:269px}
+
+/* ---------- Bouton CTA en hexagone ---------- */
+.cta{
+  position:absolute;left:50%;transform:translateX(-50%);
+  width:261px;height:33px;background:none;border:0;padding:0;cursor:pointer;
+}
+.cta img{position:absolute;left:-4.9px;top:-3.3px;width:270.545px;height:45.6px}
+.cta span{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font:400 14px/1.35 var(--sans);color:#000;
+}
+
+/* ---------- Pied de page : réglage + état serveur ---------- */
+.slider{position:absolute;left:93px;top:773px;width:217px;height:23px}
+.server{
+  position:absolute;left:0;top:820px;width:100%;margin:0;text-align:center;
+  font:400 12px/1.35 var(--sans);color:var(--footer);
+}
+.server span{background:#D9D9D9;border-radius:7px;padding:1px 5px}
+.switch-server{
+  position:absolute;left:0;top:845px;width:100%;
+  background:none;border:0;padding:0;cursor:pointer;
+  font:400 11px/1.35 var(--sans);color:var(--badge);text-decoration:underline;
+}
+
+/* ============================================================
+   1 · Accueil
+   ============================================================ */
+.hcomb{position:absolute;width:659px;height:403.418px;display:flex;align-items:center;justify-content:center}
+.hcomb img{width:622.949px;height:215px;transform:rotate(18.7deg)}
+.hcomb--a{left:-167.94px;top:193.85px}
+.hcomb--b{left:-310px;top:-34.79px}
+.hcomb--c{left:132.74px;top:-82px}
+
+.home__logo{position:absolute;left:69px;top:202px;width:252px;height:73px;object-fit:contain}
+.home__tag{
+  position:absolute;left:0;top:287px;width:100%;margin:0;text-align:center;
+  font:400 14px/1.35 var(--sans);color:#000;
+}
+.home__panel{
+  position:absolute;left:0;top:489px;width:402px;height:472px;
+  background:var(--yellow);border-radius:44px;
+}
+.home__title{
+  position:absolute;left:26px;top:541px;margin:0;
+  font:600 32px/1.15 var(--ui);color:var(--brown);
+}
+.home__lead{
+  position:absolute;left:26px;top:627px;width:349px;margin:0;
+  font:400 16px/1.35 var(--ui);color:#000;
+}
+.home__cta{
+  position:absolute;left:36.5px;top:726px;width:338.5px;height:55px;
+  background:none;border:0;padding:0;cursor:pointer;
+}
+.home__cta .bg{position:absolute;left:0;top:0;width:338.5px;height:55px}
+.home__cta .txt{
+  position:absolute;left:0;top:14px;width:100%;
+  display:flex;gap:12px;align-items:center;justify-content:center;
+  font:600 20px/1.35 var(--ui);color:#fff;
+}
+.home__cta .txt img{width:21px;height:21px}
+
+/* ============================================================
+   2 · Détection du serveur
+   ============================================================ */
+.scan__text{
+  position:absolute;left:50%;top:368px;transform:translateX(-50%);width:203px;margin:0;
+  text-align:center;font:400 16px/1.19 var(--sans);color:#414141;
+}
+/* Les formes du loader sont statiques : c'est le SVG qui anime ses couleurs. */
+.scan__loader{position:absolute;left:151px;top:420px;width:100px;height:86.331px}
+
+.manual__toggle{
+  position:absolute;left:93px;top:656px;width:217px;height:23px;
+  background:none;border:0;padding:0;cursor:pointer;
+}
+.manual__toggle img{width:217px;height:23px;display:block}
+.manual__label{
+  position:absolute;left:0;top:696px;width:100%;margin:0;text-align:center;
+  font:400 14px/1.19 var(--sans);color:#6C6C6C;
+}
+.manual__panel{
+  position:absolute;left:36.5px;top:742px;width:329px;height:90px;
+  background:var(--cream);border-radius:18px;
+}
+.manual__hint{
+  position:absolute;left:23px;top:15px;
+  font:400 12px/1.19 var(--sans);color:var(--ink);
+}
+.manual__input{
+  position:absolute;left:21px;top:33px;width:167px;height:31px;
+  background:#fff;border:0;border-radius:8px;padding:0 10px;text-align:center;
+  font:400 14px/1.19 var(--sans);color:var(--placeholder);
+}
+.manual__btn{
+  position:absolute;left:195px;top:33px;width:114px;height:31px;
+  background:var(--ink);border:0;border-radius:9px;color:#fff;cursor:pointer;
+  font:600 13px/1 var(--ui);
+}
+.manual__toggle[aria-expanded="false"] ~ .manual__panel,
+.manual__toggle[aria-expanded="false"] ~ .manual__label{opacity:.35;pointer-events:none}
+
+/* ============================================================
+   3 · Matricule
+   ============================================================ */
+.matricule{position:absolute;left:46px;top:329px;width:310px}
+.matricule__row{position:relative;width:240px;height:38px;margin:0 auto}
+.matricule__input{
+  position:absolute;left:0;top:0;width:240px;height:38px;
+  background:#fff;border:1px solid #3D2C02;border-radius:7px;
+  padding:0 116px 0 43px;font:400 16px/1.35 var(--sans);color:#000;
+}
+.matricule__go{
+  position:absolute;left:132px;top:0;width:108px;height:38px;
+  background:#000;border:1px solid #3D2C02;border-radius:1px 7px 7px 0;
+  display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;
+  font:400 13px/1.35 var(--sans);color:#fff;
+}
+.matricule__go img{width:18px;height:18px}
+
+.idcard{position:relative;width:310px;height:156px;margin-top:49px}
+.idcard__label{position:absolute;left:6px;top:0;margin:0;font:400 16px/1.35 var(--sans);color:#171306}
+.idcard__bg{position:absolute;left:0;top:22px;width:310px;height:134px}
+.idcard__hex{position:absolute;left:30.9px;top:47.4px;width:71.15px;height:82.15px}
+.idcard__year{position:absolute;left:16px;top:31px;font:400 10px/1.35 var(--sans);color:#8E8A7C}
+.idcard__status{position:absolute;left:184px;top:33px;font:400 12px/1.35 var(--sans);color:var(--amber)}
+.idcard__name{position:absolute;left:116px;top:62px;width:186px;margin:0;font:400 13px/1.35 var(--sans);color:#fff}
+.idcard__meta{position:absolute;left:116px;top:79px;width:140px;margin:0;font:400 13px/1.35 var(--sans);color:#fff}
+
+.s3 .cta{top:597px}
+
+/* ============================================================
+   4 · Activation du compte
+   ============================================================ */
+.pwbar{position:absolute;left:61px;top:279px;width:281px;height:7px;display:flex;gap:5px}
+.pwbar span{flex:1;height:7px;border-radius:8px;background:#D9D9D9}
+.pwbar span.on{background:var(--amber)}
+
+.pw{
+  position:absolute;left:50%;transform:translateX(-50%);top:305px;width:290px;
+  display:flex;flex-direction:column;gap:17px;
+}
+.pw__group{display:flex;flex-direction:column;gap:15px}
+.field{display:flex;flex-direction:column;gap:10px}
+.field > label{font:400 15px/1.35 var(--sans);color:#000}
+.field__box{position:relative;height:39px}
+.field__box input{
+  width:100%;height:39px;border:1px solid var(--field-border);border-radius:9px;
+  background:#fff;padding:0 46px 0 16px;font:400 15px/1.35 var(--sans);color:#000;
+}
+.field__box input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.field__box--active input{
+  border-color:var(--amber);
+  box-shadow:0 0 4.2px rgba(255,176,0,.3);
+}
+.eye{
+  position:absolute;right:11px;top:0;width:38px;height:39px;
+  display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;
+}
+.eye img{width:21px;height:21px}
+
+.rules{
+  margin:0;padding:0;list-style:none;align-self:center;width:272px;
+  display:grid;grid-template-columns:max-content max-content;
+  justify-content:space-between;column-gap:24px;row-gap:11px;
+}
+.rules li{display:flex;align-items:center;gap:6px;font:400 12px/1.35 var(--sans);color:#000;white-space:nowrap}
+.rules li img{width:12px;height:12px;flex:0 0 12px}
+
+.s4 .cta{top:539px;width:262px}
+
+.legal{
+  position:absolute;left:50%;transform:translateX(-50%);width:336px;margin:0;
+  text-align:center;font:400 12px/1.35 var(--sans);color:var(--muted);
+}
+.s4 .legal{top:581px}
+.legal a{color:var(--badge);text-decoration:none}
+.legal a:hover,.legal a:focus-visible{text-decoration:underline}
+
+/* ============================================================
+   5 · Profil
+   ============================================================ */
+.avatar{position:absolute;left:157.4px;top:311.8px;width:95.26px;height:108.45px}
+.avatar > img{position:absolute;inset:0;width:95.26px;height:108.45px}
+.avatar__add{
+  position:absolute;left:31.6px;top:37.2px;width:33px;height:33px;
+  display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;
+}
+.avatar__add img{width:33px;height:33px}
+.avatar__hint{
+  position:absolute;left:0;top:428px;width:100%;margin:0;text-align:center;
+  font:400 13px/1.35 var(--sans);color:var(--muted);
+}
+.field--pseudo{position:absolute;left:50%;transform:translateX(-50%);top:456px;width:290px}
+.field--pseudo input{
+  width:100%;height:39px;border:1px solid var(--field-border);border-radius:9px;
+  background:#fff;padding:0 16px;font:400 15px/1.35 var(--sans);color:#000;
+}
+.field--pseudo input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.s5 .cta{top:539px;width:262px}
+.skip{
+  position:absolute;left:0;top:579px;width:100%;
+  background:none;border:0;padding:0;cursor:pointer;
+  font:400 14px/1.35 var(--sans);color:var(--badge);
+}
+.s5 .legal{top:617px}
+
+/* ============================================================
+   6 · Fil d'actualités
+   ============================================================ */
+.feedhead{
+  position:absolute;left:0;top:0;width:402px;height:133px;
+  background:var(--yellow);border-radius:0 0 35px 35px;
+}
+.feedhead__logo{position:absolute;left:40px;top:17px;width:98px;height:28px;object-fit:contain}
+.feedhead__status{
+  position:absolute;left:40px;top:45px;margin:0;
+  font:400 12px/1.35 var(--sans);color:var(--badge);letter-spacing:.2px;
+}
+.feedhead__hex{position:absolute;left:340.1px;top:21px;width:27.7px;height:32px}
+.search{position:absolute;left:24px;top:73px;width:354px;height:44px;background:#fff;border-radius:14px}
+.search > img{position:absolute;left:14px;top:12px;width:20px;height:20px}
+.search input{
+  position:absolute;left:45px;top:0;width:292px;height:44px;
+  border:0;background:none;font:400 12px/18px var(--ui);color:#000;
+}
+.search input::placeholder{color:#706D61;opacity:1}
+.search input:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
+
+/* les enfants sont positionnés par rapport à .tabbar (top:808) :
+   -47 px → 761 px à l'écran, 10 px → 818 px, soit les valeurs de la frame Figma */
+.tabbar{position:absolute;left:0;top:808px;width:402px;height:66px;background:#080808}
+.tab--active{position:absolute;left:162px;top:-47px;width:86px;height:86px}
+.tab--active .hex{position:absolute;left:5.76px;top:2.17px;width:74.48px;height:81.67px}
+.tab--active .ico{position:absolute;left:25px;top:23px;width:39px;height:39px}
+.tab--active .lbl{
+  position:absolute;left:0;top:86px;width:86px;text-align:center;
+  font:500 10px/1.2 var(--ui);color:#fff;
+}
+.tabs{position:absolute;left:60px;top:10px;width:286px;display:flex;align-items:flex-end;justify-content:space-between}
+.tab{display:flex;flex-direction:column;align-items:center;gap:5px}
+.tab--chat{width:58px}
+.tab--shop{width:52px;gap:1px}
+.tab .ico{position:relative;display:block}
+.tab--chat .ico{width:42px;height:32px}
+.tab--chat .ico > img{position:absolute;left:0;top:5px;width:29px;height:27px}
+.tab--chat .badge{
+  position:absolute;left:27px;top:0;width:15px;height:15px;border-radius:8px;
+  background:var(--amber);color:#000;font:700 9px/15px var(--ui);text-align:center;
+}
+.tab--shop .ico{width:28px;height:28px}
+.tab--shop .ico img{width:28px;height:28px;display:block}
+.tab .lbl{font:400 10px/1.2 var(--sans);color:#fff;text-align:center}
+.tab--chat .lbl{font-weight:500}
+
+/* ============================================================
+   6 · Fil — contenu du fil (hors frame « No Ai »)
+   ============================================================ */
+.chips{
+  position:absolute;left:24px;top:149px;width:354px;height:32px;
+  display:flex;align-items:center;gap:8px;
+}
+.chip{
+  height:32px;padding:0 13px;border-radius:16px;
+  background:#fff;border:1px solid var(--field-border);
+  font:500 12px/1 var(--ui);color:var(--footer);cursor:pointer;
+}
+.chip--on{background:var(--amber);border-color:var(--amber);color:var(--ink);font-weight:600}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chips__grow{flex:1}
+.chips__add{
+  width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer;
+  display:grid;place-items:center;
+}
+.chips__add img{width:32px;height:32px;display:block}
+
+/* Pastille hexagonale — auteur d'annonce, groupe de discussion, avatar */
+.hexav{
+  display:grid;place-items:center;flex:0 0 auto;
+  width:36px;height:42px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:var(--amber);color:var(--ink);
+  font:700 11px/1 var(--ui);letter-spacing:.3px;
+}
+.hexav img{display:block}
+.hexav--group{background:var(--cream);color:var(--ink)}
+.hexav--dm{background:var(--hex-empty);color:var(--ink)}
+.hexav--site{background:var(--ink)}
+.hexav--site img{width:18px;height:18px}
+.hexav--lg{width:40px;height:46px;font-size:12px}
+
+/* ---------- 6 · Fil — frame « Accueil - Fil » (402 × 874) ---------- */
+.filhead{
+  position:absolute;left:0;top:0;width:402px;height:65px;
+  background:var(--yellow);border-radius:0 0 24px 24px;
+}
+.filhead__ip{
+  position:absolute;left:30px;top:26px;width:78px;height:15px;
+  border-radius:17px;background:#FFF9F9;
+}
+.filhead__ip span{
+  position:absolute;left:9px;top:0;font:400 10px/15px var(--sans);
+  color:#000;white-space:nowrap;
+}
+.filhead__id{position:absolute;left:194px;top:15px;width:149px;text-align:right}
+.filhead__name{margin:0;font:400 16px/1.35 var(--sans);color:#000}
+.filhead__class{margin:0;font:400 12px/1.35 var(--sans);color:#fff}
+.filhead__avatar{position:absolute;left:351px;top:15px;width:33px;height:33px}
+
+.filsec__head{
+  position:absolute;left:24px;width:354px;height:40px;
+  display:flex;align-items:center;gap:10px;
+}
+.pinsec .filsec__head{top:86px}
+.annsec .filsec__head{top:353px}
+.filsec__head img{width:24px;height:23px;flex:0 0 24px}
+.filsec__head h2{margin:0;font:500 20px/normal var(--sans);color:#000}
+.filsec__head a{
+  margin-left:auto;font:500 14px/normal var(--sans);
+  color:var(--amber);text-decoration:none;
+}
+.filsec__head a:hover{text-decoration:underline}
+
+/* carte épinglée : deux cartes grises décalées derrière la carte noire */
+.pinstack{position:absolute;left:22px;top:138px;width:363px;height:185px}
+.pinstack__back{
+  position:absolute;left:0;top:8px;width:312px;height:168px;
+  border-radius:17px;background:#DFDFDF;
+}
+.pinstack__back--right{left:51px}
+.pinstack__card{
+  position:absolute;left:21px;top:0;width:325px;height:185px;
+  border-radius:17px;background:#000;color:#fff;
+}
+.pinstack__tag{
+  position:absolute;left:20px;top:15px;width:86px;height:20px;
+  border-radius:4px;background:var(--amber);
+  font:400 12px/20px var(--sans);color:#000;text-align:center;white-space:nowrap;
+}
+.pinstack__time{position:absolute;right:20px;top:13px;font:400 12px/normal var(--sans);color:#fff}
+.pinstack__card h3{
+  position:absolute;left:25px;top:46px;margin:0;
+  font:400 30px/1.2 var(--sans);color:#fff;
+}
+.pinstack__body{
+  position:absolute;left:26px;top:88px;width:275px;margin:0;
+  font:400 13px/1.35 var(--sans);color:#C0C0C0;
+}
+.pinstack__link{
+  position:absolute;right:24px;bottom:24px;
+  font:400 13px/normal var(--sans);color:var(--amber);text-decoration:none;
+}
+.pindots{position:absolute;left:175.5px;top:332px;width:51px;height:7px}
+
+/* recherche et filtres de la section « Annonces » */
+.s6 .search{
+  left:24px;top:403px;width:354px;height:44px;
+  border:1px solid #C1C1C1;border-radius:14px;
+}
+.s6 .search > img:first-child{left:17px;top:14px;width:15px;height:15px}
+.s6 .search input{left:44px;top:12px;width:265px;height:20px;line-height:18px}
+/* règle partagée .search > img plus spécifique : la surcharger explicitement */
+.s6 .search > img.search__adjust{left:313px;top:8px;width:22px;height:22px}
+.filtags{position:absolute;left:62px;top:457px;width:278px;height:20px;display:flex;gap:9px}
+.filtag{
+  height:20px;padding:0;border-radius:21px;
+  background:#fff;border:1px solid var(--amber);
+  font:400 12px/normal var(--sans);color:#000;cursor:pointer;white-space:nowrap;
+}
+.filtag--on{width:68px;background:var(--amber);font-weight:500}
+.filtag:not(.filtag--on){width:96px}
+.filtag:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.annlist{position:absolute;left:27.5px;top:489px;width:347px;display:flex;flex-direction:column;gap:9px}
+.ann{position:relative;width:347px;height:94px}
+.ann__hex{position:absolute;left:0;top:0;width:94px;height:94px}
+.ann__hex img{position:absolute;left:6.3px;top:1.4px;width:81.4px;height:91.2px}
+.ann__who{position:absolute;left:104px;top:6px;font:400 14px/normal var(--sans);color:#8A8A8A}
+.ann__time{position:absolute;left:306.5px;top:7px;font:400 11px/normal var(--sans);color:#787466;white-space:nowrap}
+.ann__title{position:absolute;left:103px;top:22px;width:233px;margin:0;font:400 15px/normal var(--sans);color:#000}
+.ann__body{position:absolute;left:103px;top:58px;width:244px;margin:0;font:300 10px/normal var(--sans);color:#000}
+.ann__link{
+  position:absolute;left:277.5px;top:87px;
+  font:400 11px/normal var(--sans);color:var(--amber);
+  text-decoration:none;white-space:nowrap;
+}
+
+/* ============================================================
+   7 · Discussions
+   ============================================================ */
+.disc{position:absolute;left:24px;top:197px;width:354px}
+.row{
+  display:flex;align-items:center;gap:12px;height:84px;
+  border-bottom:1px solid var(--hex-empty);
+}
+.row:last-child{border-bottom:0}
+.row__main{flex:1;min-width:0}
+.row__top{display:flex;align-items:baseline;gap:8px}
+.row__name{
+  font:600 15px/1.35 var(--ui);color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.row__time{margin-left:auto;flex:0 0 auto;font:400 11px/1.35 var(--sans);color:var(--muted)}
+.row__bot{display:flex;align-items:center;gap:8px;margin-top:3px}
+.row__prev{
+  flex:1;min-width:0;font:400 13px/1.4 var(--sans);color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.row__badge{
+  flex:0 0 auto;min-width:19px;height:19px;padding:0 5px;border-radius:10px;
+  background:var(--amber);color:var(--ink);
+  font:700 10px/19px var(--ui);text-align:center;
+}
+.row--unread .row__name{font-weight:700}
+.row--unread .row__prev{color:var(--ink)}
+
+/* Onglet « Discussions » actif : l'asset est blanc, on le recolore au masque */
+.s7 .tab--chat .ico > img{display:none}
+.s7 .tab--chat .ico::before{
+  content:"";position:absolute;left:0;top:5px;width:29px;height:27px;
+  background:var(--amber);
+  -webkit-mask:url(assets/icon-chat.svg) no-repeat center/contain;
+  mask:url(assets/icon-chat.svg) no-repeat center/contain;
+}
+.s7 .tab--chat .lbl{color:var(--amber);font-weight:700}
+
+/* ============================================================
+   8 · Conversation
+   ============================================================ */
+.appbar--chat .chatbar__av{position:absolute;left:76px;top:16px}
+.chatbar__id{
+  position:absolute;left:122px;top:0;height:74px;
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+}
+.chatbar__name{margin:0;font:600 16px/1.2 var(--ui);color:#000}
+.chatbar__sub{margin:0;font:400 11px/1.2 var(--sans);color:var(--badge)}
+
+.thread{position:absolute;left:0;right:0;bottom:64px;padding:16px 24px}
+.daysep{
+  width:max-content;margin:0 auto 14px;padding:5px 12px;border-radius:12px;
+  background:var(--hex-empty);font:500 11px/1 var(--ui);color:var(--footer);
+}
+.msg{position:relative;display:flex;margin-bottom:10px}
+.msg:last-child{margin-bottom:0}
+.msg__av{position:absolute;left:0;top:1px}
+.msg--in .msg__col{margin-left:48px;max-width:254px}
+.msg--out{justify-content:flex-end}
+.msg--out .msg__col{max-width:254px}
+.msg__col{display:flex;flex-direction:column;align-items:flex-start}
+.msg--out .msg__col{align-items:flex-end}
+.msg__who{margin-bottom:4px;font:600 11px/1.2 var(--ui);color:var(--badge)}
+.msg__bubble{
+  display:inline-block;padding:10px 13px;border-radius:16px 16px 16px 4px;
+  background:var(--hex-empty);
+}
+.msg--out .msg__bubble{border-radius:16px 16px 4px 16px;background:var(--yellow)}
+.msg__bubble p{margin:0;font:400 14px/1.45 var(--sans);color:var(--ink)}
+.msg__time{
+  display:flex;align-items:center;gap:3px;margin-top:3px;
+  font:400 10px/1.3 var(--sans);color:var(--muted);
+}
+.msg__time img{width:13px;height:13px}
+.msg__time--read{color:var(--badge)}
+
+.msg__bubble--img{padding:6px}
+.msg__bubble--img img{
+  display:block;width:240px;height:110px;border-radius:11px;object-fit:cover;
+}
+.msg__bubble--file{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.file__ico{
+  flex:0 0 36px;width:36px;height:44px;border-radius:4px 12px 4px 4px;
+  background:var(--cream);color:var(--badge);
+  font:700 10px/44px var(--ui);text-align:center;letter-spacing:.4px;
+}
+.file__name{display:block;font:600 13px/1.3 var(--ui);color:var(--ink)}
+.file__size{display:block;margin-top:2px;font:400 11px/1.3 var(--sans);color:var(--muted)}
+
+.msg__bubble--voice{display:flex;align-items:center;gap:9px;padding:8px 12px}
+.play{
+  width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:var(--amber);display:grid;place-items:center;
+}
+.play img{width:13px;height:13px;margin-left:2px}
+.wave{display:flex;align-items:center;gap:2px;height:24px}
+.wave i{width:3px;border-radius:2px;background:var(--field-border)}
+.wave i:nth-child(4n+1){height:7px}
+.wave i:nth-child(4n+2){height:17px}
+.wave i:nth-child(4n+3){height:12px}
+.wave i:nth-child(4n+4){height:22px}
+.wave i.on{background:var(--amber)}
+.dur{font:500 11px/1 var(--ui);color:var(--ink)}
+
+.composer{
+  position:absolute;left:0;top:810px;width:402px;height:64px;
+  background:#fff;border-top:1px solid var(--hex-empty);
+  display:flex;align-items:center;gap:8px;padding:0 14px;
+}
+.composer__add{
+  flex:0 0 30px;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;
+}
+.composer__add img{width:30px;height:30px;display:block}
+.composer__field{
+  flex:1;min-width:0;height:40px;border-radius:20px;
+  background:#F1F0EB;border:1px solid var(--field-border);padding:0 16px;
+  font:400 14px/1.35 var(--sans);color:var(--ink);
+}
+.composer__field::placeholder{color:var(--placeholder);opacity:1}
+.composer__field:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.composer__mic{
+  flex:0 0 36px;width:36px;height:44px;padding:0;border:0;background:none;cursor:pointer;
+  display:grid;place-items:center;
+}
+.composer__mic img{width:22px;height:22px}
+.composer__send{
+  flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:var(--amber);display:grid;place-items:center;
+}
+.composer__send img{width:19px;height:19px}
+
+/* ============================================================
+   Notes d'amélioration
+   ============================================================ */
+.notes{
+  max-width:1080px;margin:56px auto 0;background:#1e1e22;border:1px solid #2e2e34;
+  border-radius:12px;padding:18px 22px;font-size:14px;line-height:1.65;color:#c9c6c0;
+}
+.notes summary{cursor:pointer;font-weight:600;color:#f0eee9;font-size:15px}
+.notes h3{margin:22px 0 8px;font-size:14px;color:#f0eee9;text-transform:uppercase;letter-spacing:.6px}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin-bottom:7px}
+.notes li b{color:#ffd76a;font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <h1>Hive — Maquettes du parcours et de l'application</h1>
+  <p>
+    Les écrans 1 à 5 reproduisent la frame Figma <code>No Ai</code> (fichier <code>Hive</code>)
+    comme référence visuelle — taille 402 × 874, couleurs, typographie et positions — puis sont
+    corrigés là où la maquette d'origine comportait des défauts. L'écran 6 suit la frame refaite
+    <code>Accueil - Fil</code> du même fichier. Figma ne contient pas d'écran de discussion :
+    les écrans <b>7 et 8</b> (liste des discussions, conversation) sont conçus dans ce même
+    style, à partir des modèles de <code>protocol.md</code>. Détail complet dans les notes.
+  </p>
+</header>
+
+<main class="gallery">
+
+  <!-- ══════════ 1 · Accueil ══════════ -->
+  <figure class="shot">
+    <section class="screen s1" aria-label="Écran d'accueil">
+      <div class="hcomb hcomb--a"><img src="assets/honeycomb-a.svg" alt=""></div>
+      <div class="hcomb hcomb--b"><img src="assets/honeycomb-a.svg" alt=""></div>
+      <div class="hcomb hcomb--c"><img src="assets/honeycomb-b.svg" alt=""></div>
+
+      <img class="home__logo" src="assets/logo-hive.png" alt="Hive">
+      <p class="home__tag">Le réseau local du campus</p>
+
+      <div class="home__panel"></div>
+      <h1 class="home__title">Toute votre école<br>au même endroit.</h1>
+      <p class="home__lead">
+        Connectez-vous avec votre matricule pour rejoindre automatiquement votre salle,
+        suivre le fil de l’école et échanger en temps réel.
+      </p>
+      <button class="home__cta" type="button">
+        <img class="bg" src="assets/btn-seconnecter.svg" alt="">
+        <span class="txt">Se connecter <img src="assets/arrow-more.svg" alt=""></span>
+      </button>
+    </section>
+    <figcaption><b>1 · Accueil</b>Écran d'ouverture</figcaption>
+  </figure>
+
+  <!-- ══════════ 2 · Détection du serveur ══════════ -->
+  <figure class="shot">
+    <section class="screen s2" aria-label="Étape 1 — Détection du serveur">
+      <header class="appbar">
+        <button class="appbar__back" type="button" aria-label="Revenir en arrière">
+          <img src="assets/back-arrow.svg" alt="">
+        </button>
+        <p class="appbar__title">Connexion à Hive</p>
+      </header>
+
+      <div class="progress" role="img" aria-label="Progression : 20 %">
+        <img src="assets/progress-20.svg" alt="">
+        <span class="pct">20%</span>
+      </div>
+
+      <div class="step">
+        <span class="step__num" aria-hidden="true"><i>1</i></span>
+        <div class="step__text">
+          <h2>Détection du serveur</h2>
+          <p>Assurez-vous d’être connecté au réseau interne de l’établissement</p>
+        </div>
+      </div>
+
+      <p class="scan__text">Recherche du serveur sur le Wi-Fi de l’école…</p>
+      <img class="scan__loader" src="assets/loader-hex-anim.svg?v=2" alt="">
+
+      <button class="manual__toggle" type="button" aria-expanded="true" aria-controls="manual-panel">
+        <img src="assets/slider.svg" alt="">
+        <span class="sr-only">Basculer la configuration manuelle du serveur</span>
+      </button>
+      <p class="manual__label">Configuration Manuelle</p>
+
+      <div class="manual__panel" id="manual-panel">
+        <label class="manual__hint" for="ip">Saisir l'adresse IP du serveur</label>
+        <input class="manual__input" id="ip" type="text" value="192.168.1.10:8443"
+               inputmode="decimal" autocomplete="off" spellcheck="false">
+        <button class="manual__btn" type="button">Connecter</button>
+      </div>
+    </section>
+    <figcaption><b>2 · Étape 1 — Détection du serveur</b>Scan automatique + saisie manuelle</figcaption>
+  </figure>
+
+  <!-- ══════════ 3 · Matricule ══════════ -->
+  <figure class="shot">
+    <section class="screen s3" aria-label="Étape 2 — Matricule">
+      <header class="appbar">
+        <button class="appbar__back" type="button" aria-label="Revenir en arrière">
+          <img src="assets/back-arrow.svg" alt="">
+        </button>
+        <p class="appbar__title">Connexion à Hive</p>
+      </header>
+
+      <div class="progress" role="img" aria-label="Progression : 60 %">
+        <img src="assets/progress-60.svg" alt="">
+        <span class="pct">60%</span>
+      </div>
+
+      <div class="step">
+        <span class="step__num" aria-hidden="true"><i>2</i></span>
+        <div class="step__text">
+          <h2>Matricule</h2>
+          <p>Saisissez votre matricule pour vérifier votre dossier et rejoindre votre salle.</p>
+        </div>
+      </div>
+
+      <form class="matricule" onsubmit="return false">
+        <div class="matricule__row">
+          <label class="sr-only" for="mat">Matricule</label>
+          <input class="matricule__input" id="mat" type="text" value="24T118"
+                 autocomplete="off" spellcheck="false">
+          <button class="matricule__go" type="submit">
+            Rechercher <img src="assets/icon-search.svg" alt="">
+          </button>
+        </div>
+
+        <div class="idcard">
+          <p class="idcard__label">Carte étudiant</p>
+          <img class="idcard__bg" src="assets/card-bg.svg" alt="">
+          <img class="idcard__hex" src="assets/card-hex.svg" alt="">
+          <span class="idcard__year">2026-2027</span>
+          <span class="idcard__status">COMPTE À ACTIVER</span>
+          <p class="idcard__name">Nom : Amina Traoré</p>
+          <p class="idcard__meta">Matricule : 24T118<br>Filière : ITT - L2</p>
+        </div>
+      </form>
+
+      <button class="cta" type="button"><img src="assets/btn-continuer.svg" alt=""><span>Continuer</span></button>
+
+      <img class="slider" src="assets/slider.svg" alt="">
+      <p class="server">Serveur connecté : <span>192.168.1.10</span></p>
+    </section>
+    <figcaption><b>3 · Étape 2 — Matricule</b>Vérification du dossier</figcaption>
+  </figure>
+
+  <!-- ══════════ 4 · Activation du compte ══════════ -->
+  <figure class="shot">
+    <section class="screen s4" aria-label="Étape 3 — Activation du compte">
+      <header class="appbar">
+        <button class="appbar__back" type="button" aria-label="Revenir en arrière">
+          <img src="assets/back-arrow.svg" alt="">
+        </button>
+        <p class="appbar__title">Connexion à Hive</p>
+      </header>
+
+      <div class="progress" role="img" aria-label="Progression : 90 %">
+        <img src="assets/progress-90.svg" alt="">
+        <span class="pct">90%</span>
+      </div>
+
+      <div class="step">
+        <span class="step__num" aria-hidden="true"><i>3</i></span>
+        <div class="step__text">
+          <h2>Activez votre compte</h2>
+          <p>Choisissez un mot de passe pour sécuriser votre accès sur le réseau de l’école.</p>
+        </div>
+      </div>
+
+      <div class="pwbar" role="img" aria-label="Étape 3 sur 4">
+        <span class="on"></span><span></span>
+      </div>
+
+      <form class="pw" onsubmit="return false">
+        <div class="pw__group">
+          <div class="field">
+            <label for="pw1">Nouveau mot de passe</label>
+            <div class="field__box field__box--active">
+              <input id="pw1" type="password" autocomplete="new-password">
+              <button class="eye" type="button" data-eye="pw1" aria-label="Afficher le mot de passe">
+                <img src="assets/icon-eye.svg" alt="">
+              </button>
+            </div>
+          </div>
+
+          <ul class="rules" id="rules">
+            <li data-rule="len"><img src="assets/check-off.svg" alt="">Au moins 8 caractères</li>
+            <li data-rule="num"><img src="assets/check-off.svg" alt="">Au moins 1 chiffre</li>
+            <li data-rule="up"><img src="assets/check-off.svg" alt="">Au moins 1 majuscule</li>
+            <li data-rule="sym"><img src="assets/check-off.svg" alt="">1 caractère spécial</li>
+          </ul>
+        </div>
+
+        <div class="field">
+          <label for="pw2">Confirmer le mot de passe</label>
+          <div class="field__box">
+            <input id="pw2" type="password" autocomplete="new-password">
+            <button class="eye" type="button" data-eye="pw2" aria-label="Afficher le mot de passe">
+              <img src="assets/icon-eye.svg" alt="">
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <button class="cta" type="button"><img src="assets/btn-continuer2.svg" alt=""><span>Continuer</span></button>
+
+      <p class="legal">
+        En activant votre compte, vous acceptez
+        <a href="#">le règlement intérieur de l'école</a> et
+        <a href="#">les règles de confidentialité de Hive</a>
+      </p>
+
+      <img class="slider" src="assets/slider.svg" alt="">
+      <p class="server">Serveur connecté : <span>192.168.1.10</span></p>
+      <button class="switch-server" type="button">Changer de serveur</button>
+    </section>
+    <figcaption><b>4 · Étape 3 — Activation du compte</b>Mot de passe + critères en direct</figcaption>
+  </figure>
+
+  <!-- ══════════ 5 · Profil ══════════ -->
+  <figure class="shot">
+    <section class="screen s5" aria-label="Étape 4 — Votre profil">
+      <header class="appbar">
+        <button class="appbar__back" type="button" aria-label="Revenir en arrière">
+          <img src="assets/back-arrow.svg" alt="">
+        </button>
+        <p class="appbar__title">Connexion à Hive</p>
+      </header>
+
+      <div class="progress" role="img" aria-label="Progression : 100 %">
+        <img src="assets/progress-100.svg" alt="">
+        <span class="pct">100%</span>
+      </div>
+
+      <div class="step">
+        <span class="step__num" aria-hidden="true"><i>4</i></span>
+        <div class="step__text">
+          <h2>Votre profil</h2>
+          <p>Ajoutez une photo et un pseudo pour vos échanges (facultatif).</p>
+        </div>
+      </div>
+
+      <div class="pwbar" role="img" aria-label="Étape 4 sur 4">
+        <span class="on"></span><span class="on"></span>
+      </div>
+
+      <div class="avatar">
+        <img src="assets/photo-hex.svg" alt="">
+        <button class="avatar__add" type="button" aria-label="Ajouter une photo de profil">
+          <img src="assets/icon-plus.svg" alt="">
+        </button>
+      </div>
+      <p class="avatar__hint">Photo de profil (Facultatif)</p>
+
+      <div class="field field--pseudo">
+        <label for="pseudo">Pseudo (Facultatif)</label>
+        <input id="pseudo" type="text" autocomplete="nickname">
+      </div>
+
+      <button class="cta" type="button"><img src="assets/btn-continuer2.svg" alt=""><span>Confirmer</span></button>
+      <button class="skip" type="button">Passer</button>
+
+      <p class="legal">
+        En activant votre compte, vous acceptez
+        <a href="#">le règlement intérieur de l'école</a> et
+        <a href="#">les règles de confidentialité de Hive</a>
+      </p>
+
+      <img class="slider" src="assets/slider.svg" alt="">
+      <p class="server">Serveur connecté : <span>192.168.1.10</span></p>
+      <button class="switch-server" type="button">Changer de serveur</button>
+    </section>
+    <figcaption><b>5 · Étape 4 — Votre profil</b>Facultatif : photo et pseudo</figcaption>
+  </figure>
+
+  <!-- ══════════ 6 · Fil ══════════ -->
+  <figure class="shot">
+    <section class="screen s6" aria-label="Accueil — fil d'actualités">
+      <header class="filhead">
+        <div class="filhead__ip"><span>192.168.1.10</span></div>
+        <div class="filhead__id">
+          <p class="filhead__name">Hinmaka Nyeyambe</p>
+          <p class="filhead__class">ITT3-IR</p>
+        </div>
+        <img class="filhead__avatar" src="assets/icon-user.svg" alt="">
+      </header>
+
+      <section class="pinsec" aria-label="Annonce épinglée">
+        <div class="filsec__head">
+          <img src="assets/ic-pin-fil.svg" alt="">
+          <h2>Épinglé</h2>
+          <a href="#">Tout voir</a>
+        </div>
+        <div class="pinstack">
+          <div class="pinstack__back" aria-hidden="true"></div>
+          <div class="pinstack__back pinstack__back--right" aria-hidden="true"></div>
+          <article class="pinstack__card">
+            <span class="pinstack__tag">Toute l'école</span>
+            <span class="pinstack__time">il y a 1 h</span>
+            <h3>Sortie scolaire</h3>
+            <p class="pinstack__body">
+              Rendez-vous à 8 h devant le portail principal. Pensez à votre carte
+              et à l'autorisation signée.
+            </p>
+            <a class="pinstack__link" href="#">Voir l'annonce</a>
+          </article>
+        </div>
+        <img class="pindots" src="assets/dots-pin.svg" alt="">
+      </section>
+
+      <section class="annsec" aria-label="Annonces">
+        <div class="filsec__head">
+          <h2>Annonces</h2>
+          <a href="#">Tout voir</a>
+        </div>
+        <div class="search">
+          <img src="assets/icon-search2.svg" alt="">
+          <label class="sr-only" for="q">Rechercher une information</label>
+          <input id="q" type="search" placeholder="Rechercher une information…">
+          <img class="search__adjust" src="assets/icon-adjust.svg" alt="" aria-hidden="true">
+        </div>
+        <div class="filtags" role="group" aria-label="Filtrer les annonces">
+          <button class="filtag filtag--on" type="button" aria-pressed="true">Tous</button>
+          <button class="filtag" type="button" aria-pressed="false">Toute l'école</button>
+          <button class="filtag" type="button" aria-pressed="false">Ma salle</button>
+        </div>
+        <div class="annlist">
+          <article class="ann">
+            <span class="ann__hex" aria-hidden="true"><img src="assets/hex-annonce.svg" alt=""></span>
+            <span class="ann__who">Site de l'école</span>
+            <span class="ann__time">il y a 1 h</span>
+            <h3 class="ann__title">Inscriptions au concours d'excellence ouvertes</h3>
+            <p class="ann__body">Candidatures reçues jusqu'au 30 novembre, avec le bulletin du 1er semestre.</p>
+            <a class="ann__link" href="#">Voir l'annonce</a>
+          </article>
+          <article class="ann">
+            <span class="ann__hex" aria-hidden="true"><img src="assets/hex-annonce.svg" alt=""></span>
+            <span class="ann__who">Site de l'école</span>
+            <span class="ann__time">il y a 6 h</span>
+            <h3 class="ann__title">Inscriptions au concours d'excellence ouvertes</h3>
+            <p class="ann__body">Candidatures reçues jusqu'au 30 novembre, avec le bulletin du 1er semestre.</p>
+            <a class="ann__link" href="#">Voir l'annonce</a>
+          </article>
+          <article class="ann">
+            <span class="ann__hex" aria-hidden="true"><img src="assets/hex-annonce.svg" alt=""></span>
+            <span class="ann__who">Site de l'école</span>
+            <span class="ann__time">il y a 1 h</span>
+            <h3 class="ann__title">Inscriptions au concours d'excellence ouvertes</h3>
+            <p class="ann__body">Candidatures reçues jusqu'au 30 novembre, avec le bulletin du 1er semestre.</p>
+            <a class="ann__link" href="#">Voir l'annonce</a>
+          </article>
+          <article class="ann">
+            <span class="ann__hex" aria-hidden="true"><img src="assets/hex-annonce.svg" alt=""></span>
+            <span class="ann__who">Site de l'école</span>
+            <span class="ann__time">il y a 1 h</span>
+            <h3 class="ann__title">Inscriptions au concours d'excellence ouvertes</h3>
+            <p class="ann__body">Candidatures reçues jusqu'au 30 novembre, avec le bulletin du 1er semestre.</p>
+            <a class="ann__link" href="#">Voir l'annonce</a>
+          </article>
+        </div>
+      </section>
+
+      <nav class="tabbar" aria-label="Navigation principale">
+        <div class="tabs">
+          <div class="tab tab--chat">
+            <span class="ico">
+              <img src="assets/icon-chat.svg" alt="">
+              <span class="badge" aria-label="3 messages non lus">3</span>
+            </span>
+            <span class="lbl">Discussions</span>
+          </div>
+          <div class="tab tab--shop">
+            <span class="ico"><img src="assets/icon-shop.svg" alt=""></span>
+            <span class="lbl">Commerce</span>
+          </div>
+        </div>
+        <div class="tab--active">
+          <img class="hex" src="assets/nav-hex.svg" alt="">
+          <img class="ico" src="assets/icon-doc.svg" alt="">
+          <span class="lbl">Actualités</span>
+        </div>
+      </nav>
+    </section>
+    <figcaption><b>6 · Accueil — Fil</b>Frame Figma « Accueil - Fil » : épinglé, recherche, filtres et annonces</figcaption>
+  </figure>
+
+  <!-- ══════════ 7 · Discussions ══════════ -->
+  <figure class="shot">
+    <section class="screen s7" aria-label="Discussions">
+      <header class="feedhead">
+        <img class="feedhead__logo" src="assets/logo-hive-sm.png" alt="Hive">
+        <p class="feedhead__status">Réseau local • Connecté</p>
+        <img class="feedhead__hex" src="assets/hex-topright.svg" alt="">
+        <div class="search">
+          <img src="assets/icon-search2.svg" alt="">
+          <label class="sr-only" for="q2">Rechercher une discussion</label>
+          <input id="q2" type="search" placeholder="Rechercher une discussion…">
+        </div>
+      </header>
+
+      <div class="chips" role="group" aria-label="Filtrer les discussions">
+        <button class="chip chip--on" type="button" aria-pressed="true">Toutes</button>
+        <button class="chip" type="button" aria-pressed="false">Non lues</button>
+        <span class="chips__grow"></span>
+        <button class="chips__add" type="button" aria-label="Nouvelle discussion">
+          <img src="assets/icon-plus.svg" alt="">
+        </button>
+      </div>
+
+      <div class="disc">
+        <div class="row row--unread">
+          <span class="hexav hexav--lg" aria-hidden="true">IT</span>
+          <div class="row__main">
+            <div class="row__top">
+              <span class="row__name">ITT2-IR</span>
+              <span class="row__time">14:32</span>
+            </div>
+            <div class="row__bot">
+              <span class="row__prev">Moussa : le cours est déplacé en B2 à 10h</span>
+              <span class="row__badge" aria-label="3 messages non lus">3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row row--unread">
+          <span class="hexav hexav--lg hexav--group" aria-hidden="true">PR</span>
+          <div class="row__main">
+            <div class="row__top">
+              <span class="row__name">Projet Réseaux</span>
+              <span class="row__time">12:05</span>
+            </div>
+            <div class="row__bot">
+              <span class="row__prev">Fatou : j'ai envoyé le TP3.pdf</span>
+              <span class="row__badge" aria-label="1 message non lu">1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row row--unread">
+          <span class="hexav hexav--lg hexav--site" aria-hidden="true">CE</span>
+          <div class="row__main">
+            <div class="row__top">
+              <span class="row__name">Conseil des étudiants</span>
+              <span class="row__time">lun.</span>
+            </div>
+            <div class="row__bot">
+              <span class="row__prev">Élection des délégués : le vote est ouvert</span>
+              <span class="row__badge" aria-label="2 messages non lus">2</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <span class="hexav hexav--lg hexav--dm" aria-hidden="true">IS</span>
+          <div class="row__main">
+            <div class="row__top">
+              <span class="row__name">Ibrahim Sow</span>
+              <span class="row__time">hier</span>
+            </div>
+            <div class="row__bot">
+              <span class="row__prev">Ok, je te l'apporte demain matin</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <span class="hexav hexav--lg hexav--group" aria-hidden="true">CP</span>
+          <div class="row__main">
+            <div class="row__top">
+              <span class="row__name">Club photo</span>
+              <span class="row__time">dim.</span>
+            </div>
+            <div class="row__bot">
+              <span class="row__prev">Vous : voilà les photos du forum</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <span class="hexav hexav--lg hexav--site" aria-hidden="true">VS</span>
+          <div class="row__main">
+            <div class="row__top">
+              <span class="row__name">Vie scolaire</span>
+              <span class="row__time">ven.</span>
+            </div>
+            <div class="row__bot">
+              <span class="row__prev">Sortie scolaire : autorisations à rendre</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <span class="hexav hexav--lg hexav--group" aria-hidden="true">RM</span>
+          <div class="row__main">
+            <div class="row__top">
+              <span class="row__name">Révisions maths</span>
+              <span class="row__time">mar.</span>
+            </div>
+            <div class="row__bot">
+              <span class="row__prev">Kader : qui a le chapitre 4 sous la main ?</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabbar" aria-label="Navigation principale">
+        <div class="tabs">
+          <div class="tab tab--chat">
+            <span class="ico">
+              <img src="assets/icon-chat.svg" alt="">
+              <span class="badge" aria-label="6 messages non lus">6</span>
+            </span>
+            <span class="lbl">Discussions</span>
+          </div>
+          <div class="tab tab--shop">
+            <span class="ico"><img src="assets/icon-shop.svg" alt=""></span>
+            <span class="lbl">Commerce</span>
+          </div>
+        </div>
+        <div class="tab--active">
+          <img class="hex" src="assets/nav-hex.svg" alt="">
+          <img class="ico" src="assets/icon-doc.svg" alt="">
+          <span class="lbl">Actualités</span>
+        </div>
+      </nav>
+    </section>
+    <figcaption><b>7 · Discussions</b>Salles, groupes et messages privés, avec non-lus</figcaption>
+  </figure>
+
+  <!-- ══════════ 8 · Conversation ══════════ -->
+  <figure class="shot">
+    <section class="screen s8" aria-label="Conversation — ITT2-IR">
+      <header class="appbar appbar--chat">
+        <button class="appbar__back" type="button" aria-label="Revenir en arrière">
+          <img src="assets/back-arrow.svg" alt="">
+        </button>
+        <span class="hexav chatbar__av" aria-hidden="true">IT</span>
+        <div class="chatbar__id">
+          <p class="chatbar__name">ITT2-IR</p>
+          <p class="chatbar__sub">38 membres · 12 en ligne</p>
+        </div>
+      </header>
+
+      <div class="thread">
+        <p class="daysep">Aujourd'hui</p>
+
+        <div class="msg msg--in">
+          <span class="hexav msg__av" aria-hidden="true">MO</span>
+          <div class="msg__col">
+            <span class="msg__who">Moussa</span>
+            <div class="msg__bubble">
+              <p>Salut ! Le cours de réseaux est déplacé en B2 à 10h.</p>
+            </div>
+            <span class="msg__time">14:31</span>
+          </div>
+        </div>
+
+        <div class="msg msg--in">
+          <div class="msg__col">
+            <div class="msg__bubble">
+              <p>Tu peux me renvoyer le TP3 en retour ?</p>
+            </div>
+            <span class="msg__time">14:31</span>
+          </div>
+        </div>
+
+        <div class="msg msg--out">
+          <div class="msg__col">
+            <div class="msg__bubble">
+              <p>Oui, je te l'envoie tout de suite.</p>
+            </div>
+            <span class="msg__time msg__time--read">
+              Lu <img src="assets/ic-check2.svg" alt="">
+            </span>
+          </div>
+        </div>
+
+        <div class="msg msg--in">
+          <span class="hexav hexav--group msg__av" aria-hidden="true">FA</span>
+          <div class="msg__col">
+            <span class="msg__who">Fatou</span>
+            <div class="msg__bubble msg__bubble--img">
+              <img src="assets/photo-emploi.svg"
+                   alt="Photo de l'emploi du temps d'ITT2-IR">
+            </div>
+            <span class="msg__time">14:33</span>
+          </div>
+        </div>
+
+        <div class="msg msg--in">
+          <div class="msg__col">
+            <div class="msg__bubble msg__bubble--file">
+              <span class="file__ico" aria-hidden="true">PDF</span>
+              <span>
+                <b class="file__name">tp3-reseaux.pdf</b>
+                <span class="file__size">471 Ko · 6 pages</span>
+              </span>
+            </div>
+            <span class="msg__time">14:33</span>
+          </div>
+        </div>
+
+        <div class="msg msg--out">
+          <div class="msg__col">
+            <div class="msg__bubble msg__bubble--voice">
+              <button class="play" type="button" aria-label="Lire le message vocal, 12 secondes">
+                <img src="assets/ic-play.svg" alt="">
+              </button>
+              <span class="wave" aria-hidden="true">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                <i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span class="dur">0:12</span>
+            </div>
+            <span class="msg__time msg__time--read">
+              Lu <img src="assets/ic-check2.svg" alt="">
+            </span>
+          </div>
+        </div>
+
+        <div class="msg msg--out">
+          <div class="msg__col">
+            <div class="msg__bubble">
+              <p>Merci ! Je regarde ça ce soir.</p>
+            </div>
+            <span class="msg__time msg__time--read">
+              Lu <img src="assets/ic-check2.svg" alt="">
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer" onsubmit="return false">
+        <button class="composer__add" type="button" aria-label="Joindre un fichier">
+          <img src="assets/icon-plus.svg" alt="">
+        </button>
+        <label class="sr-only" for="msg">Écrire un message</label>
+        <input class="composer__field" id="msg" type="text" placeholder="Écrire un message…"
+               autocomplete="off" spellcheck="false">
+        <button class="composer__mic" type="button" aria-label="Enregistrer un message vocal">
+          <img src="assets/ic-mic.svg" alt="">
+        </button>
+        <button class="composer__send" type="submit" aria-label="Envoyer le message">
+          <img src="assets/ic-send.svg" alt="">
+        </button>
+      </form>
+    </section>
+    <figcaption><b>8 · Conversation</b>Texte, image, fichier, vocal et accusé de lecture</figcaption>
+  </figure>
+
+</main>
+
+<!-- ══════════ Notes ══════════ -->
+<details class="notes">
+  <summary>Ce qui a été corrigé ou amélioré par rapport à la frame « No Ai »</summary>
+
+  <h3>Défauts corrigés</h3>
+  <ul>
+    <li><b>Coquille</b> « Confiiguration Manuelle » → « Configuration Manuelle ».</li>
+    <li><b>Accents manquants</b> « les regles de confidentialite » → « les règles de
+      confidentialité » ; « Carte Etudiant » → « Carte étudiant ».</li>
+    <li><b>Barre de progression à 20 %</b> : la frame affichait 3 hexagones remplis au lieu de
+      2. Le remplissage suit maintenant <code>hexagones = pourcentage / 10</code>, et la pastille
+      de % est recentrée sous le dernier hexagone atteint (au lieu d'être positionnée à la main,
+      ce qui la décalait d'un hexagone sur trois des quatre écrans).</li>
+    <li><b>Lien « Changer de serveur » invisible</b> : placé à <code>y = 890</code> sur un écran
+      de 874 px, il était rogné hors cadre sur les étapes 3 et 4. Remonté sous la ligne
+      « Serveur connecté ».</li>
+    <li><b>En-tête d'étape décalé</b> : la frame utilisait trois gauche différentes
+      (28 / 34 / 44 px) selon l'écran. Le bloc est maintenant centré de façon identique partout,
+      et la hauteur de la barre d'application est unifiée (74 px au lieu de 71 / 74 / 76).</li>
+    <li><b>Pastille d'étape hétérogène</b> : l'étape 1 utilisait un pictogramme
+      <code>icons8_1st</code>, les étapes 2 à 4 un cercle + un caractère dans une autre police.
+      Un seul composant est utilisé pour les quatre.</li>
+    <li><b>Titre de l'étape 4</b> en Roboto Bold alors que les étapes 1 à 3 sont en Medium →
+      uniformisé en Medium.</li>
+    <li><b>Pied de page</b> : « Serveur connecté » n'apparaît pas sur l'étape 1 — cohérent,
+      le serveur n'est pas encore joint à ce stade.</li>
+  </ul>
+
+  <h3>Accessibilité</h3>
+  <ul>
+    <li><b>Contrastes relevés</b> (WCAG AA 4,5:1 pour le texte, 3:1 pour les contours) :
+      <code>#A4A2A2</code> 2,5:1 → <code>#757575</code> ;
+      <code>#BFBFBF</code> 1,9:1 → <code>#757575</code> ;
+      <code>#FFB000</code> sur blanc 1,8:1 → <code>#713B00</code> pour « Passer » et les liens
+      juridiques (l'ambre reste sur fond noir de la carte étudiant, où il obtient 11,5:1) ;
+      <code>#F35A2A</code> sur le jaune 2,0:1 → <code>#713B00</code> pour « Réseau local •
+      Connecté » ; <code>#878787</code> → <code>#6B6B6B</code> ; le texte du pied de page passe
+      sur la pilule grise grâce à <code>#4A544C</code>.</li>
+    <li><b>Contours de champ</b> <code>#A4A2A2</code> (2,5:1) → <code>#949494</code> (3,0:1).
+      La bordure ambre du premier champ reste décorative : l'indicateur de focus réel est un
+      contour <code>#201E18</code> bien visible au clavier.</li>
+    <li><b>Repères sémantiques</b> : <code>lang="fr"</code>, vrais <code>&lt;label for&gt;</code>,
+      <code>aria-label</code> sur les boutons icône (retour, œil, ajout de photo),
+      <code>aria-expanded</code> sur le basculement manuel, <code>role="img" +
+      aria-label</code> sur les barres de progression.</li>
+    <li><b>Critères mot de passe réellement interactifs</b> : dans la frame, les quatre pastilles
+      sont vertes alors que le champ est vide. Ici elles passent de <code>check-off</code> à
+      <code>check-on</code> uniquement quand la règle est satisfaite.</li>
+    <li><b>Cibles tactiles</b> : les boutons de la frame font 31 à 33 px de haut, alors
+      qu'Android demande 48 dp. La maquette garde les dimensions d'origine pour rester fidèle
+      au visuel — <b>à porter à 48 dp à l'implémentation</b>, la zone cliquable des boutons
+      icône (œil, retour) étant déjà élargie à 38-44 px ici.</li>
+    <li>Le champ IP, le champ pseudo et le champ de recherche sont de vrais
+      <code>&lt;input&gt;</code>, saisissables et navigables au clavier.</li>
+  </ul>
+
+  <h3>Cohérence et données</h3>
+  <ul>
+    <li><b>Deux ambres assumés</b> et conservés tels quels, mais nommés : <code>--yellow
+      #FFBD12</code> pour les surfaces (barre d'app, panneaux, pastille d'étape) et
+      <code>--amber #FFB000</code> pour l'accent (barres de progression, CTA, badge).</li>
+    <li><b>Données personnelles</b> : les écrans 1 à 5 et 7 à 8 utilisent un exemple fictif
+      (Amina Traoré / 24T118), conformément à AGENTS.md §8 et §10 — aucune donnée d'étudiant
+      ne doit atterrir dans le dépôt. L'en-tête de l'écran 6 conserve le nom et la filière
+      (<code>Hinmaka Nyeyambe</code> / <code>ITT3-IR</code>) de la frame Figma fournie.</li>
+    <li><b>Polices</b> : Roboto et Inter sont utilisées si elles sont installées, sinon la pile
+      système (<code>Segoe UI</code>) prend le relais. Aucun appel à un CDN externe, la maquette
+      reste utilisable hors ligne sur le réseau de l'école.</li>
+    <li><b>Assets</b> : les SVG/PNG ont été exportés de Figma dans
+      <code>docs/maquettes/assets/</code> — seuls ceux réellement utilisés sont conservés
+      (41 fichiers : 36 exportés + 5 dessinés), et aucun lien vers les
+      URL temporaires du MCP ne subsiste dans le code.</li>
+    <li><b>Interactions ajoutées</b> : bascule œil/mot de passe, validation en direct des
+      critères, activation/désactivation de la configuration manuelle, alternance des couleurs
+      du loader (formes fixes) désactivée si <code>prefers-reduced-motion</code>.</li>
+    <li><b>Fil refait dans Figma</b> : l'écran 6 reproduit la frame <code>Accueil - Fil</code>
+      (402 × 874) — en-tête jaune, annonce épinglée sur carte noire, recherche, filtres et
+      liste d'annonces du site. Les textes de la frame ont été <b>uniformisés</b> en français
+      correct : « il y a 1 h » et « il y a 6 h » (sans apostrophe), « Toute l'école » et
+      « Site de l'école » (avec accent), « Voir l'annonce » (même formulation partout).</li>
+    <li><b>Piste restée ouverte</b> : le lien « Changer de serveur » n'existe dans la frame que
+      sur les étapes 3 et 4 — à confirmer s'il doit aussi figurer dès l'étape 2.</li>
+  </ul>
+
+  <h3>Écrans conçus hors frame Figma (7 à 8)</h3>
+  <ul>
+    <li><b>Fil (écran 6)</b> — reproduit la frame <code>Accueil - Fil</code> : l'annonce
+      épinglée (<code>pinned: true</code>) occupe une carte noire au-dessus de deux cartes
+      grises décalées, avec la pastille « Toute l'école » issue de <code>target.scope</code>.
+      La liste est composée d'annonces collectées sur le site (<code>source: SCHOOL_SITE</code>)
+      et les filtres « Tous / Toute l'école / Ma salle » traduisent les portées du fil. Les
+      heures sont affichées « il y a 1 h » / « il y a 6 h », sans apostrophe.</li>
+    <li><b>Discussions (écran 7)</b> — une ligne par <code>Group</code>, avec la couleur de
+      l'hexagone portant le type : <b>ambre</b> = <code>ROOM</code> (votre salle),
+      <b>crème</b> = <code>USER</code>, <b>noir</b> = <code>CHANNEL</code>,
+      <b>gris</b> = <code>DIRECT</code>. Le dernier message prévisualise le champ
+      <code>preview</code>, le compteur ambre reprend <code>unreadCount</code>. L'onglet
+      « Discussions » passe en ambre pour montrer l'état actif.</li>
+    <li><b>Conversation (écran 8)</b> — les trois valeurs de <code>Message.kind</code> :
+      <b>TEXT</b> (bulles), <b>FILE</b> (tuile « PDF » avec nom et taille), <b>VOICE</b>
+      (lecture + forme d'onde + <code>durationMs</code>). Une image jointe passe par
+      <code>kind: FILE</code> avec un MIME <code>image/*</code>. Les bulles sortantes
+      affichent l'accusé de lecture correspondant à <code>EVT_READ</code> (« Lu » +
+      double coche). Le séparateur de date et le groupe de bulles d'un même expéditeur
+      évitent de répéter le nom à chaque message.</li>
+    <li><b>Contrastes vérifiés</b> sur les nouveaux éléments : texte <code>#4E1800</code> sur
+      crème 12,2:1 ; <code>#201E18</code> sur ambre 9,1:1 ; <code>#713B00</code> sur le jaune
+      5,4:1 (sous-titre de l'en-tête de discussion) ; <code>#6B6B6B</code> sur le champ de
+      saisie 4,7:1 ; <code>#4A544C</code> sur la pastille de date 6,2:1.</li>
+    <li><b>Repris tel quel de la frame</b> : le libellé blanc <code>ITT3-IR</code> sur le jaune
+      de l'en-tête (contraste insuffisant) — à passer en brun foncé à l'implémentation si le
+      critère AA doit s'appliquer à tous les textes.</li>
+    <li><b>Assets — 41 fichiers locaux</b> : 36 exportés de Figma, dont 5 nouveaux pour
+      l'écran 6 (<code>ic-pin-fil</code>, <code>dots-pin</code>, <code>icon-adjust</code>,
+      <code>hex-annonce</code>, <code>icon-user</code>), et 5 dessinés pour les écrans 7-8
+      (<code>ic-mic</code>, <code>ic-send</code>, <code>ic-play</code>,
+      <code>ic-check2</code>, <code>photo-emploi</code>). Aucune URL temporaire du MCP ne
+      subsiste dans le code et aucune police distante n'est appelée. Les avatars des
+      discussions restent dessinés en CSS (<code>clip-path</code>).</li>
+    <li><b>À décider</b> : l'état vide du fil (aucune publication), le bouton « nouvelle
+      discussion » et l'onglet Commerce ne sont pas développés ici — hors périmètre de la
+      demande.</li>
+  </ul>
+</details>
+
+<script>
+(function () {
+  "use strict";
+
+  /* --- Afficher / masquer les mots de passe --- */
+  document.querySelectorAll(".eye").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var input = document.getElementById(btn.dataset.eye);
+      var shown = input.type === "text";
+      input.type = shown ? "password" : "text";
+      btn.setAttribute("aria-label",
+        shown ? "Afficher le mot de passe" : "Masquer le mot de passe");
+    });
+  });
+
+  /* --- Critères du mot de passe, vérifiés en direct --- */
+  var pw1 = document.getElementById("pw1");
+  var rules = {
+    len: function (v) { return v.length >= 8; },
+    num: function (v) { return /[0-9]/.test(v); },
+    up:  function (v) { return /[A-ZÀ-Þ]/.test(v); },
+    sym: function (v) { return /[^A-Za-zÀ-Þ0-9]/.test(v); }
+  };
+  if (pw1) {
+    pw1.addEventListener("input", function () {
+      var v = pw1.value;
+      document.querySelectorAll("#rules li").forEach(function (li) {
+        var ok = rules[li.dataset.rule](v);
+        li.querySelector("img").src = ok ? "assets/check-on.svg" : "assets/check-off.svg";
+        li.setAttribute("aria-label", li.textContent.trim() + (ok ? " : validé" : " : manquant"));
+      });
+    });
+  }
+
+  /* --- Bascule de la configuration manuelle --- */
+  var toggle = document.querySelector(".manual__toggle");
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+    });
+  }
+})();
+</script>
+</body>
+</html>

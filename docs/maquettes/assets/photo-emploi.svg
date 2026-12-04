@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" width="240" height="130" role="img" aria-label="Photo : emploi du temps">
+  <!-- bureau -->
+  <rect width="240" height="130" fill="#CFC7B6"/>
+
+  <!-- feuille posée -->
+  <g transform="rotate(-1.6 120 65)">
+    <rect x="26" y="9" width="188" height="112" fill="#FFFFFF"/>
+    <rect x="26" y="9" width="188" height="20" fill="#FFB000"/>
+    <g font-family="Roboto, 'Segoe UI', system-ui, sans-serif" font-size="9" font-weight="700" fill="#201E18">
+      <text x="34" y="23">EMPLOI DU TEMPS — ITT2-IR</text>
+    </g>
+
+    <!-- grille -->
+    <g stroke="#201E18" stroke-width="1" opacity="0.55">
+      <path d="M34 36 H206 M34 54 H206 M34 72 H206 M34 90 H206 M34 108 H206"/>
+      <path d="M76 36 V114 M118 36 V114 M162 36 V114"/>
+    </g>
+
+    <!-- cours -->
+    <rect x="36" y="38" width="38" height="14" fill="#FFBD12"/>
+    <rect x="120" y="56" width="40" height="14" fill="#FFBD12"/>
+    <rect x="78" y="74" width="38" height="14" fill="#FFB000"/>
+    <rect x="164" y="92" width="40" height="14" fill="#FFBD12"/>
+  </g>
+</svg>

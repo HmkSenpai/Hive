@@ -1,0 +1,4231 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFBF3">
+<title>Hive — Bienvenue · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Hive — prototype du parcours d’entrée
+   Direction : solaire, chaleureuse,illustrée.
+   Un fichier, aucune dépendance, connexions simulées.
+   ========================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  color-scheme: light;
+
+  --canvas: #F1E7D7;
+  --bg: #FFFBF3;
+  --surface: #FFFFFF;
+  --surface-2: #FFF6E5;
+  --surface-3: #FFEDCE;
+  --white: #FFFDF8;
+
+  --ink: #17130D;
+  --ink-soft: #403A2F;
+  --muted: #786F60;
+  --muted-canvas: #5D564A;
+  --line: #F0E4D0;
+  --line-strong: #E3D4BB;
+
+  --solar: #FFB000;
+  --solar-bright: #FFC63A;
+  --solar-soft: #FFE9B0;
+  --solar-ink: #201500;
+  --sky: #4F7CFF;
+  --mint: #2CB98B;
+  --coral: #FF6B4A;
+
+  --danger: #D63A2A;
+  --danger-bg: #FFECE6;
+  --danger-line: #FFD1C6;
+
+  --action-bg: #17130D;
+  --action-fg: #FFFDF8;
+  --action-hover: #282116;
+  --arrow-bg: #FFB000;
+  --arrow-fg: #17130D;
+
+  --grid-dot: rgba(23, 19, 13, .075);
+  --glow: rgba(255, 176, 0, .24);
+
+  --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --mono: "DM Mono", Consolas, "Liberation Mono", monospace;
+
+  --r-xs: 12px;
+  --r-sm: 16px;
+  --r-md: 20px;
+  --r-lg: 26px;
+  --r-xl: 32px;
+  --pill: 999px;
+
+  --shadow-card: 0 1px 0 rgba(23, 19, 13, .02), 0 18px 40px -32px rgba(23, 19, 13, .38);
+  --shadow-float: 0 30px 70px -46px rgba(23, 19, 13, .5);
+  --ease: cubic-bezier(.22, .8, .25, 1);
+  --fast: 160ms;
+  --med: 260ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #0B0A08;
+  --bg: #13110C;
+  --surface: #1D1913;
+  --surface-2: #262017;
+  --surface-3: #332A1C;
+  --white: #FFF8E9;
+
+  --ink: #FFF8E9;
+  --ink-soft: #E6DAC5;
+  --muted: #ABA08C;
+  --muted-canvas: #B8AF9D;
+  --line: #2D271D;
+  --line-strong: #40382A;
+
+  --solar: #FFC13D;
+  --solar-bright: #FFD166;
+  --solar-soft: #3A2D13;
+  --sky: #7B9BFF;
+  --mint: #45D3A3;
+  --coral: #FF8A6F;
+
+  --danger: #FF9383;
+  --danger-bg: #2E1510;
+  --danger-line: #4E241B;
+
+  --action-bg: #FFF8E9;
+  --action-fg: #17130D;
+  --action-hover: #FFE9B0;
+  --arrow-bg: #FFC13D;
+  --arrow-fg: #17130D;
+
+  --grid-dot: rgba(255, 248, 233, .055);
+  --glow: rgba(255, 193, 61, .12);
+
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, .3), 0 22px 44px -32px rgba(0, 0, 0, .9);
+  --shadow-float: 0 30px 80px -46px rgba(0, 0, 0, .95);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(880px 520px at 88% -12%, var(--glow), transparent 62%),
+    radial-gradient(720px 460px at -8% 105%, rgba(255, 214, 153, .30), transparent 64%),
+    radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color var(--med) var(--ease), color var(--med) var(--ease);
+}
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(880px 520px at 88% -12%, var(--glow), transparent 62%),
+    radial-gradient(720px 460px at -8% 105%, rgba(255, 193, 61, .06), transparent 64%),
+    radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);
+}
+
+::selection { background: var(--solar); color: #17130D; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button, input { -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: not-allowed; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+p, h1, h2, h3, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+svg { display: block; }
+
+:where(button, [tabindex], a):focus-visible {
+  outline: 2px solid var(--solar);
+  outline-offset: 3px;
+}
+input:focus-visible { outline: none; }
+
+.icon { width: 20px; height: 20px; flex: none; }
+.icon-sm { width: 16px; height: 16px; }
+.icon-xs { width: 14px; height: 14px; }
+
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* ---------- page ---------- */
+
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 28px 30px;
+}
+
+.site-head {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px 8px 15px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border: 1px solid color-mix(in srgb, #FFFFFF 55%, transparent);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(18px);
+}
+[data-theme="dark"] .site-head {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border-color: var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  justify-self: start;
+  min-width: 0;
+}
+.mark { width: 28px; height: 28px; flex: none; }
+.mark-outline { fill: var(--solar); stroke: none; }
+.mark-core { fill: var(--ink); }
+.brand-name {
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+.brand-tag {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--solar-soft);
+  border-radius: var(--pill);
+  padding: 4px 8px;
+  margin-left: 2px;
+  white-space: nowrap;
+}
+
+.steps {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.step {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: -.005em;
+  color: var(--muted);
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.step-num {
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  opacity: .58;
+}
+.step:hover { color: var(--ink); background: var(--surface); }
+.step[aria-current="step"] {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 6px 14px -10px rgba(23, 19, 13, .6);
+}
+.step[aria-current="step"] .step-num { color: var(--solar); opacity: 1; }
+
+.head-tools {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  display: inline-grid;
+  place-items: center;
+  transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.icon-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+.icon-btn:active { transform: translateY(1px); }
+
+/* ---------- stage ---------- */
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(390px, 1fr) 362px;
+  gap: clamp(32px, 6vw, 78px);
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 0 0;
+  align-items: start;
+}
+
+.device-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+
+.device-caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted-canvas);
+}
+.device-caption .hex-dot { background: var(--solar); }
+
+/* ---------- téléphone ---------- */
+
+.device {
+  width: 396px;
+  height: clamp(620px, calc(100dvh - 158px), 844px);
+  padding: 9px;
+  border-radius: 50px;
+  background: linear-gradient(155deg, #FFFDF7 0%, #F2E7D4 52%, #E7D9C2 100%);
+  border: 1px solid rgba(23, 19, 13, .15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    0 50px 90px -55px rgba(23, 19, 13, .58),
+    0 18px 32px -26px rgba(23, 19, 13, .3);
+  position: relative;
+}
+[data-theme="dark"] .device {
+  background: linear-gradient(155deg, #2B261E 0%, #16130E 55%, #0A0907 100%);
+  border-color: rgba(255, 248, 233, .12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .08),
+    0 50px 100px -50px rgba(0, 0, 0, .95),
+    0 18px 32px -26px rgba(0, 0, 0, .8);
+}
+
+.device-screen {
+  position: relative;
+  height: 100%;
+  border-radius: 42px;
+  overflow: hidden;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px rgba(23, 19, 13, .08);
+}
+[data-theme="dark"] .device-screen { box-shadow: inset 0 0 0 1px rgba(255, 248, 233, .06); }
+
+.statusbar {
+  flex: none;
+  position: relative;
+  z-index: 6;
+  height: 44px;
+  padding: 7px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  transition: background-color var(--med) var(--ease), color var(--med) var(--ease);
+}
+.device-screen.has-hero .statusbar {
+  background: var(--solar);
+  color: #17130D;
+}
+
+.status-icons { display: flex; align-items: center; gap: 6px; }
+.status-icons .icon { width: 15px; height: 15px; }
+.battery { width: 22px; height: 12px; }
+.battery .shell { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: .55; }
+.battery .level { fill: currentColor; opacity: .92; }
+
+.camera {
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #080705;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .1);
+  z-index: 7;
+}
+
+.app {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity var(--med) var(--ease), transform var(--med) var(--ease), visibility var(--med);
+}
+.screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.screen .app-top {
+  flex: none;
+  height: 54px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.screen .scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+  scrollbar-width: none;
+}
+.screen .scroll::-webkit-scrollbar { display: none; }
+
+.gesture-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ---------- partagé ---------- */
+
+.brand-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+}
+.brand-sm .mark { width: 22px; height: 22px; }
+.brand-sm .brand-name { font-size: 16px; letter-spacing: -.045em; }
+
+.on-amber { color: #17130D; }
+.on-amber .brand-name, .on-amber .display, .on-amber .lead { color: #17130D; }
+.on-amber .mark-outline { fill: #17130D; }
+.on-amber .mark-core { fill: var(--solar); }
+.on-amber .eyebrow { color: rgba(23, 19, 13, .62); }
+.on-amber .eyebrow::before { background: #17130D; }
+.on-amber .lead { color: rgba(23, 19, 13, .72); }
+
+.hex-dot {
+  width: 7px;
+  height: 8.1px;
+  flex: none;
+  background: var(--solar);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.net-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px 0 9px;
+  border-radius: var(--pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: -.005em;
+  white-space: nowrap;
+}
+.net-chip .hex-dot { background: var(--muted); }
+.net-chip.is-online { background: rgba(23, 19, 13, .92); border-color: transparent; color: #FFF8EC; }
+.net-chip.is-online .hex-dot { background: var(--mint); }
+.net-chip.is-offline { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger); }
+.net-chip.is-offline .hex-dot { background: var(--danger); }
+
+.back-btn {
+  width: 38px;
+  height: 38px;
+  margin-left: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  box-shadow: 0 6px 14px -12px rgba(23, 19, 13, .3);
+}
+.back-btn:hover { border-color: var(--line-strong); }
+
+.top-counter {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .08em;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  padding: 5px 9px;
+}
+.top-counter.is-dark { background: rgba(23, 19, 13, .12); border-color: transparent; color: rgba(23, 19, 13, .68); }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6.9px;
+  background: var(--solar);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  flex: none;
+}
+
+.display {
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.display:focus { outline: none; }
+.display:focus-visible { outline: 2px solid var(--solar); outline-offset: 4px; border-radius: 6px; }
+.display .hl {
+  display: inline;
+  background-image: linear-gradient(180deg, transparent 58%, var(--solar-soft) 58%, var(--solar-soft) 93%, transparent 93%);
+  padding: 0 2px;
+  margin: 0 -2px;
+}
+
+.lead {
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: var(--muted);
+  letter-spacing: -.002em;
+}
+.lead strong { color: var(--ink-soft); font-weight: 700; }
+
+.hero-copy { display: flex; flex-direction: column; gap: 8px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--pill);
+  min-height: 56px;
+  padding: 0 8px 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -.012em;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+.btn .icon { width: 30px; height: 30px; padding: 7px; border-radius: 50%; }
+.btn-primary {
+  width: 100%;
+  background: var(--action-bg);
+  border-color: var(--action-bg);
+  color: var(--action-fg);
+  box-shadow: 0 16px 26px -20px rgba(23, 19, 13, .65);
+}
+.btn-primary .icon { background: var(--arrow-bg); color: var(--arrow-fg); }
+.btn-primary:hover:not(:disabled) { background: var(--action-hover); border-color: var(--action-hover); transform: translateY(-1px); }
+.btn-primary:active:not(:disabled) { transform: none; }
+.btn-primary:disabled {
+  background: var(--surface-3);
+  border-color: var(--surface-3);
+  color: var(--muted);
+  box-shadow: none;
+}
+.btn-primary:disabled .icon { background: var(--line); color: var(--muted); }
+.btn-primary.is-loading { justify-content: center; }
+.btn-primary.is-loading .icon { display: none; }
+
+.btn-ghost {
+  width: 100%;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  color: var(--ink);
+  justify-content: center;
+}
+.btn-ghost:hover:not(:disabled) { border-color: var(--ink); }
+.btn-sm {
+  width: auto;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 15px;
+  font-size: 12px;
+}
+
+.btn .btn-spinner { display: none; }
+.btn.is-loading .btn-spinner { display: block; }
+.btn.is-loading .btn-label { opacity: .9; }
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: spin .7s linear infinite;
+  flex: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.link-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -.005em;
+  text-align: left;
+  text-decoration: none;
+}
+.link-btn:hover { color: var(--muted); }
+.link-btn.is-accent { color: var(--ink); }
+.link-btn .icon { width: 13px; height: 13px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.label { font-size: 11px; font-weight: 700; letter-spacing: .005em; color: var(--ink); }
+.label-hint { font-family: var(--mono); font-size: 8.5px; color: var(--muted); letter-spacing: .02em; }
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+.input-wrap:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px var(--solar-soft);
+}
+.input-wrap.is-error { border-color: var(--danger); }
+.input-wrap.is-error:focus-within { box-shadow: 0 0 0 4px var(--danger-bg); }
+
+.input-wrap input {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  padding: 0 15px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.005em;
+}
+.input-wrap input::placeholder { color: var(--muted); opacity: .8; }
+.input-wrap.is-mono input {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.input-wrap.has-suffix input { padding-right: 4px; }
+
+.pw-toggle {
+  appearance: none;
+  border: 0;
+  width: 38px;
+  height: 38px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.pw-toggle:hover { background: var(--surface-3); color: var(--ink); }
+.pw-toggle .icon { width: 17px; height: 17px; }
+
+.hint { font-size: 10px; line-height: 1.45; color: var(--muted); }
+.field-error { display: flex; gap: 6px; align-items: flex-start; font-size: 10.5px; line-height: 1.45; color: var(--danger); }
+.field-error .icon { width: 13px; height: 13px; margin-top: 1px; }
+
+.alert {
+  display: flex;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid var(--danger-line);
+  border-radius: var(--r-sm);
+  background: var(--danger-bg);
+  color: var(--ink);
+}
+.alert > .icon { color: var(--danger); width: 16px; height: 16px; margin-top: 1px; flex: none; }
+.alert-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.alert-title { font-size: 11.5px; font-weight: 700; letter-spacing: -.005em; }
+.alert-body { font-size: 10.5px; line-height: 1.5; color: var(--ink-soft); }
+.alert-actions { display: flex; gap: 13px; margin-top: 4px; flex-wrap: wrap; }
+
+.info-strip {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--solar-soft);
+  border: 1px solid color-mix(in srgb, var(--solar) 26%, transparent);
+}
+.info-ico {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--solar);
+  display: grid;
+  place-items: center;
+}
+.info-ico .icon { width: 14px; height: 14px; }
+.info-strip p { font-size: 10.5px; line-height: 1.5; color: var(--ink-soft); }
+.info-strip strong { color: var(--ink); font-weight: 700; }
+
+.micro-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.micro-note .icon { width: 12px; height: 12px; flex: none; }
+.micro-note strong { color: var(--ink-soft); font-weight: 700; }
+
+.divider { height: 1px; background: var(--line); }
+
+.hex-avatar {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--solar);
+  color: #17130D;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  position: relative;
+}
+.hex-avatar.is-soft { background: var(--solar-soft); color: var(--ink); }
+
+.hex-tile {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 15px;
+  background: var(--solar);
+  color: #17130D;
+  display: grid;
+  place-items: center;
+}
+.hex-tile .icon { width: 21px; height: 21px; }
+.hex-tile.is-soft { background: var(--solar-soft); color: var(--ink); }
+
+.sheet-intro { font-size: 12px; line-height: 1.55; color: var(--ink-soft); }
+
+/* ---------- rail ---------- */
+
+.rail {
+  position: sticky;
+  top: 98px;
+  align-self: start;
+  min-width: 0;
+}
+.rail-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  padding: 23px;
+  border-radius: var(--r-xl);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border: 1px solid color-mix(in srgb, #FFFFFF 55%, transparent);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(16px);
+}
+[data-theme="dark"] .rail-inner {
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  border-color: var(--line);
+}
+.rail-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--solar-soft);
+  border-radius: var(--pill);
+  padding: 5px 8px;
+}
+.rail-step::before {
+  content: "";
+  width: 5px; height: 5.8px;
+  background: var(--solar);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.rail h2 {
+  font-family: var(--display);
+  font-size: 29px;
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  margin-top: 10px;
+}
+.rail-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.rail-block {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rail-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.rail-block-head h3 {
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rail-block-head .mono { font-size: 8px; letter-spacing: .08em; color: var(--muted); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  border-radius: var(--pill);
+  padding: 6px 9px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: -.005em;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.chip:hover { border-color: var(--line-strong); color: var(--ink); }
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.notes { display: flex; flex-direction: column; }
+.notes li {
+  display: grid;
+  grid-template-columns: 19px 1fr;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.notes li:first-child { padding-top: 0; }
+.notes li:last-child { border-bottom: 0; padding-bottom: 0; }
+.note-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: .02em;
+}
+
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.swatch { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.swatch i {
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  display: block;
+}
+.swatch small {
+  font-size: 8px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.type-spec { display: flex; align-items: center; gap: 11px; padding-top: 3px; }
+.type-aa {
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: .9;
+  font-weight: 700;
+  letter-spacing: -.06em;
+  color: var(--ink);
+}
+.type-name { font-size: 11px; font-weight: 700; color: var(--ink-soft); }
+.type-meta { font-family: var(--mono); font-size: 8px; letter-spacing: .02em; color: var(--muted); margin-top: 2px; }
+.rail-foot {
+  font-size: 9px;
+  line-height: 1.5;
+  color: var(--muted);
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.mobile-states {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 430px;
+  padding: 0 2px;
+}
+.mobile-states .ms-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted-canvas);
+}
+
+/* =========================================================
+   Écran 1 — Découverte
+   ========================================================= */
+
+.discover-screen .hero {
+  position: relative;
+  flex: none;
+  background: var(--solar);
+  color: #17130D;
+  padding-bottom: 14px;
+  overflow: hidden;
+}
+.discover-screen .hero::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: -110px;
+  top: -130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .18);
+}
+.discover-screen .hero::after {
+  content: "";
+  position: absolute;
+  left: -50px;
+  bottom: -95px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 28px solid rgba(23, 19, 13, .055);
+}
+.discover-screen .hero .app-top {
+  height: 50px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 3;
+}
+.discover-screen .hero .net-chip { flex: none; }
+
+.hero-art {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin: -4px 0 0;
+}
+.hero-art svg {
+  width: 220px;
+  height: 140px;
+  overflow: visible;
+}
+
+.discover-screen .scroll {
+  margin-top: -16px;
+  border-radius: 28px 28px 0 0;
+  background: var(--bg);
+  padding: 15px 20px 18px;
+  gap: 10px;
+  box-shadow: 0 -24px 34px -34px rgba(23, 19, 13, .55);
+}
+.screen .scroll > :not(.success-pane) { flex-shrink: 0; }
+.discover-screen .hero-copy { gap: 7px; }
+.discover-screen .display { font-size: 33px; }
+.discover-screen .lead { max-width: 304px; }
+
+.detect-card {
+  padding: 12px;
+  border-radius: 24px;
+}
+.pane { display: flex; flex-direction: column; gap: 10px; }
+.pane[hidden] { display: none !important; }
+
+.found-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+}
+.pane-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pane-kicker .hex-dot { width: 6px; height: 6.9px; background: var(--mint); }
+.latency {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  padding: 4px 7px;
+}
+.latency::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.server-ident {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.server-ident .hex-tile { border-radius: 16px; }
+.server-name {
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+.server-address {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .015em;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.server-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: -1px 0 1px;
+}
+.server-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: var(--pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 8.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.server-meta .icon { width: 10px; height: 10px; }
+.detect-card .btn-primary { min-height: 50px; font-size: 13.5px; }
+.detect-card .btn-primary .icon { width: 27px; height: 27px; padding: 6px; }
+.detect-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+}
+.detect-foot .link-btn { color: var(--muted); font-size: 10px; }
+.detect-foot .link-btn:hover { color: var(--ink); }
+.tls-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .03em;
+  color: var(--muted);
+}
+.tls-badge .icon { width: 10px; height: 10px; }
+
+/* scan */
+.scan-top { display: flex; align-items: center; gap: 12px; }
+.scan-orb {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--solar-soft);
+  display: grid;
+  place-items: center;
+}
+.scan-orb::before,
+.scan-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--solar);
+  animation: radar 2.4s var(--ease) infinite;
+}
+.scan-orb::after { animation-delay: 1.2s; }
+.scan-orb .core {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--solar);
+  display: grid;
+  place-items: center;
+  color: #17130D;
+  position: relative;
+  z-index: 1;
+}
+.scan-orb .core .icon { width: 13px; height: 13px; }
+@keyframes radar {
+  0% { transform: scale(.48); opacity: .9; }
+  80%, 100% { transform: scale(1.06); opacity: 0; }
+}
+.scan-copy { min-width: 0; }
+.scan-title { font-size: 13.5px; font-weight: 750; letter-spacing: -.02em; }
+.scan-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.scan-track {
+  height: 5px;
+  border-radius: var(--pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.scan-fill {
+  display: block;
+  height: 100%;
+  width: 42%;
+  border-radius: inherit;
+  background: var(--solar);
+  animation: scanSlide 1.8s var(--ease) infinite;
+}
+@keyframes scanSlide {
+  0% { transform: translateX(-105%); }
+  100% { transform: translateX(250%); }
+}
+.scan-steps {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+.scan-steps i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+/* offline */
+.offline-top { display: flex; gap: 11px; align-items: flex-start; }
+.offline-ico {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--danger-bg);
+  color: var(--danger);
+  display: grid;
+  place-items: center;
+}
+.offline-ico .icon { width: 19px; height: 19px; }
+.offline-title { font-size: 13.5px; font-weight: 750; letter-spacing: -.02em; }
+.offline-sub { font-size: 10.5px; line-height: 1.5; color: var(--muted); margin-top: 3px; }
+.offline-actions { display: grid; grid-template-columns: 1fr auto; gap: 7px; }
+.offline-actions .btn { min-height: 48px; }
+.offline-actions .btn-primary { padding-left: 16px; font-size: 12px; }
+.offline-actions .btn-primary .icon { width: 26px; height: 26px; padding: 6px; }
+.offline-actions .btn-ghost { width: 48px; min-width: 48px; padding: 0; border-radius: 50%; border-width: 1.5px; }
+
+/* manual */
+.manual {
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.manual-toggle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  min-height: 50px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.manual-toggle:hover { background: var(--surface-2); }
+.manual-ico {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--solar-soft);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.manual-ico .icon { width: 14px; height: 14px; }
+.manual-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.manual-title { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: -.01em; }
+.manual-sub { display: block; font-size: 9.5px; color: var(--muted); margin-top: 1px; }
+.manual-chevron {
+  color: var(--muted);
+  transition: transform var(--med) var(--ease);
+  flex: none;
+}
+.manual-chevron .icon { width: 14px; height: 14px; }
+.manual-toggle[aria-expanded="true"] .manual-chevron { transform: rotate(180deg); }
+.manual-panel { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 9px; }
+.manual-row { display: grid; grid-template-columns: 1fr auto; gap: 7px; align-items: start; }
+.manual-row .field { gap: 5px; }
+.manual-row .input-wrap { min-height: 48px; border-radius: 14px; }
+.manual-row .input-wrap input { height: 46px; font-size: 13px; }
+.manual-row .btn { min-height: 48px; align-self: end; }
+.manual-hint { font-size: 9px; color: var(--muted); line-height: 1.45; }
+.manual-hint code {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  background: var(--surface-2);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.manual-feedback:empty { display: none; }
+.manual-feedback {
+  font-size: 10px;
+  line-height: 1.5;
+  border-radius: 10px;
+  padding: 8px 9px;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.manual-feedback.is-ok { background: color-mix(in srgb, var(--mint) 12%, transparent); color: var(--ink-soft); }
+.manual-feedback.is-bad { background: var(--danger-bg); color: var(--danger); }
+.manual-feedback .icon { width: 12px; height: 12px; margin-top: 1px; flex: none; }
+.manual-feedback strong { color: var(--ink); }
+
+.discovery-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.discovery-foot .link-btn {
+  color: var(--ink-soft);
+  font-size: 10.5px;
+}
+.discovery-foot .link-btn .icon { width: 13px; height: 13px; color: var(--muted); }
+.discovery-foot .micro-note { justify-content: flex-end; text-align: right; }
+
+/* =========================================================
+   Écran 2 — Connexion
+   ========================================================= */
+
+.login-screen .scroll {
+  padding-top: 10px;
+  padding-bottom: 20px;
+  gap: 13px;
+}
+.login-hello {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 3px;
+}
+.login-hello .hero-copy { gap: 8px; min-width: 0; }
+.login-hello .display { font-size: 36px; }
+.hello-badge {
+  position: relative;
+  flex: none;
+  width: 62px;
+  height: 62px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--solar);
+  color: #17130D;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 24px -16px rgba(23, 19, 13, .48);
+}
+.hello-badge .icon { width: 27px; height: 27px; }
+.hello-badge .spark {
+  position: absolute;
+  top: -5px;
+  right: -3px;
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  color: var(--sky);
+}
+.hello-badge .spark .icon { width: 19px; height: 19px; }
+.hello-badge .dot {
+  position: absolute;
+  left: -2px;
+  bottom: 7px;
+  width: 10px;
+  height: 11.5px;
+  background: var(--coral);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.server-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 8px 10px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+.sb-ico {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--solar);
+  color: #17130D;
+  display: grid;
+  place-items: center;
+}
+.sb-ico .icon { width: 17px; height: 17px; }
+.sb-ico::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 2px solid var(--surface);
+}
+.sb-copy { min-width: 0; flex: 1; }
+.sb-title {
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: -.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sb-title .mini {
+  font-family: var(--mono);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--mint);
+}
+.sb-address {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.sb-change {
+  appearance: none;
+  border: 0;
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: var(--pill);
+  height: 30px;
+  padding: 0 10px;
+  font-size: 9.5px;
+  font-weight: 700;
+  flex: none;
+}
+.sb-change:hover { background: var(--solar-soft); }
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.login-form .field { gap: 6px; }
+.login-form .input-wrap { min-height: 55px; }
+
+.form-extras {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: -5px;
+}
+.form-extras .link-btn { font-size: 10px; color: var(--muted); }
+.form-extras .link-btn:hover { color: var(--ink); }
+
+.login-form .btn-primary { margin-top: 1px; }
+
+.login-foot { display: flex; flex-direction: column; gap: 9px; padding-top: 1px; }
+
+/* =========================================================
+   Écran 3 — Activation
+   ========================================================= */
+
+.activate-screen .hero {
+  position: relative;
+  flex: none;
+  background: var(--solar);
+  color: #17130D;
+  padding-bottom: 16px;
+  overflow: hidden;
+}
+.activate-screen .hero::before {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: 10px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 30px solid rgba(255, 255, 255, .16);
+}
+.activate-screen .hero .app-top {
+  height: 50px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 3;
+}
+.secure-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: var(--pill);
+  background: rgba(23, 19, 13, .1);
+  color: rgba(23, 19, 13, .76);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.secure-chip .icon { width: 11px; height: 11px; }
+.activate-hero-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 20px 0;
+}
+.activate-hero-copy { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.activate-hero-copy .display { font-size: 34px; }
+.activate-hero-copy .lead {
+  color: rgba(23, 19, 13, .7);
+  font-size: 11.5px;
+  line-height: 1.45;
+  max-width: 200px;
+}
+.activate-art { flex: none; width: 126px; height: 120px; }
+.activate-art svg { width: 100%; height: 100%; }
+
+.activate-screen .scroll {
+  margin-top: -22px;
+  border-radius: 27px 27px 0 0;
+  background: var(--bg);
+  padding: 15px 20px 16px;
+  gap: 10px;
+  box-shadow: 0 -24px 34px -34px rgba(23, 19, 13, .5);
+}
+
+.identity-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+.identity-card .hex-avatar {
+  width: 43px;
+  height: 43px;
+  font-size: 12px;
+  background: var(--solar-soft);
+  color: var(--ink);
+}
+.identity-main { min-width: 0; flex: 1; }
+.identity-name { font-size: 13.5px; font-weight: 750; letter-spacing: -.02em; }
+.identity-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--muted);
+}
+.identity-meta i { width: 2px; height: 2px; border-radius: 50%; background: var(--muted); }
+.identity-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  border-radius: var(--pill);
+  padding: 4px 7px;
+  background: color-mix(in srgb, var(--mint) 13%, transparent);
+  color: color-mix(in srgb, var(--mint) 72%, var(--ink));
+  font-size: 8px;
+  font-weight: 700;
+}
+.identity-ok .icon { width: 9px; height: 9px; }
+
+.activation-intro {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  padding: 0 2px;
+}
+.activation-intro strong { color: var(--ink); font-weight: 700; }
+
+.activation-form { display: flex; flex-direction: column; gap: 8px; }
+.activation-form .field { gap: 5px; }
+.activation-form .input-wrap { min-height: 51px; border-radius: 16px; }
+.activation-form .input-wrap input { height: 49px; font-size: 15px; }
+.activation-form .pw-toggle { width: 34px; height: 34px; margin-right: 6px; }
+
+.criteria {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 10px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.crit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--muted);
+  transition: color var(--fast) var(--ease);
+}
+.crit + .crit { border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent); }
+.crit-dot {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  color: transparent;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.crit-dot .icon { width: 9px; height: 9px; }
+.crit.is-met { color: var(--ink); }
+.crit.is-met .crit-dot {
+  background: var(--solar);
+  border-color: var(--solar);
+  color: #17130D;
+}
+.crit .crit-label { flex: 1; }
+.crit .crit-state {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: .04em;
+  color: var(--muted);
+  opacity: .65;
+}
+.crit.is-met .crit-state { color: var(--ink); opacity: .55; }
+
+.activation-form .btn-primary { min-height: 52px; font-size: 13px; }
+.activation-form .btn-primary .btn-label { max-width: 230px; }
+
+.room-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--solar-soft);
+  border: 1px solid color-mix(in srgb, var(--solar) 24%, transparent);
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.room-note .icon { width: 14px; height: 14px; flex: none; color: var(--ink); }
+.room-note strong { color: var(--ink); font-weight: 700; }
+
+/* succès */
+.activate-screen.is-success { background: var(--solar); }
+.activate-screen.is-success .hero { display: none; }
+.activate-screen.is-success .scroll {
+  margin-top: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 18px 22px 20px;
+  box-shadow: none;
+  display: flex;
+}
+.activate-screen.is-success .gesture-bar { background: rgba(23, 19, 13, .25); }
+
+.success-pane {
+  flex: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  color: #17130D;
+  padding: 8px 0;
+}
+.success-visual {
+  position: relative;
+  width: 160px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.success-badge {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #FFFDF8;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 22px 36px -22px rgba(23, 19, 13, .45);
+  position: relative;
+  z-index: 2;
+}
+.success-check { width: 44px; height: 44px; color: #17130D; }
+.success-check path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  animation: drawCheck .55s var(--ease) .15s forwards;
+}
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+.confetti { position: absolute; inset: 0; pointer-events: none; }
+.confetti span {
+  position: absolute;
+  display: block;
+}
+.confetti .c1 {
+  width: 14px; height: 16.1px;
+  background: var(--sky);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  left: 17px; top: 33px;
+  transform: rotate(-16deg);
+}
+.confetti .c2 {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--coral);
+  right: 21px; top: 24px;
+}
+.confetti .c3 {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #17130D;
+  left: 38px; bottom: 22px;
+  opacity: .55;
+}
+.confetti .c4 {
+  width: 18px; height: 5px;
+  border-radius: 4px;
+  background: #FFFDF8;
+  right: 30px; bottom: 33px;
+  transform: rotate(31deg);
+}
+.confetti .c5 {
+  width: 6px; height: 7px;
+  background: #17130D;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  right: 13px; bottom: 74px;
+  opacity: .5;
+}
+.success-kicker {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: rgba(23, 19, 13, .6);
+}
+.success-pane .display { font-size: 38px; color: #17130D; }
+.success-pane .display .hl-cream {
+  background: #FFFDF8;
+  border-radius: 7px;
+  padding: 0 5px;
+  margin: 0 -2px;
+  display: inline-block;
+  transform: rotate(-1.5deg);
+}
+.success-lead {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(23, 19, 13, .7);
+  max-width: 280px;
+}
+.success-lead strong { color: #17130D; font-weight: 750; }
+.success-room {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: 18px;
+  background: #17130D;
+  color: #FFF8EC;
+  text-align: left;
+  margin-top: 3px;
+}
+.success-room .hex-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--solar);
+  color: #17130D;
+}
+.success-room .hex-tile .icon { width: 16px; height: 16px; }
+.success-room .sr-copy { flex: 1; min-width: 0; }
+.success-room .sr-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 236, .58);
+}
+.success-room .sr-title { font-size: 13px; font-weight: 750; margin-top: 1px; }
+.success-room .sr-meta { font-size: 9.5px; color: rgba(255, 248, 236, .62); margin-top: 1px; }
+.success-room .icon-check {
+  width: 17px; height: 17px;
+  color: var(--solar);
+  flex: none;
+}
+.success-actions { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 5px; }
+.success-actions .btn-primary {
+  background: #17130D;
+  border-color: #17130D;
+  color: #FFF8EC;
+}
+.success-actions .btn-primary .icon { background: var(--solar); color: #17130D; }
+.success-actions .link-btn {
+  justify-content: center;
+  color: rgba(23, 19, 13, .68);
+  font-size: 10px;
+}
+
+/* =========================================================
+   Écran bonus — Accueil
+   ========================================================= */
+
+.home-screen .scroll {
+  padding: 1px 20px 92px;
+  gap: 15px;
+}
+.home-greeting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0 1px;
+}
+.home-greeting .hex-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 17px;
+  font-size: 14px;
+  background: var(--solar);
+  color: #17130D;
+}
+.home-greeting .hex-avatar::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 2.5px solid var(--bg);
+}
+.home-id { flex: 1; min-width: 0; }
+.home-hello {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.home-name {
+  font-family: var(--display);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  margin-top: 1px;
+}
+.home-name span { color: var(--muted); font-weight: 500; }
+.home-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 9px;
+  color: var(--muted);
+}
+.home-sub .mini-pill {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  padding: 3px 6px;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: .03em;
+  color: var(--ink-soft);
+}
+.home-sub .live-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+.bell-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.bell-btn .icon { width: 18px; height: 18px; }
+.bell-btn::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+  border: 1.5px solid var(--surface);
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 16px;
+  box-shadow: 0 22px 36px -30px rgba(23, 19, 13, .8);
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  width: 152px;
+  height: 175px;
+  right: -34px;
+  top: -42px;
+  background: var(--solar);
+  opacity: .13;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  transform: rotate(13deg);
+}
+.home-hero::after {
+  content: "";
+  position: absolute;
+  width: 94px;
+  height: 94px;
+  right: 20px;
+  bottom: -48px;
+  border-radius: 50%;
+  border: 15px solid var(--solar);
+  opacity: .16;
+}
+.hh-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hh-tag {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--bg) 58%, transparent);
+}
+.hh-hex {
+  width: 8px; height: 9.2px;
+  background: var(--solar);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.hh-count {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 9px;
+}
+.hh-count strong {
+  font-family: var(--display);
+  font-size: 54px;
+  line-height: .78;
+  font-weight: 700;
+  letter-spacing: -.07em;
+  color: var(--solar);
+}
+.hh-count span {
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 650;
+  color: color-mix(in srgb, var(--bg) 84%, transparent);
+  padding-bottom: 2px;
+}
+.hh-sub {
+  position: relative;
+  z-index: 1;
+  font-size: 10px;
+  color: color-mix(in srgb, var(--bg) 58%, transparent);
+  margin-top: 6px;
+}
+.hh-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+}
+.hh-btn {
+  appearance: none;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--solar);
+  color: #17130D;
+  height: 36px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 750;
+}
+.hh-btn .icon { width: 13px; height: 13px; }
+.hh-btn:hover { background: var(--solar-bright); }
+.hh-ghost {
+  appearance: none;
+  border: 1px solid color-mix(in srgb, var(--bg) 22%, transparent);
+  background: transparent;
+  color: var(--bg);
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--pill);
+  font-size: 10px;
+  font-weight: 600;
+}
+.hh-ghost:hover { background: color-mix(in srgb, var(--bg) 8%, transparent); }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+.section-title {
+  font-size: 12.5px;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+.section-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 9.5px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.section-link:hover { color: var(--ink); }
+
+.pinned-card {
+  padding: 12px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.pinned-top { display: flex; align-items: center; gap: 6px; }
+.pin-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: var(--pill);
+  background: color-mix(in srgb, var(--coral) 13%, transparent);
+  color: color-mix(in srgb, var(--coral) 80%, var(--ink));
+  font-size: 7.5px;
+  font-weight: 750;
+  letter-spacing: .02em;
+}
+.pin-tag .icon { width: 9px; height: 9px; }
+.pinned-time {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: var(--muted);
+  margin-left: auto;
+}
+.pinned-title {
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+.pinned-body { font-size: 10px; line-height: 1.5; color: var(--muted); }
+.pinned-foot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+.pinned-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--solar-soft);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 7px;
+  font-weight: 800;
+}
+.pinned-author { font-size: 8.5px; color: var(--muted); }
+.pinned-author strong { color: var(--ink-soft); font-weight: 700; }
+
+.room-list { display: flex; flex-direction: column; gap: 7px; }
+.room-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.room-row:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.room-avatar {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.room-avatar.a { background: var(--solar); color: #17130D; }
+.room-avatar.b { background: color-mix(in srgb, var(--sky) 15%, transparent); color: var(--sky); }
+.room-avatar.c { background: color-mix(in srgb, var(--coral) 14%, transparent); color: var(--coral); }
+.room-copy { flex: 1; min-width: 0; }
+.room-name { font-size: 10.5px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 6px; }
+.room-unread {
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: var(--pill);
+  background: var(--solar);
+  color: #17130D;
+  font-size: 7.5px;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+}
+.room-snippet {
+  font-size: 9px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+.room-time { font-family: var(--mono); font-size: 7.5px; color: var(--muted); flex: none; align-self: flex-start; padding-top: 2px; }
+
+.tabbar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 12;
+  height: 62px;
+  padding: 5px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 -12px 30px -24px rgba(23, 19, 13, .4), 0 10px 24px -18px rgba(23, 19, 13, .25);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+.tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  border-radius: 17px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: -.005em;
+  position: relative;
+}
+.tab .icon { width: 18px; height: 18px; }
+.tab[aria-current="page"] {
+  background: var(--solar);
+  color: #17130D;
+}
+.tab-badge {
+  position: absolute;
+  top: 6px;
+  right: 50%;
+  transform: translateX(17px);
+  min-width: 12px;
+  height: 12px;
+  padding: 0 3px;
+  border-radius: var(--pill);
+  background: var(--coral);
+  color: #FFFDF8;
+  font-size: 6.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--surface);
+}
+
+/* ---------- feuille & toast ---------- */
+
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 12, 8, .46);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity var(--med) var(--ease);
+}
+.sheet-backdrop.is-open { opacity: 1; }
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  max-height: 88%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-radius: 30px 30px 0 0;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -30px 60px -30px rgba(0, 0, 0, .4);
+  transform: translateY(103%);
+  transition: transform 320ms var(--ease);
+  overflow: hidden;
+}
+.sheet.is-open { transform: none; }
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: var(--pill);
+  background: var(--line-strong);
+  margin: 9px auto 0;
+  flex: none;
+}
+.sheet-head {
+  flex: none;
+  padding: 12px 18px 11px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sheet-kicker {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.sheet-head h2 {
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+.sheet-close {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 2px;
+}
+.sheet-close .icon { width: 15px; height: 15px; }
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 18px 14px;
+  scrollbar-width: none;
+}
+.sheet-body::-webkit-scrollbar { display: none; }
+.sheet-foot {
+  flex: none;
+  padding: 11px 18px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.sheet-foot .btn { min-height: 52px; }
+
+.diag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 13px;
+}
+.diag-list li {
+  display: grid;
+  grid-template-columns: 25px 1fr;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.diag-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.diag-num {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--solar);
+  color: #17130D;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 500;
+}
+.diag-title { font-size: 11.5px; font-weight: 750; color: var(--ink); letter-spacing: -.01em; margin-bottom: 2px; }
+.server-pin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--muted);
+}
+.server-pin .hex-dot { background: var(--mint); }
+
+.toast {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 18px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 16px;
+  background: #17130D;
+  color: #FFF8EC;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  box-shadow: 0 18px 30px -20px rgba(0, 0, 0, .7);
+  transform: translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--med) var(--ease), transform var(--med) var(--ease);
+}
+.toast.is-visible { opacity: 1; transform: none; }
+.toast-ico {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--solar);
+  color: #17130D;
+  display: grid;
+  place-items: center;
+}
+.toast-ico .icon { width: 12px; height: 12px; }
+
+/* ---------- adaptations ---------- */
+
+@media (max-width: 1160px) {
+  .stage {
+    grid-template-columns: minmax(390px, 1fr);
+    max-width: 560px;
+    gap: 16px;
+    padding-top: 24px;
+  }
+  .rail { display: none; }
+  .mobile-states { display: flex; }
+  .device {
+    height: clamp(590px, calc(100dvh - 206px), 844px);
+  }
+}
+
+@media (max-width: 860px) {
+  .page { padding: 14px 18px 24px; }
+  .site-head { gap: 10px; padding-left: 12px; }
+  .step { padding: 8px 9px; font-size: 10.5px; }
+  .step-num { display: none; }
+  .brand-tag { display: none; }
+}
+
+@media (max-width: 760px) {
+  .page { padding: 9px 10px 18px; }
+  .site-head {
+    grid-template-columns: auto 1fr;
+    gap: 4px 10px;
+    padding: 7px 9px;
+    border-radius: 18px;
+  }
+  .brand { grid-column: 1; grid-row: 1; }
+  .head-tools { grid-column: 2; grid-row: 1; }
+  .steps {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    margin-top: 4px;
+    padding: 3px;
+    justify-content: stretch;
+  }
+  .step { flex: 1; justify-content: center; padding: 7px 3px; font-size: 10px; gap: 3px; }
+  .step-label { white-space: nowrap; }
+  .stage { padding-top: 14px; max-width: 460px; }
+  .device { width: min(396px, 100%); height: clamp(560px, calc(100dvh - 218px), 820px); }
+  .device-caption { font-size: 8px; }
+}
+
+@media (max-width: 640px) {
+  html, body { height: 100%; }
+  body { overflow: hidden; background-image: none; background-color: var(--bg); }
+  .page {
+    height: 100dvh;
+    max-width: none;
+    padding: 8px 8px 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .site-head {
+    flex: none;
+    background: var(--canvas);
+    border: 1px solid color-mix(in srgb, #FFFFFF 45%, transparent);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  [data-theme="dark"] .site-head { background: var(--surface); border-color: var(--line); }
+  .brand-name { font-size: 19px; }
+  .mark { width: 25px; height: 25px; }
+  .icon-btn { width: 34px; height: 34px; border-radius: 11px; }
+  .stage {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    display: flex;
+    align-items: stretch;
+    padding: 8px 0 0;
+  }
+  .device-col { flex: 1; min-height: 0; width: 100%; gap: 0; }
+  .device {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  [data-theme="dark"] .device { background: transparent; box-shadow: none; }
+  .device-screen {
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  [data-theme="dark"] .device-screen { box-shadow: 0 0 0 1px var(--line); }
+  .statusbar, .camera, .gesture-bar, .device-caption, .mobile-states { display: none !important; }
+  .screen .app-top { height: 52px; }
+  .screen .scroll { padding-bottom: max(26px, env(safe-area-inset-bottom)); }
+  .discover-screen .scroll { padding-bottom: max(22px, env(safe-area-inset-bottom)); }
+  .home-screen .scroll { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .tabbar { bottom: max(10px, env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .sheet { border-radius: 26px 26px 0 0; }
+  .sheet-foot { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 380px) {
+  .page { padding: 6px 6px 0; }
+  .site-head { padding: 6px 8px; }
+  .step { font-size: 9.2px; }
+  .screen .scroll { padding-left: 17px; padding-right: 17px; }
+  .discover-screen .hero .app-top { padding-left: 17px; padding-right: 17px; }
+  .display, .discover-screen .display, .login-hello .display, .activate-hero-copy .display { font-size: 31px; }
+  .hello-badge { width: 56px; height: 56px; }
+  .hello-badge .icon { width: 24px; height: 24px; }
+  .hero-art svg { width: 222px; height: 145px; }
+  .activate-art { width: 108px; height: 106px; }
+  .success-pane .display { font-size: 34px; }
+}
+
+@media (max-height: 710px) {
+  .discover-screen .hero-art svg { height: 138px; }
+  .discover-screen .hero { padding-bottom: 14px; }
+  .discover-screen .scroll { padding-top: 17px; }
+  .activate-screen .hero { padding-bottom: 17px; }
+  .activate-art { width: 108px; height: 102px; }
+  .activate-screen .scroll { padding-top: 14px; gap: 10px; }
+  .identity-card { padding: 9px 11px; }
+  .activation-form { gap: 8px; }
+  .criteria { padding: 6px 9px; }
+  .crit { padding: 4px 0; }
+  .success-visual { height: 126px; }
+  .success-pane .display { font-size: 34px; }
+  .success-pane { gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .screen { transform: none; }
+  .sheet { transition: none; }
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/>
+  </symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m2 2 20 20"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M2 8.82a15 15 0 0 1 4.17-2.39"/><path d="M14.83 9.14A15 15 0 0 1 22 8.82"/><path d="M12 20h.01"/>
+  </symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01"/><path d="M6 17h.01"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 6 9 17l-5-5"/>
+  </symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+  </symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>
+  </symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c4.76 0 8.5 3.2 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12c1.5 3.8 5.24 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m2 2 20 20"/>
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+  </symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+  </symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"/>
+  </symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12a9 9 0 0 1 15.36-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.36 6.36L3 16"/><path d="M3 21v-5h5"/>
+  </symbol>
+  <symbol id="i-lifebuoy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m4.93 19.07 4.24-4.24"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+  </symbol>
+  <symbol id="i-newspaper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>
+  </symbol>
+  <symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+  </symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+  </symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+  </symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m12 3 2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2z"/><path d="M19 15.5 20 18l2.5 1-2.5 1-1 2.5-1-2.5L15.5 19l2.5-1z"/>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+    <path d="M12 5v14M5 12h14"/>
+  </symbol></svg>
+<div class="page">
+  <header class="site-head">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path class="mark-outline" d="M16 2.4 28.1 9.3v13.4L16 29.6 3.9 22.7V9.3z"/>
+        <path class="mark-core" d="M16 9.6 21.9 13v6.8L16 23.2 10.1 19.8V13z"/>
+      </svg>
+      <span class="brand-name">Hive</span>
+      <span class="brand-tag">Prototype</span>
+    </div>
+
+    <nav class="steps" aria-label="Étapes du parcours">
+      <button class="step" type="button" data-go="discover" aria-current="step"><span class="step-num">01</span><span class="step-label">Découverte</span></button>
+      <button class="step" type="button" data-go="login"><span class="step-num">02</span><span class="step-label">Connexion</span></button>
+      <button class="step" type="button" data-go="activate"><span class="step-num">03</span><span class="step-label">Activation</span></button>
+      <button class="step" type="button" data-go="home" title="Épilogue, hors parcours"><span class="step-num">04</span><span class="step-label">Accueil</span></button>
+    </nav>
+
+    <div class="head-tools">
+      <button class="icon-btn" type="button" id="reset-btn" aria-label="Réinitialiser le parcours" title="Réinitialiser">
+        <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="theme-btn" aria-label="Passer au thème sombre" aria-pressed="false" title="Thème">
+        <svg class="icon" id="theme-icon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="device-col">
+      <div class="device">
+        <div class="device-screen">
+          <div class="statusbar">
+            <span id="clock" class="mono">9:41</span>
+            <div class="status-icons" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-wifi"/></svg>
+              <svg width="15" height="13" viewBox="0 0 16 13" aria-hidden="true">
+                <rect x="0" y="8" width="2.5" height="5" rx="1" fill="currentColor"/>
+                <rect x="4.2" y="6" width="2.5" height="7" rx="1" fill="currentColor"/>
+                <rect x="8.4" y="3.5" width="2.5" height="9.5" rx="1" fill="currentColor"/>
+                <rect x="12.6" y="0.8" width="2.5" height="12.2" rx="1" fill="currentColor"/>
+              </svg>
+              <svg class="battery" viewBox="0 0 26 13" aria-hidden="true">
+                <rect class="shell" x="0.7" y="1" width="21" height="11" rx="3.2"/>
+                <rect class="level" x="2.6" y="2.9" width="14" height="7.2" rx="1.8"/>
+                <path d="M23.4 5v3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="camera" aria-hidden="true"></div>
+
+          <div class="app" id="app">
+            <!-- 01 · découverte -->
+            <section class="screen discover-screen" data-screen="discover" aria-labelledby="discover-title">
+              <div class="hero on-amber">
+                <div class="app-top">
+                  <span class="brand-sm">
+                    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+                      <path class="mark-outline" d="M16 2.4 28.1 9.3v13.4L16 29.6 3.9 22.7V9.3z"/>
+                      <path class="mark-core" d="M16 9.6 21.9 13v6.8L16 23.2 10.1 19.8V13z"/>
+                    </svg>
+                    <span class="brand-name">Hive</span>
+                  </span>
+                  <span class="net-chip is-online" id="net-chip">
+                    <i class="hex-dot" aria-hidden="true"></i>
+                    <span id="net-label">Wi-Fi école</span>
+                  </span>
+                </div>
+
+                <div class="hero-art" aria-hidden="true">
+                  <svg viewBox="0 0 260 170" role="img" aria-label="Une école reliée au réseau local">
+                    <ellipse cx="130" cy="151" rx="90" ry="9" fill="#17130D" opacity=".13"/>
+                    <rect x="38" y="122" width="6" height="26" rx="3" fill="#17130D" opacity=".8"/>
+                    <circle cx="41" cy="116" r="15" fill="#2CB98B"/>
+                    <circle cx="31" cy="122" r="9" fill="#2CB98B" opacity=".7"/>
+                    <rect x="216" y="127" width="5" height="21" rx="2.5" fill="#17130D" opacity=".75"/>
+                    <circle cx="218.5" cy="121" r="13" fill="#4F7CFF"/>
+                    <circle cx="228" cy="127" r="8" fill="#4F7CFF" opacity=".66"/>
+                    <g fill="none" stroke="#4F7CFF" stroke-width="4" stroke-linecap="round">
+                      <path d="M190 51a27 27 0 0 1 27 27"/>
+                      <path d="M182.5 62.5a18 18 0 0 1 10 10"/>
+                      <path d="M202 73.5a8 8 0 0 1 4.5 4.5"/>
+                    </g>
+                    <circle cx="207" cy="79" r="3.2" fill="#4F7CFF"/>
+                    <rect x="70" y="82" width="120" height="62" rx="14" fill="#17130D" opacity=".14"/>
+                    <rect x="70" y="77" width="120" height="62" rx="14" fill="#FFF8EC"/>
+                    <path d="M61 84 130 37l69 47-7.5 11-61.5-41-61.5 41z" fill="#17130D"/>
+                    <path d="M130 21 158 37v32l-28 16-28-16V37z" fill="#FFC63A" stroke="#17130D" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M130 36.5 146 46v19l-16 9.5L114 65V46z" fill="#FFF8EC"/>
+                    <path d="M160 38h25l-7 7 7 7h-25z" fill="#FF6B4A"/>
+                    <path d="M91 91.5l7 4v8.2l-7 4-7-4v-8.2z" fill="#FFB000"/>
+                    <path d="M109 91.5l7 4v8.2l-7 4-7-4v-8.2z" fill="#FFB000"/>
+                    <path d="M145 91.5l7 4v8.2l-7 4-7-4v-8.2z" fill="#FFB000"/>
+                    <path d="M163 91.5l7 4v8.2l-7 4-7-4v-8.2z" fill="#FFB000"/>
+                    <path d="M120 117a10 10 0 0 1 20 0v22h-20z" fill="#FFB000"/>
+                    <circle cx="135.5" cy="129" r="1.7" fill="#17130D"/>
+                    <rect x="112" y="139" width="36" height="4" rx="2" fill="#17130D" opacity=".18"/>
+                    <path d="M52 48a9 9 0 0 1 16-4 7.5 7.5 0 0 1 13 4 6 6 0 0 1-1 12H52a6 6 0 0 1 0-12z" fill="#FFF8EC" opacity=".92"/>
+                    <path d="M192 98l8 4.6v9.2l-8 4.6-8-4.6v-9.2z" fill="#FF6B4A"/>
+                    <path d="M62 88l2.6 5.6 5.6 2.6-5.6 2.6L62 104.4l-2.6-5.6-5.6-2.6 5.6-2.6z" fill="#FFF8EC" opacity=".82"/>
+                    <circle cx="177" cy="39" r="4" fill="#FFF8EC" opacity=".75"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="scroll">
+                <div class="hero-copy">
+                  <p class="eyebrow">Configuration · 01</p>
+                  <h1 id="discover-title" class="display" tabindex="-1">Ton école est <span class="hl">juste ici.</span></h1>
+                  <p class="lead">Le serveur Hive est sur le Wi-Fi du campus. On le trouve pour toi, <strong>sans internet.</strong></p>
+                </div>
+
+                <div class="card detect-card">
+                  <div class="pane" data-discover-pane="scan">
+                    <div class="scan-top">
+                      <div class="scan-orb" aria-hidden="true">
+                        <span class="core"><svg class="icon"><use href="#i-wifi"/></svg></span>
+                      </div>
+                      <div class="scan-copy">
+                        <p class="scan-title">On cherche ton serveur…</p>
+                        <p class="scan-sub">Wi-Fi ITT-CAMPUS · recherche locale</p>
+                      </div>
+                    </div>
+                    <div class="scan-track" aria-hidden="true"><span class="scan-fill"></span></div>
+                    <div class="scan-steps" aria-hidden="true"><span>mDNS</span><i></i><span>NSD Android</span><i></i><span>Hive</span></div>
+                  </div>
+
+                  <div class="pane" data-discover-pane="found" hidden>
+                    <div class="found-top">
+                      <span class="pane-kicker"><i class="hex-dot" aria-hidden="true"></i>Serveur trouvé</span>
+                      <span class="latency">42 ms</span>
+                    </div>
+                    <div class="server-ident">
+                      <span class="hex-tile" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>
+                      <div>
+                        <p class="server-name">Campus ITT</p>
+                        <p class="server-address"><span data-server-address>192.168.1.10:8443</span></p>
+                      </div>
+                    </div>
+                    <div class="server-meta">
+                      <span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Certificat école</span>
+                      <span><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Réseau local</span>
+                    </div>
+                    <button class="btn btn-primary" type="button" id="continue-btn">
+                      <span class="btn-label">Continuer</span>
+                      <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                    </button>
+                    <div class="detect-foot">
+                      <button class="link-btn" type="button" id="not-my-server">Ce n'est pas mon serveur ?</button>
+                      <span class="tls-badge"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>TLS local</span>
+                    </div>
+                  </div>
+
+                  <div class="pane" data-discover-pane="offline" hidden>
+                    <div class="offline-top">
+                      <span class="offline-ico" aria-hidden="true"><svg class="icon"><use href="#i-wifi-off"/></svg></span>
+                      <div>
+                        <p class="offline-title">Pas de serveur sur ce Wi-Fi.</p>
+                        <p class="offline-sub">Vérifie que tu es sur le réseau ITT-CAMPUS — pas le Wi-Fi invité — puis réessaie.</p>
+                      </div>
+                    </div>
+                    <div class="offline-actions">
+                      <button class="btn btn-primary" type="button" id="retry-scan">
+                        <span class="btn-label">Réessayer</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+                      </button>
+                      <button class="btn btn-ghost" type="button" id="offline-manual" aria-label="Saisir l'adresse du serveur">
+                        <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="manual">
+                  <button class="manual-toggle" type="button" id="manual-toggle" aria-expanded="false" aria-controls="manual-panel">
+                    <span class="manual-ico" aria-hidden="true"><svg class="icon"><use href="#i-key"/></svg></span>
+                    <span class="manual-copy">
+                      <span class="manual-title">Entrer l'adresse à la main</span>
+                      <span class="manual-sub">Si la détection automatique est bloquée.</span>
+                    </span>
+                    <span class="manual-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+                  </button>
+                  <div class="manual-panel" id="manual-panel" hidden>
+                    <div class="manual-row">
+                      <div class="field">
+                        <label class="sr-only" for="server-address">Adresse du serveur</label>
+                        <div class="input-wrap is-mono" id="address-wrap">
+                          <input id="server-address" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="192.168.1.10:8443" aria-describedby="address-hint">
+                        </div>
+                        <p class="manual-hint" id="address-hint">Format <code>192.168.1.10:8443</code></p>
+                        <p class="field-error" id="address-error" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Adresse incomplète ou invalide.</p>
+                      </div>
+                      <button class="btn btn-primary btn-sm" type="button" id="test-btn"><span class="btn-label">Tester</span></button>
+                    </div>
+                    <div class="manual-feedback" id="address-feedback" aria-live="polite"></div>
+                  </div>
+                </div>
+
+                <div class="discovery-foot">
+                  <button class="link-btn" type="button" data-open-help><svg class="icon" aria-hidden="true"><use href="#i-lifebuoy"/></svg>Aide / Diagnostic réseau</button>
+                  <p class="micro-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Tout reste<br>sur le réseau local.</p>
+                </div>
+                <p class="sr-only" id="discovery-live" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <!-- 02 · connexion -->
+            <section class="screen login-screen" data-screen="login" aria-labelledby="login-title">
+              <div class="app-top">
+                <button class="back-btn" type="button" id="login-back" aria-label="Revenir à la découverte du serveur">
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+                </button>
+                <span class="top-counter">02 / 03</span>
+              </div>
+
+              <div class="scroll">
+                <div class="login-hello">
+                  <div class="hero-copy">
+                    <p class="eyebrow">Connexion · 02</p>
+                    <h1 id="login-title" class="display" tabindex="-1">Ravi de<br>te revoir.</h1>
+                    <p class="lead">Ton matricule suffit. Pas d'e-mail, pas de compte en ligne.</p>
+                  </div>
+                  <div class="hello-badge" aria-hidden="true">
+                    <svg class="icon"><use href="#i-key"/></svg>
+                    <span class="spark"><svg class="icon"><use href="#i-spark"/></svg></span>
+                    <span class="dot"></span>
+                  </div>
+                </div>
+
+                <div class="server-banner">
+                  <span class="sb-ico" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>
+                  <div class="sb-copy">
+                    <p class="sb-title">Campus ITT <span class="mini">connecté</span></p>
+                    <p class="sb-address"><span data-server-address>192.168.1.10:8443</span></p>
+                  </div>
+                  <button class="sb-change" type="button" id="change-server">Changer</button>
+                </div>
+
+                <form class="login-form" id="login-form" novalidate>
+                  <div class="field">
+                    <div class="label-row">
+                      <label class="label" for="matricule">Matricule</label>
+                      <span class="label-hint">Carte étudiante</span>
+                    </div>
+                    <div class="input-wrap is-mono">
+                      <input id="matricule" name="matricule" type="text" inputmode="text" autocapitalize="characters" autocomplete="username" spellcheck="false" placeholder="21A001" aria-describedby="matricule-hint">
+                    </div>
+                    <p class="hint" id="matricule-hint">Le même que sur ta carte d'étudiant.</p>
+                  </div>
+
+                  <div class="field">
+                    <div class="label-row">
+                      <label class="label" for="login-password">Mot de passe</label>
+                      <span class="label-hint">TLS école</span>
+                    </div>
+                    <div class="input-wrap has-suffix">
+                      <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Ton mot de passe" aria-describedby="login-error">
+                      <button class="pw-toggle" type="button" data-pw-toggle="login-password" aria-label="Afficher le mot de passe">
+                        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="form-extras">
+                    <button class="link-btn" type="button" data-open-forgot>Mot de passe oublié ?</button>
+                  </div>
+
+                  <div id="login-error" aria-live="polite"></div>
+
+                  <button class="btn btn-primary" type="submit" id="login-btn">
+                    <span class="spinner btn-spinner" aria-hidden="true"></span>
+                    <span class="btn-label">Se connecter</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                  </button>
+                </form>
+
+                <div class="info-strip">
+                  <span class="info-ico" aria-hidden="true"><svg class="icon"><use href="#i-key"/></svg></span>
+                  <p><strong>Première connexion ?</strong> Tu choisiras ton mot de passe juste après. On te montrera ta salle et ton groupe.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 03 · activation -->
+            <section class="screen activate-screen" data-screen="activate" aria-labelledby="activate-title">
+              <div class="hero on-amber">
+                <div class="app-top">
+                  <span class="secure-chip"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Session sécurisée</span>
+                  <span class="top-counter is-dark">03 / 03</span>
+                </div>
+                <div class="activate-hero-row">
+                  <div class="activate-hero-copy">
+                    <p class="eyebrow">Activation · 03</p>
+                    <h1 id="activate-title" class="display" tabindex="-1">Salut,<br>Marie.</h1>
+                    <p class="lead">Un dernier pas, et Hive est à toi.</p>
+                  </div>
+                  <div class="activate-art" aria-hidden="true">
+                    <svg viewBox="0 0 140 130">
+                      <circle cx="70" cy="65" r="49" fill="#FFF8EC" opacity=".18"/>
+                      <g transform="rotate(-26 70 65)">
+                        <circle cx="67" cy="65" r="25" fill="#FFF8EC"/>
+                        <circle cx="67" cy="65" r="10" fill="#FFB000"/>
+                        <rect x="86" y="59" width="40" height="12" rx="6" fill="#FFF8EC"/>
+                        <rect x="107" y="68" width="7" height="13" rx="3" fill="#FFF8EC"/>
+                        <rect x="118" y="68" width="7" height="9" rx="3" fill="#FFF8EC"/>
+                      </g>
+                      <circle cx="33" cy="29" r="7" fill="#4F7CFF"/>
+                      <path d="M107 19l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#17130D"/>
+                      <path d="M104 101l8 4.6v9.2l-8 4.6-8-4.6v-9.2z" fill="#FF6B4A"/>
+                      <circle cx="27" cy="99" r="4" fill="#FFF8EC" opacity=".8"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scroll">
+                <div id="activation-head">
+                  <div class="identity-card">
+                    <span class="hex-avatar" aria-hidden="true">MN</span>
+                    <div class="identity-main">
+                      <p class="identity-name">Marie NGONO</p>
+                      <p class="identity-meta"><span>21A001</span><i aria-hidden="true"></i><span>ITT2-IR</span></p>
+                    </div>
+                    <span class="identity-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Reconnu</span>
+                  </div>
+                  <p class="activation-intro" style="margin-top:8px">Choisis un mot de passe <strong>rien qu'à toi</strong>. Il remplace celui de l'école.</p>
+                </div>
+
+                <form class="activation-form" id="activation-form" novalidate>
+                  <div class="field">
+                    <div class="label-row">
+                      <label class="label" for="new-password">Nouveau mot de passe</label>
+                      <span class="label-hint">8 caractères min.</span>
+                    </div>
+                    <div class="input-wrap has-suffix">
+                      <input id="new-password" name="new-password" type="password" autocomplete="new-password" placeholder="Choisis un mot de passe">
+                      <button class="pw-toggle" type="button" data-pw-toggle="new-password" aria-label="Afficher le nouveau mot de passe">
+                        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <div class="label-row">
+                      <label class="label" for="confirm-password">Confirmer</label>
+                      <span class="label-hint">Une seconde fois</span>
+                    </div>
+                    <div class="input-wrap has-suffix">
+                      <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Répète le mot de passe">
+                      <button class="pw-toggle" type="button" data-pw-toggle="confirm-password" aria-label="Afficher la confirmation">
+                        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="criteria" aria-label="Critères du mot de passe">
+                    <div class="crit" data-crit="length">
+                      <span class="crit-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                      <span class="crit-label">Au moins 8 caractères</span>
+                      <span class="crit-state" aria-hidden="true">01</span>
+                    </div>
+                    <div class="crit" data-crit="complexity">
+                      <span class="crit-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                      <span class="crit-label">Une majuscule et un chiffre</span>
+                      <span class="crit-state" aria-hidden="true">02</span>
+                    </div>
+                    <div class="crit" data-crit="match">
+                      <span class="crit-dot"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                      <span class="crit-label">Les deux mots de passe correspondent</span>
+                      <span class="crit-state" aria-hidden="true">03</span>
+                    </div>
+                  </div>
+
+                  <button class="btn btn-primary" type="submit" id="activate-btn" disabled>
+                    <span class="spinner btn-spinner" aria-hidden="true"></span>
+                    <span class="btn-label">Activer mon compte</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                  </button>
+                </form>
+
+                <div class="room-note" id="room-note">
+                  <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+                  <span>Tu rejoins automatiquement <strong>ITT2-IR</strong> et tu accèdes à Hive.</span>
+                </div>
+
+                <div class="success-pane" id="success-pane" hidden>
+                  <div class="success-visual" aria-hidden="true">
+                    <div class="success-badge">
+                      <svg class="success-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m5 12.5 4.6 4.5L19 7.6"/>
+                      </svg>
+                    </div>
+                    <div class="confetti"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span></div>
+                  </div>
+                  <p class="success-kicker">Compte activé · 03 / 03</p>
+                  <h1 class="display" tabindex="-1">C'est <span class="hl-cream">prêt</span>,<br>Marie.</h1>
+                  <p class="success-lead">Ton compte est activé. Tu es déjà dans le groupe de ta salle, avec tes camarades.</p>
+                  <div class="success-room">
+                    <span class="hex-tile" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+                    <div class="sr-copy">
+                      <p class="sr-label">Groupe ajouté</p>
+                      <p class="sr-title">ITT2-IR</p>
+                      <p class="sr-meta">ITT · L2 · Campus ITT</p>
+                    </div>
+                    <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>
+                  </div>
+                  <div class="success-actions">
+                    <button class="btn btn-primary" type="button" id="enter-hive">
+                      <span class="btn-label">Entrer dans Hive</span>
+                      <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                    </button>
+                    <button class="link-btn" type="button" id="replay-journey">Revoir le parcours</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- bonus · accueil -->
+            <section class="screen home-screen" data-screen="home" aria-labelledby="home-title">
+              <div class="scroll">
+                <div class="home-greeting">
+                  <span class="hex-avatar" aria-hidden="true">MN</span>
+                  <div class="home-id">
+                    <p class="home-hello"><span id="today-label">Mercredi 26 novembre</span></p>
+                    <h1 class="home-name" id="home-title" tabindex="-1">Bonjour,<br><span>Marie.</span></h1>
+                    <p class="home-sub"><span class="live-dot" aria-hidden="true"></span>Campus ITT <span class="mini-pill">ITT2-IR</span></p>
+                  </div>
+                  <button class="bell-btn" type="button" data-home-tab aria-label="Notifications">
+                    <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
+                  </button>
+                </div>
+
+                <div class="home-hero">
+                  <div class="hh-top">
+                    <span class="hh-tag">Campus ITT · synchronisé</span>
+                    <span class="hh-hex" aria-hidden="true"></span>
+                  </div>
+                  <div class="hh-count">
+                    <strong>3</strong>
+                    <span>nouveaux<br>messages</span>
+                  </div>
+                  <p class="hh-sub">Ton groupe ITT2-IR est actif.</p>
+                  <div class="hh-actions">
+                    <button class="hh-btn" type="button" data-home-tab>Ouvrir le fil <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                    <button class="hh-ghost" type="button" data-home-tab>Voir la salle</button>
+                  </div>
+                </div>
+
+                <div class="section-head">
+                  <h2 class="section-title">À retenir</h2>
+                  <button class="section-link" type="button" data-home-tab>Tout voir</button>
+                </div>
+                <article class="card pinned-card">
+                  <div class="pinned-top">
+                    <span class="pin-tag"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Épinglé</span>
+                    <span class="pinned-time">08:12</span>
+                  </div>
+                  <h3 class="pinned-title">Reprise des cours lundi, 8h00.</h3>
+                  <p class="pinned-body">La salle ITT2-IR reste la même. Pensez à apporter votre carte étudiante.</p>
+                  <div class="pinned-foot">
+                    <span class="pinned-avatar" aria-hidden="true">AD</span>
+                    <span class="pinned-author"><strong>Administration</strong> · Salle ITT2-IR</span>
+                  </div>
+                </article>
+
+                <div class="section-head">
+                  <h2 class="section-title">Ta salle</h2>
+                  <button class="section-link" type="button" data-home-tab>Tout voir</button>
+                </div>
+                <div class="room-list">
+                  <button class="room-row" type="button" data-home-tab>
+                    <span class="room-avatar a" aria-hidden="true">IR</span>
+                    <span class="room-copy">
+                      <span class="room-name">ITT2-IR <span class="room-unread">3</span></span>
+                      <span class="room-snippet">Marie : Le cours de réseau est décalé à 10h.</span>
+                    </span>
+                    <span class="room-time">09:41</span>
+                  </button>
+                  <button class="room-row" type="button" data-home-tab>
+                    <span class="room-avatar b" aria-hidden="true">L2</span>
+                    <span class="room-copy">
+                      <span class="room-name">Licence 2 · ITT</span>
+                      <span class="room-snippet">Administration : Les emplois du temps sont publiés.</span>
+                    </span>
+                    <span class="room-time">Hier</span>
+                  </button>
+                  <button class="room-row" type="button" data-home-tab>
+                    <span class="room-avatar c" aria-hidden="true">CD</span>
+                    <span class="room-copy">
+                      <span class="room-name">Club dev</span>
+                      <span class="room-snippet">Atelier Android samedi, salle B12.</span>
+                    </span>
+                    <span class="room-time">Mar.</span>
+                  </button>
+                </div>
+              </div>
+
+              <nav class="tabbar" aria-label="Navigation principale">
+                <button class="tab" type="button" data-home-tab aria-current="page">
+                  <svg class="icon" aria-hidden="true"><use href="#i-newspaper"/></svg>
+                  <span>Fil</span>
+                </button>
+                <button class="tab" type="button" data-home-tab>
+                  <svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>
+                  <span>Messages</span>
+                  <span class="tab-badge" aria-hidden="true">3</span>
+                </button>
+                <button class="tab" type="button" data-home-tab>
+                  <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+                  <span>Salle</span>
+                </button>
+                <button class="tab" type="button" data-home-tab>
+                  <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+                  <span>Profil</span>
+                </button>
+              </nav>
+            </section>
+          </div>
+
+          <div class="gesture-bar" aria-hidden="true"></div>
+
+          <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+          <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-head">
+              <div>
+                <p class="sheet-kicker" id="sheet-kicker"></p>
+                <h2 id="sheet-title"></h2>
+              </div>
+              <button class="sheet-close" type="button" id="sheet-close" aria-label="Fermer">
+                <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+              </button>
+            </div>
+            <div class="sheet-body" id="sheet-body"></div>
+            <div class="sheet-foot">
+              <button class="btn btn-primary" type="button" id="sheet-done">
+                <span class="btn-label">J'ai compris</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <div class="toast" id="toast" role="status" aria-live="polite">
+            <span class="toast-ico" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+            <span id="toast-msg"></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="device-caption"><span class="hex-dot" aria-hidden="true"></span>Hive · aperçu Android · 392 px</p>
+
+      <div class="mobile-states">
+        <span class="ms-label">États</span>
+        <div class="chips" data-chips></div>
+      </div>
+    </div>
+
+    <aside class="rail" aria-label="Notes de conception">
+      <div class="rail-inner">
+        <div>
+          <span class="rail-step" id="rail-step">Étape 01 · 03</span>
+          <h2 id="rail-title">L'accueil qui rassure</h2>
+          <p class="rail-desc" id="rail-desc">Une illustration solaire, le réseau lisible et le serveur trouvé sans effort. La saisie manuelle reste discrète, pour les réseaux capricieux.</p>
+        </div>
+
+        <div class="rail-block" id="rail-states-block">
+          <div class="rail-block-head">
+            <h3>États à explorer</h3>
+            <span class="mono">cliquables</span>
+          </div>
+          <div class="chips" data-chips></div>
+        </div>
+
+        <div class="rail-block">
+          <div class="rail-block-head">
+            <h3>Intentions</h3>
+            <span class="mono">03</span>
+          </div>
+          <ol class="notes" id="rail-notes"></ol>
+        </div>
+
+        <div class="rail-block">
+          <div class="rail-block-head">
+            <h3>Palette</h3>
+            <span class="mono">5 rôles</span>
+          </div>
+          <div class="swatches">
+            <span class="swatch"><i style="background:#17130D"></i><small>Encre</small></span>
+            <span class="swatch"><i style="background:#FFFBF3"></i><small>Crème</small></span>
+            <span class="swatch"><i style="background:#FFB000"></i><small>Soleil</small></span>
+            <span class="swatch"><i style="background:#4F7CFF"></i><small>Ciel</small></span>
+            <span class="swatch"><i style="background:#FF6B4A"></i><small>Corail</small></span>
+          </div>
+        </div>
+
+        <div class="rail-block">
+          <div class="type-spec">
+            <span class="type-aa" aria-hidden="true">Aa</span>
+            <div>
+              <p class="type-name">Bricolage Grotesque</p>
+              <p class="type-meta">Titres · 34 / 1.0 · Plus Jakarta Sans 13 / 1.5</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="rail-foot">Prototype statique — réseau, chargements et erreurs simulés. Aucune requête ne quitte la page.</p>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const DEFAULT_ADDRESS = "192.168.1.10:8443";
+  const VALID_ADDRESS = /^((?:\d{1,3}\.){3}\d{1,3}|[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?):(\d{1,5})$/i;
+
+  const META = {
+    discover: {
+      step: "Étape 01 / 03",
+      title: "L'accueil qui rassure",
+      desc: "Une illustration solaire, le réseau lisible et le serveur trouvé sans effort. La saisie manuelle reste discrète, pour les réseaux capricieux.",
+      notes: [
+        "Le réseau et le serveur avant les identifiants.",
+        "Un seul CTA noir, une seule décision.",
+        "L'erreur dit quoi faire — Wi-Fi, VLAN, adresse — jamais de jargon."
+      ],
+      chips: [
+        ["scan", "Recherche"],
+        ["found", "Trouvé"],
+        ["offline", "Hors réseau"],
+        ["invalid", "Format"],
+        ["unreachable", "Injoignable"]
+      ]
+    },
+    login: {
+      step: "Étape 02 / 03",
+      title: "Reconnaître, pas interroger",
+      desc: "Un grand bonjour, deux champs, le serveur toujours visible. Les erreurs restent humaines et n'exposent rien de technique.",
+      notes: [
+        "Le serveur connecté reste rappelé au-dessus du formulaire.",
+        "Trois erreurs sobres : identifiants, compte non importé, tentatives limitées.",
+        "Le CTA garde sa largeur pendant le chargement TLS simulé."
+      ],
+      chips: [
+        ["idle", "Défaut"],
+        ["loading", "Chargement"],
+        ["invalid", "Identifiants"],
+        ["locked", "Tentatives"]
+      ]
+    },
+    activate: {
+      step: "Étape 03 / 03",
+      title: "Une étape, pas un formulaire",
+      desc: "L'identité est confirmée, la checklist se remplit en douceur et la salle est annoncée avant même l'entrée dans Hive.",
+      notes: [
+        "Prénom, nom et matricule confirment le bon compte.",
+        "Trois critères visibles, sans compteur ni jargon.",
+        "L'affectation automatique à la salle est annoncée dès l'activation."
+      ],
+      chips: [
+        ["form", "Formulaire"],
+        ["ready", "Prêt"],
+        ["loading", "Activation"],
+        ["success", "Succès"]
+      ]
+    },
+    home: {
+      step: "Épilogue",
+      title: "Bienvenue chez toi",
+      desc: "Aperçu de la destination après activation : fil, groupe de salle et raccourcis. Cet écran dépasse les trois étapes, il relie le parcours à l'usage quotidien.",
+      notes: [
+        "Le groupe ITT2-IR apparaît immédiatement après activation.",
+        "Même langage : soleil, encre, cartes arrondies, hexagones rares.",
+        "Le fil et la messagerie restent des aperçus de concept."
+      ],
+      chips: []
+    }
+  };
+
+  const SHEETS = {
+    help: {
+      kicker: "Aide",
+      title: "Diagnostic réseau",
+      done: "J’ai compris",
+      html: `
+        <p class="sheet-intro">Trois causes fréquentes quand le serveur reste introuvable.</p>
+        <ol class="diag-list">
+          <li>
+            <span class="diag-num" aria-hidden="true">01</span>
+            <div>
+              <p class="diag-title">Le bon Wi-Fi</p>
+              <p>Sélectionnez le réseau de l’école. Android peut basculer sur les données mobiles si ce Wi-Fi n’a pas internet.</p>
+            </div>
+          </li>
+          <li>
+            <span class="diag-num" aria-hidden="true">02</span>
+            <div>
+              <p class="diag-title">Isolation du réseau</p>
+              <p>Le Wi-Fi isole peut-être les appareils. Le serveur doit être joignable depuis le VLAN des étudiants.</p>
+            </div>
+          </li>
+          <li>
+            <span class="diag-num" aria-hidden="true">03</span>
+            <div>
+              <p class="diag-title">Certificat TLS</p>
+              <p>Hive fait confiance au certificat de l’école. Si l’erreur persiste, signalez l’adresse du serveur à l’administration.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="server-pin">
+          <span class="hex-dot" aria-hidden="true"></span>
+          <span>hive.local · <span data-server-address>${DEFAULT_ADDRESS}</span></span>
+        </div>
+      `
+    },
+    forgot: {
+      kicker: "Assistance",
+      title: "Mot de passe oublié ?",
+      done: "Fermer",
+      html: `
+        <p class="sheet-intro">Présentez-vous au secrétariat avec votre matricule ou contactez l’administration de l’école. Le mot de passe sera réinitialisé sur le serveur Hive.</p>
+        <div class="server-pin">
+          <span class="hex-dot" aria-hidden="true"></span>
+          <span>Matricule · 21A001</span>
+        </div>
+        <p class="hint">Aucun e-mail n’est nécessaire : tout se passe sur le réseau local.</p>
+      `
+    }
+  };
+
+  const state = {
+    screen: "discover",
+    networkOnline: true,
+    discoverMode: "scan",
+    loginMode: "idle",
+    activateMode: "form",
+    activateSuccess: false,
+    address: DEFAULT_ADDRESS,
+    chips: { discover: "scan", login: "idle", activate: "form", home: null },
+    timers: {},
+    sheetOpen: false,
+    lastFocus: null
+  };
+
+  const app = $("#app");
+  const netChip = $("#net-chip");
+  const netLabel = $("#net-label");
+  const discoveryLive = $("#discovery-live");
+  const manualToggle = $("#manual-toggle");
+  const manualPanel = $("#manual-panel");
+  const serverAddress = $("#server-address");
+  const addressWrap = $("#address-wrap");
+  const addressError = $("#address-error");
+  const addressHint = $("#address-hint");
+  const addressFeedback = $("#address-feedback");
+  const testBtn = $("#test-btn");
+  const matricule = $("#matricule");
+  const loginPassword = $("#login-password");
+  const loginError = $("#login-error");
+  const loginBtn = $("#login-btn");
+  const loginForm = $("#login-form");
+  const newPassword = $("#new-password");
+  const confirmPassword = $("#confirm-password");
+  const activationBtn = $("#activate-btn");
+  const activationForm = $("#activation-form");
+  const activationHead = $("#activation-head");
+  const roomNote = $("#room-note");
+  const successPane = $("#success-pane");
+  const toast = $("#toast");
+  const toastMsg = $("#toast-msg");
+  const sheet = $("#sheet");
+  const sheetBackdrop = $("#sheet-backdrop");
+  const sheetKicker = $("#sheet-kicker");
+  const sheetTitle = $("#sheet-title");
+  const sheetBody = $("#sheet-body");
+  const sheetDone = $("#sheet-done");
+  const railStatesBlock = $("#rail-states-block");
+  const railStep = $("#rail-step");
+  const railTitle = $("#rail-title");
+  const railDesc = $("#rail-desc");
+  const railNotes = $("#rail-notes");
+  const todayLabel = $("#today-label");
+  const themeBtn = $("#theme-btn");
+  const themeIcon = $("#theme-icon");
+
+  const later = (name, fn, ms) => {
+    clearTimeout(state.timers[name]);
+    state.timers[name] = setTimeout(() => {
+      state.timers[name] = null;
+      fn();
+    }, ms);
+  };
+
+  const cancel = (name) => {
+    clearTimeout(state.timers[name]);
+    state.timers[name] = null;
+  };
+
+  let toastTimer = null;
+  const showToast = (message) => {
+    toastMsg.textContent = message;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2800);
+  };
+
+  const setNetwork = (online) => {
+    state.networkOnline = online;
+    netChip.classList.toggle("is-online", online);
+    netChip.classList.toggle("is-offline", !online);
+    netLabel.textContent = online ? "Wi-Fi école" : "Hors réseau";
+  };
+
+  const updateAddresses = () => {
+    $$("[data-server-address]").forEach((el) => { el.textContent = state.address; });
+  };
+
+  const updateClock = () => {
+    const now = new Date();
+    $("#clock").textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  };
+
+  const updateToday = () => {
+    if (!todayLabel) return;
+    todayLabel.textContent = new Intl.DateTimeFormat("fr-FR", {
+      weekday: "long", day: "numeric", month: "long"
+    }).format(new Date());
+  };
+
+  /* ---------- rail + navigation ---------- */
+
+  const syncChips = () => {
+    $$("[data-chip]").forEach((chip) => {
+      chip.setAttribute("aria-pressed", String(chip.dataset.chip === state.chips[state.screen]));
+    });
+  };
+
+  const renderRail = () => {
+    const meta = META[state.screen];
+    if (!meta) return;
+    railStep.textContent = meta.step;
+    railTitle.textContent = meta.title;
+    railDesc.textContent = meta.desc;
+    railNotes.innerHTML = meta.notes
+      .map((note, i) => `<li><span class="note-num">${String(i + 1).padStart(2, "0")}</span>${note}</li>`)
+      .join("");
+
+    const hasChips = meta.chips.length > 0;
+    railStatesBlock.hidden = !hasChips;
+    $$(".mobile-states").forEach((el) => { el.hidden = !hasChips; });
+    $$("[data-chips]").forEach((container) => {
+      container.innerHTML = meta.chips
+        .map(([id, label]) => `<button class="chip" type="button" data-chip="${id}" aria-pressed="false">${label}</button>`)
+        .join("");
+    });
+    syncChips();
+
+    $$(".step").forEach((btn) => {
+      if (btn.dataset.go === state.screen) btn.setAttribute("aria-current", "step");
+      else btn.removeAttribute("aria-current");
+    });
+
+    const liveRegion = $(".mobile-states");
+    if (liveRegion) liveRegion.setAttribute("aria-label", `États de démonstration — ${meta.title}`);
+  };
+
+  const goTo = (name, options = {}) => {
+    if (!META[name]) return;
+
+    if (name !== "login" && state.loginMode === "loading") {
+      cancel("login");
+      setLoginMode("idle");
+    }
+    if (name !== "activate" && state.activateMode === "loading") {
+      cancel("activate");
+      setActivateMode("form", { keepValues: true });
+    }
+
+    state.screen = name;
+
+    const deviceScreen = $(".device-screen");
+    if (deviceScreen) deviceScreen.classList.toggle("has-hero", name === "discover" || name === "activate");
+
+    $$(".screen").forEach((section) => {
+      const active = section.dataset.screen === name;
+      section.classList.toggle("is-active", active);
+      section.setAttribute("aria-hidden", String(!active));
+      if (active) section.removeAttribute("inert");
+      else section.setAttribute("inert", "");
+    });
+
+    if (name === "login" && !options.keepLogin && state.loginMode !== "loading") setLoginMode("idle");
+    if (name === "activate" && !options.keepActivation && !state.activateSuccess && state.activateMode !== "loading") {
+      setActivateMode("form", { keepValues: true });
+    }
+    if (name === "home") updateToday();
+
+    renderRail();
+
+    const activeScreen = $(`.screen[data-screen="${name}"]`);
+    const scroller = activeScreen ? $(".scroll", activeScreen) : null;
+    if (scroller && !options.keepScroll) scroller.scrollTop = 0;
+
+    if (!options.noFocus) {
+      const heading = activeScreen ? $("h1", activeScreen) : null;
+      if (heading) setTimeout(() => heading.focus({ preventScroll: true }), 90);
+    }
+  };
+
+  const setDiscoverMode = (mode) => {
+    state.discoverMode = mode;
+    $$("[data-discover-pane]").forEach((pane) => {
+      pane.hidden = pane.dataset.discoverPane !== mode;
+    });
+    if (mode === "offline") setNetwork(false);
+  };
+
+  const startScan = () => {
+    cancel("scan");
+    setNetwork(true);
+    setDiscoverMode("scan");
+    state.chips.discover = "scan";
+    syncChips();
+    discoveryLive.textContent = "Recherche du serveur sur le Wi-Fi de l’école.";
+    later("scan", () => {
+      if (!state.networkOnline) return;
+      setDiscoverMode("found");
+      state.chips.discover = "found";
+      syncChips();
+      discoveryLive.textContent = "Serveur Hive Campus ITT détecté sur le réseau local.";
+    }, 2400);
+  };
+
+  /* ---------- découverte : saisie manuelle ---------- */
+
+  const setManual = (open) => {
+    manualToggle.setAttribute("aria-expanded", String(open));
+    manualPanel.hidden = !open;
+    if (open) setTimeout(() => serverAddress.focus({ preventScroll: true }), 100);
+  };
+
+  const hideAddressError = () => {
+    addressError.hidden = true;
+    addressWrap.classList.remove("is-error");
+    serverAddress.removeAttribute("aria-invalid");
+  };
+
+  const showAddressError = () => {
+    addressError.hidden = false;
+    addressWrap.classList.add("is-error");
+    serverAddress.setAttribute("aria-invalid", "true");
+  };
+
+  const parseAddress = (raw) => {
+    const match = raw.trim().match(VALID_ADDRESS);
+    if (!match) return null;
+    const host = match[1];
+    const port = Number(match[2]);
+    if (port < 1 || port > 65535) return null;
+    if (/^\d/.test(host)) {
+      const octets = host.split(".").map(Number);
+      if (octets.some((n) => n > 255)) return null;
+    }
+    return `${host.toLowerCase()}:${port}`;
+  };
+
+  const setTestLoading = (loading) => {
+    testBtn.classList.toggle("is-loading", loading);
+    testBtn.disabled = loading;
+    $(".test-label", testBtn).textContent = loading ? "Test…" : "Tester";
+  };
+
+  const runManualTest = () => {
+    hideAddressError();
+    addressFeedback.innerHTML = "";
+    const parsed = parseAddress(serverAddress.value);
+
+    if (!parsed) {
+      showAddressError();
+      state.chips.discover = "invalid";
+      syncChips();
+      return;
+    }
+
+    setTestLoading(true);
+    later("manual", () => {
+      setTestLoading(false);
+      if (parsed === DEFAULT_ADDRESS) {
+        state.address = parsed;
+        updateAddresses();
+        cancel("scan");
+        setNetwork(true);
+        setDiscoverMode("found");
+        state.chips.discover = "found";
+        syncChips();
+        setManual(false);
+        discoveryLive.textContent = "Serveur joignable sur le réseau local.";
+        showToast("Serveur joignable · certificat école vérifié");
+      } else {
+        state.chips.discover = "unreachable";
+        syncChips();
+        addressFeedback.innerHTML = `
+          <div class="alert" role="alert">
+            <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+            <div class="alert-copy">
+              <p class="alert-title">Serveur injoignable</p>
+              <p class="alert-body">Vérifiez que vous êtes sur le bon Wi-Fi ou le VLAN de l’école, puis réessayez.</p>
+              <div class="alert-actions">
+                <button class="link-btn" type="button" data-retry-address>Réessayer</button>
+                <button class="link-btn" type="button" data-open-help>Diagnostic réseau</button>
+              </div>
+            </div>
+          </div>`;
+      }
+    }, 1200);
+  };
+
+  const scrollManualIntoView = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    manualToggle.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  };
+
+  /* ---------- connexion ---------- */
+
+  const refreshLoginButton = () => {
+    const filled = matricule.value.trim().length > 0 && loginPassword.value.length > 0;
+    loginBtn.disabled = !filled || state.loginMode === "loading" || state.loginMode === "locked";
+  };
+
+  const loginAlert = (kind) => {
+    if (kind === "invalid") {
+      return `
+        <div class="alert" role="alert">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <div class="alert-copy">
+            <p class="alert-title">Identifiants invalides</p>
+            <p class="alert-body">Vérifiez votre matricule et votre mot de passe. Si votre compte n’a pas encore été importé, contactez l’administration.</p>
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="alert" role="alert">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+        <div class="alert-copy">
+          <p class="alert-title">Tentatives limitées</p>
+          <p class="alert-body">Trop de tentatives de connexion. Réessayez dans 5 minutes ou contactez l’administration avec votre matricule.</p>
+          <div class="alert-actions">
+            <button class="link-btn" type="button" data-open-forgot>Contacter l’administration</button>
+          </div>
+        </div>
+      </div>`;
+  };
+
+  const setLoginMode = (mode) => {
+    state.loginMode = mode;
+    state.chips.login = mode;
+    syncChips();
+
+    loginError.innerHTML = "";
+    loginBtn.classList.remove("is-loading");
+    loginBtn.removeAttribute("aria-busy");
+    matricule.disabled = false;
+    loginPassword.disabled = false;
+
+    if (mode === "loading") {
+      loginBtn.classList.add("is-loading");
+      loginBtn.setAttribute("aria-busy", "true");
+      loginBtn.disabled = true;
+      matricule.disabled = true;
+      loginPassword.disabled = true;
+      later("login", () => {
+        if (state.screen !== "login") return;
+        matricule.disabled = false;
+        loginPassword.disabled = false;
+        loginBtn.classList.remove("is-loading");
+        loginBtn.removeAttribute("aria-busy");
+        state.loginMode = "idle";
+        prepareActivation();
+        setLoginMode("idle");
+        goTo("activate");
+        showToast("Identifiants reconnus · activation requise");
+      }, 1500);
+      return;
+    }
+
+    if (mode === "invalid") loginError.innerHTML = loginAlert("invalid");
+    if (mode === "locked") loginError.innerHTML = loginAlert("locked");
+
+    refreshLoginButton();
+  };
+
+  /* ---------- activation ---------- */
+
+  const showActivationForm = (show) => {
+    activationHead.hidden = !show;
+    activationForm.hidden = !show;
+    roomNote.hidden = !show;
+    successPane.hidden = show;
+  };
+
+  const refreshCriteria = () => {
+    const pw = newPassword.value;
+    const match = confirmPassword.value;
+    const checks = {
+      length: pw.length >= 8,
+      complexity: /[A-Z]/.test(pw) && /\d/.test(pw),
+      match: pw.length > 0 && pw === match
+    };
+
+    $$(".crit").forEach((item) => {
+      item.classList.toggle("is-met", Boolean(checks[item.dataset.crit]));
+    });
+
+    const allMet = Object.values(checks).every(Boolean);
+    activationBtn.disabled = !allMet || state.activateMode === "loading";
+
+    if (state.activateMode !== "success" && state.activateMode !== "loading") {
+      const nextChip = allMet ? "ready" : "form";
+      if (state.chips.activate !== nextChip) {
+        state.chips.activate = nextChip;
+        syncChips();
+      }
+    }
+    return allMet;
+  };
+
+  const setActivateMode = (mode, options = {}) => {
+    state.activateMode = mode;
+    state.chips.activate = mode;
+    syncChips();
+
+    const activateScreen = $('.screen[data-screen="activate"]');
+    if (activateScreen) activateScreen.classList.toggle("is-success", mode === "success");
+
+    if (mode === "success") {
+      state.activateSuccess = true;
+      showActivationForm(false);
+      setTimeout(() => {
+        const heading = $("h1", successPane);
+        if (heading) heading.focus({ preventScroll: true });
+      }, 90);
+      return;
+    }
+
+    showActivationForm(true);
+
+    if (mode === "form") {
+      state.activateSuccess = false;
+      if (options.clear) {
+        newPassword.value = "";
+        confirmPassword.value = "";
+      }
+      activationBtn.classList.remove("is-loading");
+      activationBtn.removeAttribute("aria-busy");
+      newPassword.disabled = false;
+      confirmPassword.disabled = false;
+      refreshCriteria();
+    }
+
+    if (mode === "ready") {
+      state.activateSuccess = false;
+      newPassword.value = "Hive2026!";
+      confirmPassword.value = "Hive2026!";
+      activationBtn.classList.remove("is-loading");
+      activationBtn.removeAttribute("aria-busy");
+      newPassword.disabled = false;
+      confirmPassword.disabled = false;
+      refreshCriteria();
+      state.chips.activate = "ready";
+      syncChips();
+    }
+  };
+
+  const prepareActivation = () => {
+    newPassword.value = "";
+    confirmPassword.value = "";
+    setActivateMode("form");
+    state.activateSuccess = false;
+    state.chips.activate = "form";
+    syncChips();
+  };
+
+  const startActivation = () => {
+    if (!refreshCriteria()) return;
+    state.activateMode = "loading";
+    state.chips.activate = "loading";
+    syncChips();
+    activationBtn.classList.add("is-loading");
+    activationBtn.setAttribute("aria-busy", "true");
+    activationBtn.disabled = true;
+    newPassword.disabled = true;
+    confirmPassword.disabled = true;
+
+    later("activate", () => {
+      newPassword.disabled = false;
+      confirmPassword.disabled = false;
+      activationBtn.classList.remove("is-loading");
+      activationBtn.removeAttribute("aria-busy");
+      newPassword.value = "";
+      confirmPassword.value = "";
+      state.activateMode = "success";
+      setActivateMode("success");
+      showToast("Compte activé · groupe ITT2-IR ajouté");
+    }, 1500);
+  };
+
+  /* ---------- feuille modale ---------- */
+
+  const openSheet = (kind) => {
+    const data = SHEETS[kind];
+    if (!data) return;
+    state.lastFocus = document.activeElement;
+    sheetKicker.textContent = data.kicker;
+    sheetTitle.textContent = data.title;
+    sheetBody.innerHTML = data.html;
+    $(".btn-label", sheetDone).textContent = data.done;
+    sheet.hidden = false;
+    sheetBackdrop.hidden = false;
+    app.inert = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      sheet.classList.add("is-open");
+      sheetBackdrop.classList.add("is-open");
+    }));
+    state.sheetOpen = true;
+    setTimeout(() => $("#sheet-close").focus({ preventScroll: true }), 80);
+  };
+
+  const closeSheet = (immediate = false) => {
+    if (sheet.hidden) return;
+    state.sheetOpen = false;
+    sheet.classList.remove("is-open");
+    sheetBackdrop.classList.remove("is-open");
+    app.inert = false;
+
+    const finish = () => {
+      sheet.hidden = true;
+      sheetBackdrop.hidden = true;
+    };
+
+    if (immediate) finish();
+    else setTimeout(finish, 300);
+
+    const target = state.lastFocus;
+    if (target && document.contains(target) && typeof target.focus === "function") {
+      setTimeout(() => target.focus({ preventScroll: true }), immediate ? 0 : 90);
+    }
+  };
+
+  /* ---------- thème ---------- */
+
+  const applyTheme = (theme, persist = true) => {
+    const dark = theme === "dark";
+    document.documentElement.dataset.theme = theme;
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    themeBtn.setAttribute("aria-label", dark ? "Passer au thème clair" : "Passer au thème sombre");
+    $("use", themeIcon).setAttribute("href", dark ? "#i-sun" : "#i-moon");
+    $("meta[name='theme-color']").setAttribute("content", dark ? "#13110C" : "#FFFBF3");
+    if (persist) {
+      try { localStorage.setItem("hive-theme", theme); } catch (e) { /* stockage indisponible */ }
+    }
+  };
+
+  /* ---------- réinitialisation ---------- */
+
+  const resetPasswordToggles = () => {
+    $$("[data-pw-toggle]").forEach((btn) => {
+      const input = document.getElementById(btn.dataset.pwToggle);
+      if (input) input.type = "password";
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", "Afficher le mot de passe");
+      $("use", btn).setAttribute("href", "#i-eye");
+    });
+  };
+
+  const resetJourney = () => {
+    Object.keys(state.timers).forEach(cancel);
+    closeSheet(true);
+    cancel("scan");
+    cancel("manual");
+
+    state.loginMode = "idle";
+    state.activateMode = "form";
+    state.activateSuccess = false;
+    state.address = DEFAULT_ADDRESS;
+    state.chips = { discover: "scan", login: "idle", activate: "form", home: null };
+
+    matricule.value = "21A001";
+    loginPassword.value = "hive2026";
+    resetPasswordToggles();
+    loginError.innerHTML = "";
+    loginBtn.classList.remove("is-loading");
+    loginBtn.removeAttribute("aria-busy");
+    matricule.disabled = false;
+    loginPassword.disabled = false;
+
+    newPassword.value = "";
+    confirmPassword.value = "";
+    activationBtn.classList.remove("is-loading");
+    activationBtn.removeAttribute("aria-busy");
+    activationBtn.disabled = true;
+    newPassword.disabled = false;
+    confirmPassword.disabled = false;
+    showActivationForm(true);
+
+    setManual(false);
+    hideAddressError();
+    addressFeedback.innerHTML = "";
+    serverAddress.value = "";
+    setTestLoading(false);
+    setNetwork(true);
+    updateAddresses();
+
+    updateToday();
+    setLoginMode("idle");
+    setActivateMode("form");
+    state.activateSuccess = false;
+    state.chips.activate = "form";
+    goTo("discover");
+    startScan();
+    showToast("Parcours réinitialisé");
+  };
+
+  /* ---------- événements ---------- */
+
+  $$(".step").forEach((btn) => {
+    btn.addEventListener("click", () => goTo(btn.dataset.go));
+  });
+
+  $("#reset-btn").addEventListener("click", resetJourney);
+  $("#replay-journey").addEventListener("click", resetJourney);
+  themeBtn.addEventListener("click", () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
+
+  $("#continue-btn").addEventListener("click", () => goTo("login"));
+  $("#login-back").addEventListener("click", () => goTo("discover"));
+  $("#change-server").addEventListener("click", () => goTo("discover"));
+  $("#enter-hive").addEventListener("click", () => goTo("home"));
+
+  manualToggle.addEventListener("click", () => setManual(manualPanel.hidden));
+  $("#not-my-server").addEventListener("click", () => {
+    setManual(true);
+    scrollManualIntoView();
+  });
+  $("#offline-manual").addEventListener("click", () => {
+    setManual(true);
+    scrollManualIntoView();
+  });
+  $("#retry-scan").addEventListener("click", startScan);
+
+  serverAddress.addEventListener("input", () => {
+    hideAddressError();
+    addressFeedback.innerHTML = "";
+  });
+  serverAddress.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      runManualTest();
+    }
+  });
+  testBtn.addEventListener("click", runManualTest);
+
+  matricule.addEventListener("input", () => {
+    const caret = matricule.selectionStart;
+    matricule.value = matricule.value.toUpperCase().replace(/\s+/g, "");
+    try { matricule.setSelectionRange(caret, caret); } catch (e) { /* champ non focalisé */ }
+    if (state.loginMode === "invalid") setLoginMode("idle");
+    refreshLoginButton();
+  });
+
+  loginPassword.addEventListener("input", () => {
+    if (state.loginMode === "invalid") setLoginMode("idle");
+    refreshLoginButton();
+  });
+
+  loginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (loginBtn.disabled) return;
+    setLoginMode("loading");
+  });
+
+  $$("[data-pw-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById(btn.dataset.pwToggle);
+      if (!input) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.setAttribute("aria-pressed", String(show));
+      btn.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
+      $("use", btn).setAttribute("href", show ? "#i-eye-off" : "#i-eye");
+    });
+  });
+
+  [newPassword, confirmPassword].forEach((input) => {
+    input.addEventListener("input", refreshCriteria);
+  });
+
+  activationForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (activationBtn.disabled) return;
+    startActivation();
+  });
+
+  document.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-chip]");
+    if (chip) {
+      const id = chip.dataset.chip;
+      if (state.screen === "discover") {
+        if (id === "scan") startScan();
+        if (id === "found") {
+          cancel("scan");
+          setNetwork(true);
+          setDiscoverMode("found");
+          state.chips.discover = "found";
+          syncChips();
+        }
+        if (id === "offline") {
+          cancel("scan");
+          setDiscoverMode("offline");
+          state.chips.discover = "offline";
+          syncChips();
+        }
+        if (id === "invalid") {
+          cancel("scan");
+          setDiscoverMode("found");
+          setManual(true);
+          serverAddress.value = "192.168.1";
+          scrollManualIntoView();
+          runManualTest();
+        }
+        if (id === "unreachable") {
+          cancel("scan");
+          setDiscoverMode("found");
+          setManual(true);
+          serverAddress.value = "10.0.0.24:8443";
+          scrollManualIntoView();
+          runManualTest();
+        }
+      }
+
+      if (state.screen === "login") {
+        if (id === "idle") setLoginMode("idle");
+        if (id === "loading") {
+          if (loginBtn.disabled) setLoginMode("idle");
+          setLoginMode("loading");
+        }
+        if (id === "invalid") setLoginMode("invalid");
+        if (id === "locked") setLoginMode("locked");
+      }
+
+      if (state.screen === "activate") {
+        if (id === "form") {
+          newPassword.value = "";
+          confirmPassword.value = "";
+          setActivateMode("form", { clear: true });
+          state.chips.activate = "form";
+          syncChips();
+        }
+        if (id === "ready") setActivateMode("ready");
+        if (id === "loading") {
+          setActivateMode("ready");
+          startActivation();
+        }
+        if (id === "success") setActivateMode("success");
+      }
+      return;
+    }
+
+    const help = event.target.closest("[data-open-help]");
+    if (help) { openSheet("help"); return; }
+
+    const forgot = event.target.closest("[data-open-forgot]");
+    if (forgot) { openSheet("forgot"); return; }
+
+    const retry = event.target.closest("[data-retry-address]");
+    if (retry) { runManualTest(); return; }
+
+    const homeTab = event.target.closest("[data-home-tab]");
+    if (homeTab) { showToast("Aperçu limité au parcours d’entrée."); return; }
+  });
+
+  $("#sheet-close").addEventListener("click", () => closeSheet());
+  sheetDone.addEventListener("click", () => closeSheet());
+  sheetBackdrop.addEventListener("click", () => closeSheet());
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && state.sheetOpen) closeSheet();
+  });
+
+  /* ---------- démarrage ---------- */
+
+  updateClock();
+  setInterval(updateClock, 30000);
+  updateToday();
+  updateAddresses();
+
+  let storedTheme = null;
+  try { storedTheme = localStorage.getItem("hive-theme"); } catch (e) { storedTheme = null; }
+
+  const deepParams = new URLSearchParams(window.location.search);
+  const themeParam = deepParams.get("theme");
+  const themeChoice = themeParam === "dark" || themeParam === "light" ? themeParam : null;
+  applyTheme(themeChoice || storedTheme || "light", false);
+
+  const applyDeepLink = () => {
+    const screen = deepParams.get("screen");
+    const mode = deepParams.get("state");
+    if (!screen || !META[screen]) return;
+
+    if (screen !== "discover") {
+      goTo(screen, { keepLogin: true, keepActivation: true, noFocus: true });
+    }
+
+    if (screen === "discover") {
+      cancel("scan");
+      if (mode === "offline") {
+        setNetwork(false);
+        setDiscoverMode("offline");
+        state.chips.discover = "offline";
+      } else if (mode === "found") {
+        setNetwork(true);
+        setDiscoverMode("found");
+        state.chips.discover = "found";
+      } else if (mode === "invalid") {
+        setNetwork(true);
+        setDiscoverMode("found");
+        setManual(true);
+        serverAddress.value = "192.168.1";
+        showAddressError();
+        state.chips.discover = "invalid";
+      } else if (mode === "unreachable") {
+        setNetwork(true);
+        setDiscoverMode("found");
+        setManual(true);
+        serverAddress.value = "10.0.0.24:8443";
+        runManualTest();
+        state.chips.discover = "unreachable";
+      } else {
+        startScan();
+      }
+      syncChips();
+      goTo("discover", { keepLogin: true, keepActivation: true, noFocus: true });
+    }
+
+    if (screen === "login") {
+      if (mode === "invalid") setLoginMode("invalid");
+      else if (mode === "locked") setLoginMode("locked");
+      else setLoginMode("idle");
+    }
+
+    if (screen === "activate") {
+      if (mode === "success") setActivateMode("success");
+      else if (mode === "ready") setActivateMode("ready");
+      else setActivateMode("form");
+    }
+  };
+
+  setNetwork(true);
+  setLoginMode("idle");
+  setActivateMode("form");
+  goTo("discover", { noFocus: true });
+  startScan();
+  applyDeepLink();
+})();
+</script>
+</body>
+</html>

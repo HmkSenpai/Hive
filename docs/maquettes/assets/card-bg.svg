@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="310" height="134" viewBox="0 0 310 134" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 5">
+<mask id="mask0_0_9" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="310" height="134">
+<rect id="Rectangle 6" x="0.5" y="0.5" width="309" height="133" rx="14.5" fill="black" stroke="#FFFEFC"/>
+</mask>
+<g mask="url(#mask0_0_9)">
+<rect id="Rectangle 7" x="0.5" y="0.5" width="309" height="133" rx="14.5" fill="black" stroke="#FFFEFC"/>
+<path id="Polygon 20" opacity="0.86" d="M287.101 88.4076L312.301 132.27L286.915 176.024L236.329 175.917L211.129 132.055L236.515 88.3003L287.101 88.4076Z" fill="#FFB000"/>
+<path id="Polygon 22" opacity="0.86" d="M21.5263 49.3857L46.7262 93.2478L21.3405 137.003L-29.2452 136.895L-54.4451 93.0332L-29.0593 49.2784L21.5263 49.3857Z" fill="#FFB000"/>
+<path id="Polygon 23" opacity="0.86" d="M69.5262 110.386L94.7261 154.248L69.3404 198.003L18.7548 197.895L-6.44511 154.033L18.9406 110.278L69.5262 110.386Z" fill="#FFB000"/>
+<path id="Polygon 21" opacity="0.82" d="M231.526 108.386L256.726 152.248L231.34 196.003L180.755 195.895L155.555 152.033L180.941 108.278L231.526 108.386Z" fill="#FFB000"/>
+</g>
+</g>
+</svg>
