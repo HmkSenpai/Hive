@@ -24,4 +24,43 @@
     <string name="nav_unread">3</string>
     <string name="feed_soon">Cette fonctionnalité arrive prochainement.</string>
     <string name="nav_soon">%1$s — écran en préparation</string>
+
+    <!-- Parcours d'ouverture -->
+    <string name="onb_title">Hive</string>
+    <string name="onb_campus">Le réseau local du campus</string>
+    <string name="onb_whole_school">Toute votre école au même endroit.</string>
+    <string name="onb_lead">Connectez-vous avec votre matricule pour rejoindre automatiquement votre salle, suivre le fil de l’école et échanger en temps réel.</string>
+    <string name="onb_connect">Se connecter</string>
+    <string name="onb_connexion">Connexion à Hive</string>
+    <string name="onb_scanning">Recherche du serveur sur le Wi-Fi de l’école…</string>
+    <string name="onb_manual">Configuration manuelle</string>
+    <string name="onb_ip_hint">Saisir l’adresse IP du serveur</string>
+    <string name="onb_connect_server">Connecter</string>
+    <string name="onb_server_found">Serveur trouvé : %1$s</string>
+    <string name="onb_matricule_title">Matricule</string>
+    <string name="onb_matricule_label">Saisissez votre matricule pour vérifier votre dossier et rejoindre votre salle.</string>
+    <string name="onb_matricule_hint">Matricule</string>
+    <string name="onb_search">Rechercher</string>
+    <string name="onb_card_year">2026-2027</string>
+    <string name="onb_card_name">Nom : Amina Traoré</string>
+    <string name="onb_card_id">Matricule : 24T118\nFilière : ITT - L2</string>
+    <string name="onb_card_status">COMPTE À ACTIVER</string>
+    <string name="onb_continue">Continuer</string>
+    <string name="onb_activate_title">Activez votre compte</string>
+    <string name="onb_activate_lead">Choisissez un mot de passe pour sécuriser votre accès sur le réseau de l’école.</string>
+    <string name="onb_password">Nouveau mot de passe</string>
+    <string name="onb_password_confirm">Confirmer le mot de passe</string>
+    <string name="onb_rule_len">Au moins 8 caractères</string>
+    <string name="onb_rule_num">Au moins 1 chiffre</string>
+    <string name="onb_rule_upper">Au moins 1 majuscule</string>
+    <string name="onb_rule_symbol">1 caractère spécial</string>
+    <string name="onb_legal">En activant votre compte, vous acceptez le règlement intérieur de l’école et les règles de confidentialité de Hive.</string>
+    <string name="onb_change_server">Changer de serveur</string>
+    <string name="onb_profile_title">Votre profil</string>
+    <string name="onb_profile_lead">Ajoutez une photo et un pseudo pour vos échanges (facultatif).</string>
+    <string name="onb_photo">Photo de profil (Facultatif)</string>
+    <string name="onb_pseudo">Pseudo (Facultatif)</string>
+    <string name="onb_confirm">Confirmer</string>
+    <string name="onb_skip">Passer</string>
+    <string name="onb_error">Erreur : %1$s</string>
 </resources>

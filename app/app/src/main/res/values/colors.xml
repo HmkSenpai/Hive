@@ -12,4 +12,6 @@
     <color name="field_border">#FFC1C1C1</color>
     <color name="nav">#FF080808</color>
     <color name="hint">#FF706D61</color>
+    <color name="badge">#FF713B00</color>
+    <color name="destructive">#FFB3261E</color>
 </resources>

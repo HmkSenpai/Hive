@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:padding="24dp" android:background="@color/white">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="74dp"
+        android:layout_marginLeft="-24dp" android:layout_marginRight="-24dp"
+        android:background="@drawable/bg_header">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:text="@string/onb_activate_title"
+            android:textColor="@color/ink" android:textSize="20sp" />
+    </FrameLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="20dp" android:text="@string/onb_activate_lead"
+        android:textColor="@color/muted" android:textSize="14sp" />
+    <EditText android:id="@+id/passwordInput" android:layout_width="match_parent"
+        android:layout_height="44dp" android:layout_marginTop="16dp"
+        android:background="@drawable/bg_search" android:hint="@string/onb_password"
+        android:inputType="textPassword" android:paddingHorizontal="14dp" />
+    <EditText android:id="@+id/passwordConfirm" android:layout_width="match_parent"
+        android:layout_height="44dp" android:layout_marginTop="10dp"
+        android:background="@drawable/bg_search" android:hint="@string/onb_password_confirm"
+        android:inputType="textPassword" android:paddingHorizontal="14dp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:text="@string/onb_rule_len"
+        android:textColor="@color/muted" android:textSize="12sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/onb_rule_num" android:textColor="@color/muted" android:textSize="12sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/onb_rule_upper" android:textColor="@color/muted" android:textSize="12sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/onb_rule_symbol" android:textColor="@color/muted" android:textSize="12sp" />
+    <TextView android:id="@+id/btnActivate" android:layout_width="match_parent"
+        android:layout_height="44dp" android:layout_marginTop="20dp"
+        android:background="@drawable/bg_cta" android:gravity="center"
+        android:text="@string/onb_continue" android:textColor="@color/white"
+        android:textSize="16sp" android:clickable="true" android:focusable="true" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:gravity="center"
+        android:text="@string/onb_legal" android:textColor="@color/muted" android:textSize="11sp" />
+    <TextView android:id="@+id/btnChangeServer" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="10dp"
+        android:gravity="center" android:text="@string/onb_change_server"
+        android:textColor="@color/badge" android:textSize="12sp"
+        android:clickable="true" android:focusable="true" />
+    <TextView android:id="@+id/activationError" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:gravity="center"
+        android:textColor="@color/destructive" android:textSize="13sp" />
+</LinearLayout>

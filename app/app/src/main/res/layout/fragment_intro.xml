@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:gravity="center_horizontal" android:padding="24dp" android:background="@color/white">
+    <ImageView android:layout_width="120dp" android:layout_height="132dp"
+        android:layout_marginTop="80dp" android:src="@drawable/bg_nav_hex"
+        android:contentDescription="@string/onb_title" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:text="@string/onb_campus"
+        android:textColor="@color/ink" android:textSize="24sp" android:textStyle="bold" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:text="@string/onb_whole_school"
+        android:textColor="@color/ink" android:textSize="16sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:gravity="center"
+        android:text="@string/onb_lead" android:textColor="@color/muted" android:textSize="14sp" />
+    <TextView android:id="@+id/btnConnect" android:layout_width="match_parent"
+        android:layout_height="55dp" android:layout_marginTop="48dp"
+        android:background="@drawable/bg_cta" android:gravity="center"
+        android:text="@string/onb_connect" android:textColor="@color/white"
+        android:textSize="20sp" android:clickable="true" android:focusable="true" />
+</LinearLayout>

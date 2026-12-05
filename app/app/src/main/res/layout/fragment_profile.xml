@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:padding="24dp" android:background="@color/white">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="74dp"
+        android:layout_marginLeft="-24dp" android:layout_marginRight="-24dp"
+        android:background="@drawable/bg_header">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:text="@string/onb_profile_title"
+            android:textColor="@color/ink" android:textSize="20sp" />
+    </FrameLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:text="@string/onb_profile_lead"
+        android:textColor="@color/muted" android:textSize="14sp" />
+    <ImageView android:layout_width="80dp" android:layout_height="80dp"
+        android:layout_gravity="center_horizontal" android:layout_marginTop="24dp"
+        android:src="@drawable/ic_user" android:contentDescription="@string/onb_photo" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal" android:layout_marginTop="8dp"
+        android:text="@string/onb_photo" android:textColor="@color/muted" android:textSize="13sp" />
+    <EditText android:id="@+id/pseudoInput" android:layout_width="match_parent"
+        android:layout_height="48dp" android:layout_marginTop="24dp"
+        android:background="@drawable/bg_search" android:hint="@string/onb_pseudo"
+        android:paddingHorizontal="14dp" />
+    <TextView android:id="@+id/btnConfirmProfile" android:layout_width="match_parent"
+        android:layout_height="44dp" android:layout_marginTop="24dp"
+        android:background="@drawable/bg_cta" android:gravity="center"
+        android:text="@string/onb_confirm" android:textColor="@color/white"
+        android:textSize="16sp" android:clickable="true" android:focusable="true" />
+    <TextView android:id="@+id/btnSkipProfile" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="12dp"
+        android:gravity="center" android:text="@string/onb_skip"
+        android:textColor="@color/badge" android:textSize="14sp"
+        android:clickable="true" android:focusable="true" />
+</LinearLayout>
