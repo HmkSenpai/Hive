@@ -13,5 +13,6 @@
     <color name="nav">#FF080808</color>
     <color name="hint">#FF706D61</color>
     <color name="badge">#FF713B00</color>
+    <color name="brown">#FF4E1800</color>
     <color name="destructive">#FFB3261E</color>
 </resources>

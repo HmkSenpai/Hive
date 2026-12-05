@@ -63,4 +63,5 @@
     <string name="onb_confirm">Confirmer</string>
     <string name="onb_skip">Passer</string>
     <string name="onb_error">Erreur : %1$s</string>
+    <string name="onb_panel_title">Toute votre école\nau même endroit.</string>
 </resources>
