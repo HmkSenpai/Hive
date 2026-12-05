@@ -1,48 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:padding="24dp" android:background="@color/white">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/white">
+
     <FrameLayout android:layout_width="match_parent" android:layout_height="74dp"
-        android:layout_marginLeft="-24dp" android:layout_marginRight="-24dp"
         android:background="@drawable/bg_header">
+        <ImageView android:layout_width="37dp" android:layout_height="37dp"
+            android:layout_gravity="top|start" android:layout_marginStart="25dp"
+            android:layout_marginTop="18dp" android:scaleX="-1"
+            android:src="@drawable/onb_back" android:contentDescription="@null" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center" android:text="@string/onb_activate_title"
+            android:layout_gravity="top|start" android:layout_marginStart="127dp"
+            android:layout_marginTop="24dp" android:text="@string/onb_connexion"
             android:textColor="@color/ink" android:textSize="20sp" />
     </FrameLayout>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="20dp" android:text="@string/onb_activate_lead"
-        android:textColor="@color/muted" android:textSize="14sp" />
-    <EditText android:id="@+id/passwordInput" android:layout_width="match_parent"
-        android:layout_height="44dp" android:layout_marginTop="16dp"
-        android:background="@drawable/bg_search" android:hint="@string/onb_password"
-        android:inputType="textPassword" android:paddingHorizontal="14dp" />
-    <EditText android:id="@+id/passwordConfirm" android:layout_width="match_parent"
-        android:layout_height="44dp" android:layout_marginTop="10dp"
-        android:background="@drawable/bg_search" android:hint="@string/onb_password_confirm"
-        android:inputType="textPassword" android:paddingHorizontal="14dp" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="12dp" android:text="@string/onb_rule_len"
-        android:textColor="@color/muted" android:textSize="12sp" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/onb_rule_num" android:textColor="@color/muted" android:textSize="12sp" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/onb_rule_upper" android:textColor="@color/muted" android:textSize="12sp" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/onb_rule_symbol" android:textColor="@color/muted" android:textSize="12sp" />
-    <TextView android:id="@+id/btnActivate" android:layout_width="match_parent"
-        android:layout_height="44dp" android:layout_marginTop="20dp"
-        android:background="@drawable/bg_cta" android:gravity="center"
-        android:text="@string/onb_continue" android:textColor="@color/white"
-        android:textSize="16sp" android:clickable="true" android:focusable="true" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="16dp" android:gravity="center"
-        android:text="@string/onb_legal" android:textColor="@color/muted" android:textSize="11sp" />
-    <TextView android:id="@+id/btnChangeServer" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:layout_marginTop="10dp"
-        android:gravity="center" android:text="@string/onb_change_server"
-        android:textColor="@color/badge" android:textSize="12sp"
+
+    <ImageView android:layout_width="254dp" android:layout_height="25dp"
+        android:layout_gravity="top|start" android:layout_marginStart="74dp"
+        android:layout_marginTop="99dp" android:src="@drawable/onb_progress90"
+        android:contentDescription="@null" />
+    <ImageView android:layout_width="25dp" android:layout_height="25dp"
+        android:layout_gravity="top|start" android:layout_marginStart="282dp"
+        android:layout_marginTop="124dp" android:src="@drawable/onb_badge"
+        android:contentDescription="@null" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="286dp"
+        android:layout_marginTop="134dp" android:text="90%" android:textColor="@color/white"
+        android:textSize="10sp" />
+
+    <FrameLayout android:layout_width="79dp" android:layout_height="79dp"
+        android:layout_gravity="top|start" android:layout_marginStart="28dp"
+        android:layout_marginTop="168dp">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+            android:src="@drawable/bg_step_circle" android:contentDescription="@null" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:text="3" android:textColor="@color/white"
+            android:textSize="36sp" android:textStyle="bold" />
+    </FrameLayout>
+    <TextView android:layout_width="248dp" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="118dp"
+        android:layout_marginTop="172dp" android:text="@string/onb_activate_title"
+        android:textColor="@color/ink" android:textSize="24sp" android:textStyle="bold" />
+    <TextView android:layout_width="248dp" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="118dp"
+        android:layout_marginTop="207dp" android:text="@string/onb_activate_lead2"
+        android:textColor="@color/soft_gray" android:textSize="13sp" />
+
+    <View android:layout_width="138dp" android:layout_height="7dp"
+        android:layout_gravity="top|start" android:layout_marginStart="62dp"
+        android:layout_marginTop="279dp" android:background="@drawable/bg_progress_amber" />
+    <View android:layout_width="138dp" android:layout_height="7dp"
+        android:layout_gravity="top|start" android:layout_marginStart="205dp"
+        android:layout_marginTop="279dp" android:background="@drawable/bg_progress_grey" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="56dp"
+        android:layout_marginTop="305dp" android:text="@string/onb_password"
+        android:textColor="@color/ink" android:textSize="15sp" />
+    <EditText android:id="@+id/passwordInput" android:layout_width="290dp"
+        android:layout_height="44dp" android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="334dp" android:background="@drawable/bg_field_amber"
+        android:paddingStart="14dp" android:paddingEnd="44dp" android:inputType="textPassword"
+        android:hint="" android:textColor="@color/ink" android:textSize="15sp" />
+    <ImageView android:layout_width="22dp" android:layout_height="22dp"
+        android:layout_gravity="top|end" android:layout_marginEnd="70dp"
+        android:layout_marginTop="345dp" android:src="@drawable/onb_eye"
+        android:contentDescription="@null" />
+
+    <LinearLayout android:orientation="horizontal" android:layout_width="272dp"
+        android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="399dp">
+        <ImageView android:layout_width="14dp" android:layout_height="14dp"
+            android:src="@drawable/onb_check_green" android:contentDescription="@null" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="5dp"
+            android:text="@string/onb_rule_len"
+            android:textColor="@color/ink" android:textSize="10sp" />
+        <ImageView android:layout_width="14dp" android:layout_height="14dp"
+            android:layout_marginStart="10dp" android:src="@drawable/onb_check_gray"
+            android:contentDescription="@null" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="5dp" android:text="@string/onb_rule_num"
+            android:textColor="@color/ink" android:textSize="10sp" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="272dp"
+        android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="423dp">
+        <ImageView android:layout_width="14dp" android:layout_height="14dp"
+            android:src="@drawable/onb_check_green" android:contentDescription="@null" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="5dp" android:text="@string/onb_rule_upper"
+            android:textColor="@color/ink" android:textSize="10sp" />
+        <ImageView android:layout_width="14dp" android:layout_height="14dp"
+            android:src="@drawable/onb_check_gray" android:contentDescription="@null" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="5dp" android:text="@string/onb_rule_symbol"
+            android:textColor="@color/ink" android:textSize="10sp" />
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="56dp"
+        android:layout_marginTop="456dp" android:text="@string/onb_password_confirm"
+        android:textColor="@color/ink" android:textSize="15sp" />
+    <EditText android:id="@+id/passwordConfirm" android:layout_width="290dp"
+        android:layout_height="44dp" android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="482dp" android:background="@drawable/bg_search"
+        android:paddingStart="14dp" android:paddingEnd="44dp" android:inputType="textPassword"
+        android:textColor="@color/ink" android:textSize="15sp" />
+    <ImageView android:layout_width="22dp" android:layout_height="22dp"
+        android:layout_gravity="top|end" android:layout_marginEnd="70dp"
+        android:layout_marginTop="493dp" android:src="@drawable/onb_eye"
+        android:contentDescription="@null" />
+
+    <TextView android:id="@+id/btnActivate" android:layout_width="262dp"
+        android:layout_height="33dp" android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="539dp" android:background="@drawable/bg_cta"
+        android:gravity="center" android:text="@string/onb_continue"
+        android:textColor="@color/ink" android:textSize="14sp"
+        android:clickable="true" android:focusable="true" />
+    <TextView android:layout_width="336dp" android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="581dp"
+        android:gravity="center" android:text="@string/onb_legal"
+        android:textColor="@color/soft_gray" android:textSize="12sp" />
+    <TextView android:id="@+id/btnChangeServer" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="640dp" android:text="@string/onb_change_server"
+        android:textColor="@color/badge" android:textSize="11sp"
         android:clickable="true" android:focusable="true" />
     <TextView android:id="@+id/activationError" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:gravity="center"
+        android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="660dp" android:gravity="center"
         android:textColor="@color/destructive" android:textSize="13sp" />
-</LinearLayout>
+
+    <ImageView android:layout_width="217dp" android:layout_height="23dp"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="773dp"
+        android:src="@drawable/onb_separator" android:contentDescription="@null" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="820dp"
+        android:text="@string/onb_connected" android:textColor="#FF667168" android:textSize="12sp" />
+</FrameLayout>

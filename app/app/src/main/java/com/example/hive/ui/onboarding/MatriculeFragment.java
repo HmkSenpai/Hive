@@ -47,6 +47,12 @@ public final class MatriculeFragment extends Fragment {
                 }
             });
         });
+
+        view.findViewById(R.id.btnContinueMatricule).setOnClickListener(v -> {
+            if (getActivity() instanceof OnboardingListener) {
+                ((OnboardingListener) getActivity()).onMatriculeFound(input.getText().toString().trim());
+            }
+        });
         return view;
     }
 }

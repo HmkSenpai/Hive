@@ -6,7 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
-import android.widget.LinearLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -25,21 +25,12 @@ public final class ServerFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_server, container, false);
-        LinearLayout loader = view.findViewById(R.id.hexLoader);
-        for (int i = 0; i < 6; i++) {
-            View hex = new View(requireContext());
-            hex.setBackgroundResource(R.drawable.bg_hex_small);
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            params.setMargins(i == 0 ? 0 : 8, 0, 0, 0);
-            hex.setLayoutParams(params);
-            loader.addView(hex);
-            ObjectAnimator animator = ObjectAnimator.ofFloat(hex, "alpha", 1f, 0.25f, 1f);
-            animator.setDuration(1200);
-            animator.setStartDelay(i * 180L);
-            animator.setRepeatCount(ObjectAnimator.INFINITE);
-            animator.start();
-        }
+
+        ImageView loader = view.findViewById(R.id.hexLoader);
+        ObjectAnimator animator = ObjectAnimator.ofFloat(loader, "alpha", 1f, 0.45f, 1f);
+        animator.setDuration(1200);
+        animator.setRepeatCount(ObjectAnimator.INFINITE);
+        animator.start();
 
         OnboardingActivity activity = (OnboardingActivity) requireActivity();
         activity.getHiveClient().discoverServer(new ResultCallback<String>() {

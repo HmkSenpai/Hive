@@ -1,43 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:padding="24dp" android:background="@color/white">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/white">
+
     <FrameLayout android:layout_width="match_parent" android:layout_height="74dp"
-        android:layout_marginLeft="-24dp" android:layout_marginRight="-24dp"
         android:background="@drawable/bg_header">
+        <ImageView android:layout_width="37dp" android:layout_height="37dp"
+            android:layout_gravity="top|start" android:layout_marginStart="25dp"
+            android:layout_marginTop="21dp" android:scaleX="-1"
+            android:src="@drawable/onb_back" android:contentDescription="@null" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_gravity="center" android:text="@string/onb_matricule_title"
+            android:layout_gravity="top|start" android:layout_marginStart="127dp"
+            android:layout_marginTop="25dp" android:text="@string/onb_connexion"
             android:textColor="@color/ink" android:textSize="20sp" />
     </FrameLayout>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="24dp" android:text="@string/onb_matricule_label"
-        android:textColor="@color/muted" android:textSize="14sp" />
-    <EditText android:id="@+id/matriculeInput" android:layout_width="match_parent"
-        android:layout_height="48dp" android:layout_marginTop="16dp"
-        android:background="@drawable/bg_search" android:hint="@string/onb_matricule_hint"
-        android:paddingHorizontal="14dp" android:textSize="15sp"
-        android:singleLine="true" />
-    <TextView android:id="@+id/btnSearch" android:layout_width="match_parent"
-        android:layout_height="44dp" android:layout_marginTop="12dp"
-        android:background="@drawable/bg_cta" android:gravity="center"
-        android:text="@string/onb_search" android:textColor="@color/white"
-        android:textSize="16sp" android:clickable="true" android:focusable="true" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="20dp" android:background="@drawable/bg_panel"
-        android:orientation="vertical" android:padding="16dp">
+
+    <ImageView android:layout_width="254dp" android:layout_height="25dp"
+        android:layout_gravity="top|start" android:layout_marginStart="74dp"
+        android:layout_marginTop="100dp" android:src="@drawable/onb_progress60"
+        android:contentDescription="@null" />
+    <ImageView android:layout_width="25dp" android:layout_height="25dp"
+        android:layout_gravity="top|start" android:layout_marginStart="210dp"
+        android:layout_marginTop="125dp" android:src="@drawable/onb_badge"
+        android:contentDescription="@null" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="214dp"
+        android:layout_marginTop="135dp" android:text="60%" android:textColor="@color/white"
+        android:textSize="10sp" />
+
+    <FrameLayout android:layout_width="79dp" android:layout_height="79dp"
+        android:layout_gravity="top|start" android:layout_marginStart="28dp"
+        android:layout_marginTop="169dp">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+            android:src="@drawable/bg_step_circle" android:contentDescription="@null" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/onb_card_year" android:textColor="@color/muted" android:textSize="10sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:text="@string/onb_card_name"
-            android:textColor="@color/ink" android:textSize="14sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="4dp" android:text="@string/onb_card_id"
-            android:textColor="@color/ink" android:textSize="13sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:text="@string/onb_card_status"
-            android:textColor="@color/badge" android:textSize="11sp" android:textStyle="bold" />
-    </LinearLayout>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="12dp" android:gravity="center"
-        android:text="@string/onb_card_status" android:textColor="@color/amber" android:textSize="13sp" />
-</LinearLayout>
+            android:layout_gravity="center" android:text="2" android:textColor="@color/white"
+            android:textSize="36sp" android:textStyle="bold" />
+    </FrameLayout>
+    <TextView android:layout_width="248dp" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="118dp"
+        android:layout_marginTop="176dp" android:text="@string/onb_matricule_title"
+        android:textColor="@color/ink" android:textSize="24sp" android:textStyle="bold" />
+    <TextView android:layout_width="248dp" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="118dp"
+        android:layout_marginTop="211dp" android:text="@string/onb_matricule_lead"
+        android:textColor="@color/soft_gray" android:textSize="13sp" />
+
+    <EditText android:id="@+id/matriculeInput" android:layout_width="240dp"
+        android:layout_height="38dp" android:layout_gravity="top|start"
+        android:layout_marginStart="46dp" android:layout_marginTop="329dp"
+        android:background="@drawable/bg_search" android:paddingStart="43dp"
+        android:paddingEnd="8dp" android:text="24T118" android:textColor="@color/ink"
+        android:textSize="16sp" android:singleLine="true" />
+    <TextView android:id="@+id/btnSearch" android:layout_width="108dp"
+        android:layout_height="38dp" android:layout_gravity="top|start"
+        android:layout_marginStart="178dp" android:layout_marginTop="329dp"
+        android:background="@drawable/bg_btn_dark" android:gravity="center"
+        android:drawableEnd="@drawable/onb_search_icon" android:drawablePadding="4dp"
+        android:paddingStart="5dp" android:paddingEnd="7dp" android:text="@string/onb_search"
+        android:textColor="@color/white" android:textSize="13sp"
+        android:clickable="true" android:focusable="true" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="58dp"
+        android:layout_marginTop="416dp" android:text="@string/onb_card_label"
+        android:textColor="@color/ink" android:textSize="16sp" />
+    <FrameLayout android:layout_width="310dp" android:layout_height="134dp"
+        android:layout_gravity="top|start" android:layout_marginStart="46dp"
+        android:layout_marginTop="438dp" android:background="@drawable/bg_card_dark">
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+            android:src="@drawable/onb_card_pattern" android:contentDescription="@null" />
+    </FrameLayout>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="62dp"
+        android:layout_marginTop="469dp" android:text="@string/onb_card_year"
+        android:textColor="#FF787466" android:textSize="10sp" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="230dp"
+        android:layout_marginTop="471dp" android:text="@string/onb_card_status"
+        android:textColor="@color/amber" android:textSize="12sp" />
+    <TextView android:layout_width="186dp" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="162dp"
+        android:layout_marginTop="500dp" android:text="Nom : Amina Traoré"
+        android:textColor="@color/white" android:textSize="13sp" />
+    <TextView android:layout_width="180dp" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_marginStart="162dp"
+        android:layout_marginTop="517dp" android:text="Matricule : 24T118\nFilière : ITT - L2"
+        android:textColor="@color/white" android:textSize="13sp" />
+
+    <TextView android:id="@+id/btnContinueMatricule" android:layout_width="261dp"
+        android:layout_height="33dp" android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="597dp" android:background="@drawable/bg_cta"
+        android:gravity="center" android:text="@string/onb_continue"
+        android:textColor="@color/ink" android:textSize="14sp"
+        android:clickable="true" android:focusable="true" />
+
+    <ImageView android:layout_width="217dp" android:layout_height="23dp"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="773dp"
+        android:src="@drawable/onb_separator" android:contentDescription="@null" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="820dp"
+        android:text="@string/onb_connected" android:textColor="#FF667168" android:textSize="12sp" />
+</FrameLayout>

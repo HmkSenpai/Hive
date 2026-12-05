@@ -64,4 +64,13 @@
     <string name="onb_skip">Passer</string>
     <string name="onb_error">Erreur : %1$s</string>
     <string name="onb_panel_title">Toute votre école\nau même endroit.</string>
+    <string name="onb_connected">Serveur connecté : 192.168.1.10</string>
+    <string name="onb_server_ip">192.168.1.10:8443</string>
+    <string name="onb_ip_label">Saisir l\'adresse IP du serveur</string>
+    <string name="server_detection_title">Détection du serveur</string>
+    <string name="server_detection_lead">Assurez-vous d\'être connecté au réseau interne de l\'établissement</string>
+    <string name="onb_matricule_lead">Saisissez votre matricule pour vérifier votre dossier et rejoindre votre salle.</string>
+    <string name="onb_activate_lead2">Choisissez un mot de passe pour sécuriser votre accès sur le réseau de l\'école.</string>
+    <string name="onb_profile_lead2">Ajoutez une photo et un pseudo pour vos échanges (facultatif).</string>
+    <string name="onb_card_label">Carte Etudiant</string>
 </resources>
