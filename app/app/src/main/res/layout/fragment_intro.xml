@@ -17,12 +17,17 @@
         android:layout_marginTop="-82dp" android:rotation="18.7"
         android:src="@drawable/hive_honey_b" android:contentDescription="@null" />
 
-    <ImageView android:layout_width="252dp" android:layout_height="73dp"
-        android:layout_gravity="top|start" android:layout_marginStart="69dp"
-        android:layout_marginTop="202dp" android:scaleType="fitXY"
-        android:src="@drawable/hive_logo" android:contentDescription="@string/onb_title" />
+    <ImageView
+        android:layout_width="252dp"
+        android:layout_height="59dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="69dp"
+        android:layout_marginTop="180dp"
+        android:contentDescription="@string/onb_title"
+        android:scaleType="fitXY"
+        android:src="@drawable/hive_logo" />
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_gravity="top|center_horizontal" android:layout_marginTop="287dp"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="247dp"
         android:text="@string/onb_campus" android:textColor="@color/ink" android:textSize="14sp" />
 
     <FrameLayout android:layout_width="match_parent" android:layout_height="385dp"
