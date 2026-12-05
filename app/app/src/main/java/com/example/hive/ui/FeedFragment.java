@@ -8,6 +8,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -27,7 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Écran 6 : fil d'actualités avec carrousel épinglé animé (5 cartes maximum). */
+/** Écran 6 : fil d'actualités, pile d'annonces épinglées et en-tête collant. */
 public final class FeedFragment extends Fragment {
 
     private static final int FILTER_ALL = 0;
@@ -38,18 +39,17 @@ public final class FeedFragment extends Fragment {
     private FeedRepository repository;
     private List<FeedPost> posts;
     private List<FeedPost> pinned;
-    private int pinnedIndex;
+
+    private final List<View> cards = new ArrayList<>();
+    private final List<Integer> cardPosts = new ArrayList<>();
     private boolean animating;
     private boolean swiped;
 
-    private View pinnedCard;
-    private TextView pinnedTag;
-    private TextView pinnedTime;
-    private TextView pinnedTitle;
-    private TextView pinnedBody;
+    private FrameLayout cardArea;
     private LinearLayout pinnedDots;
+    private View annoncesHeader;
+    private ScrollView feedScroll;
     private LinearLayout announcementList;
-    private ScrollView announcementsScroll;
     private EditText search;
     private TextView chipAll;
     private TextView chipSchool;
@@ -67,47 +67,26 @@ public final class FeedFragment extends Fragment {
         posts = repository.getPosts();
         pinned = repository.getPinnedPosts();
 
-        pinnedCard = view.findViewById(R.id.pinnedCard);
-        pinnedTag = pinnedCard.findViewById(R.id.pinnedTag);
-        pinnedTime = pinnedCard.findViewById(R.id.pinnedTime);
-        pinnedTitle = pinnedCard.findViewById(R.id.pinnedTitle);
-        pinnedBody = pinnedCard.findViewById(R.id.pinnedBody);
+        feedScroll = view.findViewById(R.id.feedScroll);
+        cardArea = view.findViewById(R.id.cardArea);
         pinnedDots = view.findViewById(R.id.pinnedDots);
+        annoncesHeader = view.findViewById(R.id.annoncesHeader);
         announcementList = view.findViewById(R.id.announcementList);
-        announcementsScroll = view.findViewById(R.id.announcementsScroll);
         search = view.findViewById(R.id.feedSearch);
         chipAll = view.findViewById(R.id.chipAll);
         chipSchool = view.findViewById(R.id.chipSchool);
         chipRoom = view.findViewById(R.id.chipRoom);
         chipSite = view.findViewById(R.id.chipSite);
 
-        renderPinnedCard();
+        buildStack(inflater);
         renderDots();
         renderAnnouncements();
         updateChips();
 
-        pinnedCard.setOnClickListener(v -> {
-            if (swiped) {
-                swiped = false;
-                return;
-            }
-            animatePinned(1);
-        });
-        pinnedCard.setOnTouchListener(new View.OnTouchListener() {
-            private float startX;
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                if (event.getAction() == MotionEvent.ACTION_DOWN) {
-                    startX = event.getX();
-                } else if (event.getAction() == MotionEvent.ACTION_UP) {
-                    float dx = event.getX() - startX;
-                    if (Math.abs(dx) > 40) {
-                        swiped = true;
-                        animatePinned(dx < 0 ? 1 : -1);
-                    }
-                }
-                return false;
-            }
+        // L'en-tête des annonces se fige quand son haut atteint celui du ScrollView.
+        feedScroll.setOnScrollChangeListener((v, x, scrollY, oldX, oldY) -> {
+            int threshold = annoncesHeader.getTop();
+            annoncesHeader.setTranslationY(Math.max(0, scrollY - threshold));
         });
 
         search.addTextChangedListener(new TextWatcher() {
@@ -122,42 +101,101 @@ public final class FeedFragment extends Fragment {
         chipSite.setOnClickListener(v -> selectFilter(FILTER_SITE));
 
         view.findViewById(R.id.seeAllAnnouncements).setOnClickListener(v ->
-                announcementsScroll.smoothScrollTo(0, 0));
+                feedScroll.smoothScrollTo(0, annoncesHeader.getTop()));
         View.OnClickListener soon = v -> Toast.makeText(requireContext(), R.string.feed_soon,
                 Toast.LENGTH_SHORT).show();
         view.findViewById(R.id.seeAllPinned).setOnClickListener(soon);
-        pinnedCard.findViewById(R.id.pinnedLink).setOnClickListener(soon);
         return view;
     }
 
-    /** Fait glisser la carte hors de l'écran puis amène la suivante depuis l'autre côté. */
-    private void animatePinned(int step) {
-        if (animating || pinned.size() < 2) {
-            return;
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    /** Cinq cartes empilées : la dernière ajoutée est au premier plan, les autres sont derrière. */
+    private void buildStack(LayoutInflater inflater) {
+        cards.clear();
+        cardPosts.clear();
+        for (int i = pinned.size() - 1; i >= 0; i--) {
+            View card = inflater.inflate(R.layout.item_pinned, cardArea, false);
+            card.setLayoutParams(new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+            bindCard(card, i);
+            attachCardListeners(card);
+            cardArea.addView(card);
+            cards.add(card);
+            cardPosts.add(i);
         }
-        animating = true;
-        float width = pinnedCard.getWidth();
-        float exit = -step * width;
-        pinnedCard.animate().translationX(exit).setDuration(180).withEndAction(() -> {
-            pinnedIndex = (pinnedIndex + step + pinned.size()) % pinned.size();
-            renderPinnedCard();
-            renderDots();
-            pinnedCard.setTranslationX(-exit);
-            pinnedCard.animate().translationX(0).setDuration(220)
-                    .withEndAction(() -> animating = false);
+    }
+
+    private void attachCardListeners(View card) {
+        card.setOnClickListener(v -> {
+            if (v != cards.get(cards.size() - 1)) {
+                return;
+            }
+            if (swiped) {
+                swiped = false;
+                return;
+            }
+            advance(1);
+        });
+        card.setOnTouchListener(new View.OnTouchListener() {
+            private float startX;
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                if (v != cards.get(cards.size() - 1)) {
+                    return false;
+                }
+                if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                    startX = event.getX();
+                } else if (event.getAction() == MotionEvent.ACTION_UP) {
+                    float dx = event.getX() - startX;
+                    if (Math.abs(dx) > 40) {
+                        swiped = true;
+                        advance(dx < 0 ? 1 : -1);
+                    }
+                }
+                return false;
+            }
         });
     }
 
-    private void renderPinnedCard() {
-        if (pinned.isEmpty()) {
+    /** La carte de devant glisse hors de la pile ; la suivante apparaît derrière elle. */
+    private void advance(int step) {
+        if (animating || cards.size() < 2) {
             return;
         }
-        FeedPost post = pinned.get(pinnedIndex);
-        pinnedTag.setText(post.getScope() == FeedPost.Scope.ALL
+        animating = true;
+        int last = cards.size() - 1;
+        View front = cards.get(last);
+        float width = front.getWidth();
+        front.animate().translationX(-step * width).alpha(0).setDuration(200).withEndAction(() -> {
+            int index = (cardPosts.get(last) + step + pinned.size()) % pinned.size();
+            bindCard(front, index);
+            front.setTranslationX(0);
+            front.setAlpha(1);
+            // La carte repasse au fond de la pile (derrière les deux cartes grises).
+            cardArea.removeView(front);
+            cardArea.addView(front, 0);
+            cards.remove(last);
+            cards.add(0, front);
+            cardPosts.remove(last);
+            cardPosts.add(0, index);
+            renderDots();
+            animating = false;
+        });
+    }
+
+    private void bindCard(View card, int postIndex) {
+        FeedPost post = pinned.get(postIndex);
+        ((TextView) card.findViewById(R.id.pinnedTag)).setText(post.getScope() == FeedPost.Scope.ALL
                 ? R.string.feed_filter_school : R.string.feed_filter_room);
-        pinnedTime.setText(RelativeTime.format(post.getPublishedAt()));
-        pinnedTitle.setText(post.getTitle());
-        pinnedBody.setText(post.getBody());
+        ((TextView) card.findViewById(R.id.pinnedTime)).setText(
+                RelativeTime.format(post.getPublishedAt()));
+        ((TextView) card.findViewById(R.id.pinnedTitle)).setText(post.getTitle());
+        ((TextView) card.findViewById(R.id.pinnedBody)).setText(post.getBody());
+        card.findViewById(R.id.pinnedLink).setOnClickListener(v -> Toast.makeText(
+                requireContext(), R.string.feed_soon, Toast.LENGTH_SHORT).show());
     }
 
     private void renderDots() {
@@ -165,12 +203,13 @@ public final class FeedFragment extends Fragment {
         float density = getResources().getDisplayMetrics().density;
         int size = Math.round(7 * density);
         int gap = Math.round(4 * density);
+        int active = cardPosts.isEmpty() ? 0 : cardPosts.get(cardPosts.size() - 1);
         for (int i = 0; i < 5; i++) {
             View dot = new View(requireContext());
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
             params.setMargins(0, 0, i == 4 ? 0 : gap, 0);
             dot.setLayoutParams(params);
-            dot.setBackgroundResource(i == pinnedIndex
+            dot.setBackgroundResource(i == active
                     ? R.drawable.bg_dot_active : R.drawable.bg_dot);
             pinnedDots.addView(dot);
         }
@@ -180,7 +219,7 @@ public final class FeedFragment extends Fragment {
         filter = value;
         updateChips();
         renderAnnouncements();
-        announcementsScroll.scrollTo(0, 0);
+        feedScroll.smoothScrollTo(0, annoncesHeader.getTop());
     }
 
     private void updateChips() {
