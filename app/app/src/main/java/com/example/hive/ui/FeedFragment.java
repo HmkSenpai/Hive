@@ -10,7 +10,6 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -18,17 +17,22 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.example.hive.MainActivity;
 import com.example.hive.R;
-import com.example.hive.data.FakeFeedRepository;
+import com.example.hive.data.FeedLimit;
 import com.example.hive.data.FeedRepository;
-import com.example.hive.model.FeedPost;
+import com.example.hive.data.contract.ResultCallback;
+import com.example.hive.protocol.envelope.ErrorPayload;
+import com.example.hive.protocol.model.FeedPost;
+import com.example.hive.protocol.model.FeedSource;
+import com.example.hive.protocol.model.TargetScope;
 import com.example.hive.util.RelativeTime;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Écran 6 : fil d'actualités, pile d'annonces épinglées et en-tête collant. */
+/** Écran 6 : fil d'actualités alimenté par FEED_LIST. */
 public final class FeedFragment extends Fragment {
 
     private static final int FILTER_ALL = 0;
@@ -37,8 +41,8 @@ public final class FeedFragment extends Fragment {
     private static final int FILTER_SITE = 3;
 
     private FeedRepository repository;
-    private List<FeedPost> posts;
-    private List<FeedPost> pinned;
+    private List<FeedPost> posts = new ArrayList<>();
+    private List<FeedPost> pinned = new ArrayList<>();
 
     private final List<View> cards = new ArrayList<>();
     private final List<Integer> cardPosts = new ArrayList<>();
@@ -47,8 +51,6 @@ public final class FeedFragment extends Fragment {
 
     private FrameLayout cardArea;
     private LinearLayout pinnedDots;
-    private View annoncesHeader;
-    private ScrollView feedScroll;
     private LinearLayout announcementList;
     private EditText search;
     private TextView chipAll;
@@ -63,14 +65,9 @@ public final class FeedFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_feed, container, false);
 
-        repository = new FakeFeedRepository();
-        posts = repository.getPosts();
-        pinned = repository.getPinnedPosts();
-
-        feedScroll = view.findViewById(R.id.feedScroll);
+        repository = ((MainActivity) requireActivity()).getFeedRepository();
         cardArea = view.findViewById(R.id.cardArea);
         pinnedDots = view.findViewById(R.id.pinnedDots);
-        annoncesHeader = view.findViewById(R.id.annoncesHeader);
         announcementList = view.findViewById(R.id.announcementList);
         search = view.findViewById(R.id.feedSearch);
         chipAll = view.findViewById(R.id.chipAll);
@@ -78,42 +75,44 @@ public final class FeedFragment extends Fragment {
         chipRoom = view.findViewById(R.id.chipRoom);
         chipSite = view.findViewById(R.id.chipSite);
 
-        buildStack(inflater);
-        renderDots();
-        renderAnnouncements();
-        updateChips();
-
-        // L'en-tête des annonces se fige quand son haut atteint celui du ScrollView.
-        feedScroll.setOnScrollChangeListener((v, x, scrollY, oldX, oldY) -> {
-            int threshold = annoncesHeader.getTop();
-            annoncesHeader.setTranslationY(Math.max(0, scrollY - threshold));
-        });
-
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
             @Override public void afterTextChanged(Editable s) { renderAnnouncements(); }
         });
-
         chipAll.setOnClickListener(v -> selectFilter(FILTER_ALL));
         chipSchool.setOnClickListener(v -> selectFilter(FILTER_SCHOOL));
         chipRoom.setOnClickListener(v -> selectFilter(FILTER_ROOM));
         chipSite.setOnClickListener(v -> selectFilter(FILTER_SITE));
-
-        view.findViewById(R.id.seeAllAnnouncements).setOnClickListener(v ->
-                feedScroll.smoothScrollTo(0, annoncesHeader.getTop()));
         View.OnClickListener soon = v -> Toast.makeText(requireContext(), R.string.feed_soon,
                 Toast.LENGTH_SHORT).show();
         view.findViewById(R.id.seeAllPinned).setOnClickListener(soon);
+        view.findViewById(R.id.seeAllAnnouncements).setOnClickListener(v ->
+                view.findViewById(R.id.feedScroll).scrollTo(0, 0));
+
+        repository.loadFeed(new ResultCallback<List<FeedPost>>() {
+            @Override public void onSuccess(List<FeedPost> value) {
+                posts = value;
+                pinned = FeedLimit.capPinned(posts);
+                buildStack(inflater);
+                renderDots();
+                renderAnnouncements();
+            }
+            @Override public void onError(ErrorPayload error) {
+                Toast.makeText(requireContext(),
+                        getString(R.string.onb_error, error.getMessage()), Toast.LENGTH_LONG).show();
+            }
+        });
+        updateChips();
         return view;
     }
 
-    private int dp(int value) {
-        return Math.round(value * getResources().getDisplayMetrics().density);
+    private static TargetScope scopeOf(FeedPost post) {
+        return post.getTarget() == null ? TargetScope.ALL : post.getTarget().getScope();
     }
 
-    /** Cinq cartes empilées : la dernière ajoutée est au premier plan, les autres sont derrière. */
     private void buildStack(LayoutInflater inflater) {
+        cardArea.removeAllViews();
         cards.clear();
         cardPosts.clear();
         for (int i = pinned.size() - 1; i >= 0; i--) {
@@ -141,26 +140,22 @@ public final class FeedFragment extends Fragment {
         });
         card.setOnTouchListener(new View.OnTouchListener() {
             private float startX;
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
+            @Override public boolean onTouch(View v, MotionEvent event) {
                 if (v != cards.get(cards.size() - 1)) {
                     return false;
                 }
                 if (event.getAction() == MotionEvent.ACTION_DOWN) {
                     startX = event.getX();
-                } else if (event.getAction() == MotionEvent.ACTION_UP) {
-                    float dx = event.getX() - startX;
-                    if (Math.abs(dx) > 40) {
-                        swiped = true;
-                        advance(dx < 0 ? 1 : -1);
-                    }
+                } else if (event.getAction() == MotionEvent.ACTION_UP
+                        && Math.abs(event.getX() - startX) > 40) {
+                    swiped = true;
+                    advance(event.getX() < startX ? 1 : -1);
                 }
                 return false;
             }
         });
     }
 
-    /** La carte de devant glisse hors de la pile ; la suivante apparaît derrière elle. */
     private void advance(int step) {
         if (animating || cards.size() < 2) {
             return;
@@ -174,7 +169,6 @@ public final class FeedFragment extends Fragment {
             bindCard(front, index);
             front.setTranslationX(0);
             front.setAlpha(1);
-            // La carte repasse au fond de la pile (derrière les deux cartes grises).
             cardArea.removeView(front);
             cardArea.addView(front, 0);
             cards.remove(last);
@@ -188,7 +182,7 @@ public final class FeedFragment extends Fragment {
 
     private void bindCard(View card, int postIndex) {
         FeedPost post = pinned.get(postIndex);
-        ((TextView) card.findViewById(R.id.pinnedTag)).setText(post.getScope() == FeedPost.Scope.ALL
+        ((TextView) card.findViewById(R.id.pinnedTag)).setText(scopeOf(post) == TargetScope.ALL
                 ? R.string.feed_filter_school : R.string.feed_filter_room);
         ((TextView) card.findViewById(R.id.pinnedTime)).setText(
                 RelativeTime.format(post.getPublishedAt()));
@@ -204,13 +198,12 @@ public final class FeedFragment extends Fragment {
         int size = Math.round(7 * density);
         int gap = Math.round(4 * density);
         int active = cardPosts.isEmpty() ? 0 : cardPosts.get(cardPosts.size() - 1);
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < FeedLimit.PINNED_LIMIT; i++) {
             View dot = new View(requireContext());
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
-            params.setMargins(0, 0, i == 4 ? 0 : gap, 0);
+            params.setMargins(0, 0, i == FeedLimit.PINNED_LIMIT - 1 ? 0 : gap, 0);
             dot.setLayoutParams(params);
-            dot.setBackgroundResource(i == active
-                    ? R.drawable.bg_dot_active : R.drawable.bg_dot);
+            dot.setBackgroundResource(i == active ? R.drawable.bg_dot_active : R.drawable.bg_dot);
             pinnedDots.addView(dot);
         }
     }
@@ -219,7 +212,6 @@ public final class FeedFragment extends Fragment {
         filter = value;
         updateChips();
         renderAnnouncements();
-        feedScroll.smoothScrollTo(0, annoncesHeader.getTop());
     }
 
     private void updateChips() {
@@ -241,18 +233,21 @@ public final class FeedFragment extends Fragment {
             if (post.isPinned()) {
                 continue;
             }
-            if (filter == FILTER_SCHOOL && (post.getSource() != FeedPost.Source.INTERNAL
-                    || post.getScope() != FeedPost.Scope.ALL)) {
+            TargetScope scope = scopeOf(post);
+            FeedSource source = post.getSource();
+            if (filter == FILTER_SCHOOL && (source != FeedSource.INTERNAL || scope != TargetScope.ALL)) {
                 continue;
             }
-            if (filter == FILTER_ROOM && post.getScope() != FeedPost.Scope.SALLE) {
+            if (filter == FILTER_ROOM && scope != TargetScope.SALLE) {
                 continue;
             }
-            if (filter == FILTER_SITE && post.getSource() != FeedPost.Source.SCHOOL_SITE) {
+            if (filter == FILTER_SITE && source != FeedSource.SCHOOL_SITE) {
                 continue;
             }
-            if (!query.isEmpty() && !post.getTitle().toLowerCase(Locale.FRENCH).contains(query)
-                    && !post.getBody().toLowerCase(Locale.FRENCH).contains(query)) {
+            String title = post.getTitle() == null ? "" : post.getTitle();
+            String body = post.getBody() == null ? "" : post.getBody();
+            if (!query.isEmpty() && !title.toLowerCase(Locale.FRENCH).contains(query)
+                    && !body.toLowerCase(Locale.FRENCH).contains(query)) {
                 continue;
             }
             shown.add(post);

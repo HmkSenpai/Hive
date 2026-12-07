@@ -1,6 +1,6 @@
 package com.example.hive.data;
 
-import com.example.hive.model.FeedPost;
+import com.example.hive.protocol.model.FeedPost;
 
 import java.util.ArrayList;
 import java.util.List;

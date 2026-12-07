@@ -1,0 +1,266 @@
+package com.example.hive.data.contract;
+
+import android.os.Handler;
+import android.os.Looper;
+
+import com.example.hive.protocol.Frame;
+import com.example.hive.protocol.FrameCodec;
+import com.example.hive.protocol.MessageType;
+import com.example.hive.protocol.ProtocolConstants;
+import com.example.hive.protocol.ProtocolJson;
+import com.example.hive.protocol.envelope.ErrorPayload;
+import com.example.hive.protocol.envelope.RequestEnvelope;
+import com.example.hive.protocol.envelope.ResponseEnvelope;
+import com.example.hive.protocol.payload.AuthPayloads;
+import com.example.hive.protocol.payload.FeedPayloads;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
+
+/** Client TCP conforme à protocol.md, utilisant les classes du module protocol. */
+public final class TcpHiveClient implements HiveClient {
+
+    private static final String DISCOVER_QUERY = "HIVE_DISCOVER";
+    private static final String DISCOVER_PREFIX = "HIVE_SERVER:";
+
+    private final String address;
+    private final ExecutorService executor = Executors.newCachedThreadPool();
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final Map<String, Pending> pending = new ConcurrentHashMap<>();
+    private final AtomicLong ids = new AtomicLong();
+
+    private Socket socket;
+    private DataInputStream in;
+    private DataOutputStream out;
+    private volatile boolean connected;
+    private volatile boolean closed;
+
+    /** Client sans adresse : sert uniquement à la découverte UDP. */
+    public TcpHiveClient() {
+        this(null);
+    }
+
+    /** Client connecté à "hôte:port". */
+    public TcpHiveClient(String address) {
+        this.address = address;
+    }
+
+    @Override
+    public void discoverServer(ResultCallback<String> callback) {
+        executor.execute(() -> {
+            try (DatagramSocket udp = new DatagramSocket()) {
+                udp.setBroadcast(true);
+                udp.setSoTimeout(2000);
+                byte[] query = DISCOVER_QUERY.getBytes(StandardCharsets.UTF_8);
+                DatagramPacket request = new DatagramPacket(query, query.length,
+                        InetAddress.getByName("255.255.255.255"),
+                        ProtocolConstants.DEFAULT_DISCOVERY_PORT);
+                udp.send(request);
+                byte[] buf = new byte[256];
+                DatagramPacket reply = new DatagramPacket(buf, buf.length);
+                udp.receive(reply);
+                String text = new String(reply.getData(), 0, reply.getLength(),
+                        StandardCharsets.UTF_8).trim();
+                if (!text.startsWith(DISCOVER_PREFIX)) {
+                    throw new IOException("Réponse de découverte invalide : " + text);
+                }
+                String[] parts = text.split(":");
+                String host = reply.getAddress().getHostAddress();
+                String found = host + ":" + parts[1];
+                main.post(() -> callback.onSuccess(found));
+            } catch (Exception e) {
+                fail(callback, e);
+            }
+        });
+    }
+
+    @Override
+    public void hello(ResultCallback<AuthPayloads.HelloResponse> callback) {
+        request(MessageType.HELLO, new AuthPayloads.HelloRequest(
+                ProtocolConstants.PROTOCOL_VERSION, "0.1.0", "android"),
+                AuthPayloads.HelloResponse.class, callback);
+    }
+
+    @Override
+    public void login(String matricule, String password,
+                      ResultCallback<AuthPayloads.AuthResponse> callback) {
+        request(MessageType.AUTH_LOGIN, new AuthPayloads.LoginRequest(matricule, password),
+                AuthPayloads.AuthResponse.class, callback);
+    }
+
+    @Override
+    public void activate(String matricule, String newPassword,
+                         ResultCallback<AuthPayloads.AuthResponse> callback) {
+        request(MessageType.AUTH_ACTIVATE, new AuthPayloads.ActivateRequest(matricule, newPassword),
+                AuthPayloads.AuthResponse.class, callback);
+    }
+
+    @Override
+    public void resume(String token, long lastSeq,
+                       ResultCallback<AuthPayloads.ResumeResponse> callback) {
+        request(MessageType.AUTH_RESUME, new AuthPayloads.ResumeRequest(token, lastSeq),
+                AuthPayloads.ResumeResponse.class, callback);
+    }
+
+    @Override
+    public void feedList(String source, ResultCallback<FeedPayloads.FeedListResponse> callback) {
+        request(MessageType.FEED_LIST,
+                new FeedPayloads.FeedListRequest(null, 20, source),
+                FeedPayloads.FeedListResponse.class, callback);
+    }
+
+    @Override
+    public void close() {
+        closed = true;
+        connected = false;
+        try {
+            if (socket != null && !socket.isClosed()) {
+                socket.close();
+            }
+        } catch (IOException ignored) {
+        }
+        executor.shutdownNow();
+    }
+
+    private <T> void request(String type, Object payload, Class<T> clazz,
+                             ResultCallback<T> callback) {
+        executor.execute(() -> {
+            try {
+                ensureConnected();
+                String id = "c-" + ids.incrementAndGet();
+                Pending p = pendingFor(callback, clazz);
+                pending.put(id, p);
+                send(RequestEnvelope.of(type, id, payload));
+            } catch (Exception e) {
+                fail(callback, e);
+            }
+        });
+    }
+
+    private synchronized void ensureConnected() throws IOException, InterruptedException,
+            com.example.hive.protocol.ProtocolException {
+        if (connected && socket != null && !socket.isClosed()) {
+            return;
+        }
+        if (address == null) {
+            throw new IOException("Adresse du serveur inconnue.");
+        }
+        String[] parts = address.split(":");
+        String host = parts[0];
+        int port = parts.length > 1 ? Integer.parseInt(parts[1]) : ProtocolConstants.DEFAULT_PORT;
+        socket = new Socket();
+        socket.connect(new java.net.InetSocketAddress(host, port), 5000);
+        socket.setTcpNoDelay(true);
+        in = new DataInputStream(socket.getInputStream());
+        out = new DataOutputStream(socket.getOutputStream());
+        Thread reader = new Thread(this::readLoop, "hive-reader");
+        reader.setDaemon(true);
+        reader.start();
+
+        CountDownLatch latch = new CountDownLatch(1);
+        final ErrorPayload[] error = new ErrorPayload[1];
+        String id = "c-hello";
+        pending.put(id, new Pending() {
+            @Override public void deliver(ResponseEnvelope env) { latch.countDown(); }
+            @Override public void fail(ErrorPayload e) { error[0] = e; latch.countDown(); }
+        });
+        send(RequestEnvelope.of(MessageType.HELLO, id, new AuthPayloads.HelloRequest(
+                ProtocolConstants.PROTOCOL_VERSION, "0.1.0", "android")));
+        if (!latch.await(5, TimeUnit.SECONDS)) {
+            throw new IOException("Le serveur n'a pas répondu à HELLO.");
+        }
+        if (error[0] != null) {
+            throw new IOException(error[0].getMessage());
+        }
+        connected = true;
+    }
+
+    private synchronized void send(RequestEnvelope envelope) throws IOException,
+            com.example.hive.protocol.ProtocolException {
+        if (out == null) {
+            throw new IOException("Connexion non établie.");
+        }
+        FrameCodec.writeFrame(out, Frame.json(ProtocolJson.toJson(envelope)));
+    }
+
+    private void readLoop() {
+        try {
+            while (!closed) {
+                Frame frame = FrameCodec.readFrame(in);
+                if (frame == null) {
+                    break;
+                }
+                if (frame.getType() == com.example.hive.protocol.FrameType.PING) {
+                    synchronized (this) {
+                        FrameCodec.writeFrame(out, Frame.pong());
+                    }
+                    continue;
+                }
+                if (frame.getType() != com.example.hive.protocol.FrameType.JSON) {
+                    continue;
+                }
+                ResponseEnvelope env = ProtocolJson.fromJson(
+                        frame.getJsonText(), ResponseEnvelope.class);
+                if (env.getReplyTo() == null) {
+                    continue; // événement serveur : ignoré pour l'instant
+                }
+                Pending p = pending.remove(env.getReplyTo());
+                if (p != null) {
+                    if (env.isOk()) {
+                        p.deliver(env);
+                    } else {
+                        p.fail(env.getError());
+                    }
+                }
+            }
+        } catch (Exception e) {
+            ErrorPayload error = new ErrorPayload("INTERNAL",
+                    "Connexion perdue : " + e.getMessage());
+            for (Pending p : pending.values()) {
+                p.fail(error);
+            }
+            pending.clear();
+            connected = false;
+        }
+    }
+
+    private <T> Pending pendingFor(ResultCallback<T> callback, Class<T> clazz) {
+        return new Pending() {
+            @Override public void deliver(ResponseEnvelope env) {
+                try {
+                    T value = ProtocolJson.fromJsonElement(env.getPayload(), clazz);
+                    main.post(() -> callback.onSuccess(value));
+                } catch (Exception e) {
+                    main.post(() -> callback.onError(
+                            new ErrorPayload("INTERNAL", e.getMessage())));
+                }
+            }
+            @Override public void fail(ErrorPayload error) {
+                main.post(() -> callback.onError(error));
+            }
+        };
+    }
+
+    private void fail(ResultCallback<?> callback, Exception e) {
+        ErrorPayload error = new ErrorPayload("INTERNAL", e.getMessage());
+        main.post(() -> callback.onError(error));
+    }
+
+    private interface Pending {
+        void deliver(ResponseEnvelope env);
+        void fail(ErrorPayload error);
+    }
+}

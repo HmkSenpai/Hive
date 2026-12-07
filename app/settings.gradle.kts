@@ -20,5 +20,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Hive"
-include(":app")
+include(":app", ":protocol")
+project(":protocol").projectDir = file("../protocol")
  

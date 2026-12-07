@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.hive.R;
-import com.example.hive.data.contract.ErrorInfo;
+import com.example.hive.protocol.envelope.ErrorPayload;
 import com.example.hive.data.contract.ResultCallback;
 
 public final class ServerFragment extends Fragment {
@@ -35,15 +35,18 @@ public final class ServerFragment extends Fragment {
         OnboardingActivity activity = (OnboardingActivity) requireActivity();
         activity.getHiveClient().discoverServer(new ResultCallback<String>() {
             @Override public void onSuccess(String address) { connected(address); }
-            @Override public void onError(ErrorInfo error) { showError(error.getMessage()); }
+            @Override public void onError(ErrorPayload error) { showError(error.getMessage()); }
         });
 
         EditText ip = view.findViewById(R.id.serverIp);
-        view.findViewById(R.id.btnConnectServer).setOnClickListener(v ->
-                activity.getHiveClient().discoverServer(new ResultCallback<String>() {
-                    @Override public void onSuccess(String address) { connected(ip.getText().toString()); }
-                    @Override public void onError(ErrorInfo error) { showError(error.getMessage()); }
-                }));
+        view.findViewById(R.id.btnConnectServer).setOnClickListener(v -> {
+            String typed = ip.getText().toString().trim();
+            if (typed.isEmpty()) {
+                showError(getString(R.string.onb_ip_hint));
+                return;
+            }
+            connected(typed);
+        });
         return view;
     }
 

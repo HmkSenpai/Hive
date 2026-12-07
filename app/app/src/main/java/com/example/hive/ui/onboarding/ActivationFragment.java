@@ -13,9 +13,9 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.hive.R;
-import com.example.hive.data.contract.AuthResult;
-import com.example.hive.data.contract.ErrorInfo;
 import com.example.hive.data.contract.ResultCallback;
+import com.example.hive.protocol.envelope.ErrorPayload;
+import com.example.hive.protocol.payload.AuthPayloads;
 
 public final class ActivationFragment extends Fragment {
 
@@ -40,13 +40,13 @@ public final class ActivationFragment extends Fragment {
             }
             OnboardingActivity activity = (OnboardingActivity) requireActivity();
             activity.getHiveClient().activate(activity.getMatricule(), value,
-                    new ResultCallback<AuthResult>() {
-                        @Override public void onSuccess(AuthResult result) {
+                    new ResultCallback<AuthPayloads.AuthResponse>() {
+                        @Override public void onSuccess(AuthPayloads.AuthResponse result) {
                             if (getActivity() instanceof OnboardingListener) {
                                 ((OnboardingListener) getActivity()).onLoginSuccess(result);
                             }
                         }
-                        @Override public void onError(ErrorInfo error) {
+                        @Override public void onError(ErrorPayload error) {
                             errorText.setText(getString(R.string.onb_error, error.getMessage()));
                         }
                     });
