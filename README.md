@@ -214,6 +214,6 @@ matricule,nom,prenom,filiere,niveau,salle
 
 | Nom | Rôle |
 |---|---|
-| _À compléter_ | Serveur / protocole |
-| _À compléter_ | Application Android (messagerie, service de fond) |
-| _À compléter_ | UI/UX, fil d'actualités, collecteur, administration, documentation |
+| TIBALE ASSER | Serveur / protocole |
+| HINMAKA NYEYAMBE | Application Android (messagerie, service de fond) |
+| BACHIROU OUMAROU| UI/UX, fil d'actualités, collecteur, administration, documentation |

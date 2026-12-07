@@ -1,0 +1,23 @@
+# Configuration d'exemple du serveur Hive
+# Copier ce fichier vers server/config.properties avant le lancement.
+
+server.version=0.1.0
+server.tcp.port=5050
+server.discovery.port=5051
+
+# Base de données SQLite et stockage des fichiers/vocaux
+server.db.path=data/hive.db
+server.storage.dir=storage
+
+# Transferts de fichiers
+server.file.chunkSize=32768
+server.file.maxSize=10485760
+
+# Collecteur du site de l'école (laisser vide pour désactiver)
+server.collector.url=
+server.collector.intervalMinutes=30
+
+# Sécurité / limitation de débit
+server.auth.maxAttempts=5
+server.auth.lockoutMs=300000
+server.sync.maxEvents=500
