@@ -169,9 +169,12 @@ matricule,nom,prenom,filiere,niveau,salle
 
 ### Application Android
 
-1. Ouvrir le projet dans Android Studio.
+1. Ouvrir **le dossier `app/`** dans Android Studio (la racine Gradle du client).
 2. Lancer sur un téléphone ou un émulateur connecté au même réseau que le serveur.
-3. Au premier lancement, l'app cherche le serveur ; sinon saisir l'adresse IP et le port.
+3. Au premier lancement, l'app cherche le serveur en UDP sur le port `5051` ; si la recherche échoue, saisir manuellement l'adresse IP de l'école et le port TCP `5050` (ex. `192.168.1.10:5050`).
+4. Le téléphone doit pouvoir joindre le PC : même Wi-Fi, et pare-feu autorisant les ports TCP `5050` et UDP `5051` sur le PC serveur.
+
+> Le client Android utilise le module `protocol/` partagé (trames `[longueur][type][payload]`, enveloppes JSON, codes d'erreur). Aucune donnée d'étudiant réelle n'est embarquée dans l'app : le parcours d'activation utilise des comptes fictifs importés côté serveur.
 
 ## Rôles et permissions
 
