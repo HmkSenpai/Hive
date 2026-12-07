@@ -65,7 +65,7 @@
     <string name="onb_error">Erreur : %1$s</string>
     <string name="onb_panel_title">Toute votre école\nau même endroit.</string>
     <string name="onb_connected">Serveur connecté : 192.168.1.10</string>
-    <string name="onb_server_ip">192.168.1.10:8443</string>
+    <string name="onb_server_ip">192.168.1.10:5050</string>
     <string name="onb_ip_label">Saisir l\'adresse IP du serveur</string>
     <string name="server_detection_title">Détection du serveur</string>
     <string name="server_detection_lead">Assurez-vous d\'être connecté au réseau interne de l\'établissement</string>
