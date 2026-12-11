@@ -7,6 +7,7 @@ public interface OnboardingListener {
     void onIntroContinue();
     void onServerConnected(String address);
     void onMatriculeFound(String matricule);
+    void onActivationRequired();
     void onLoginSuccess(AuthPayloads.AuthResponse result);
     void onProfileDone(String pseudo);
     void onChangeServer();

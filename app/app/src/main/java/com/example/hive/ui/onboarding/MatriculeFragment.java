@@ -20,6 +20,7 @@ public final class MatriculeFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_matricule, container, false);
+        ((ProgressHeaderView) view.findViewById(R.id.progress)).setProgress(60, true);
         EditText input = view.findViewById(R.id.matriculeInput);
 
         View.OnClickListener next = v -> {

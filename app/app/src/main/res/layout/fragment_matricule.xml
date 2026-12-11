@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@color/white">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="874dp"
+        android:background="@color/white" android:clipChildren="false">
 
     <FrameLayout android:layout_width="match_parent" android:layout_height="74dp"
         android:background="@drawable/bg_header">
@@ -15,18 +16,10 @@
             android:textColor="@color/ink" android:textSize="20sp" />
     </FrameLayout>
 
-    <ImageView android:layout_width="254dp" android:layout_height="25dp"
-        android:layout_gravity="top|start" android:layout_marginStart="74dp"
-        android:layout_marginTop="100dp" android:src="@drawable/onb_progress60"
-        android:contentDescription="@null" />
-    <ImageView android:layout_width="25dp" android:layout_height="25dp"
-        android:layout_gravity="top|start" android:layout_marginStart="210dp"
-        android:layout_marginTop="125dp" android:src="@drawable/onb_badge"
-        android:contentDescription="@null" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_gravity="top|start" android:layout_marginStart="214dp"
-        android:layout_marginTop="135dp" android:text="60%" android:textColor="@color/white"
-        android:textSize="10sp" />
+    <com.example.hive.ui.onboarding.ProgressHeaderView
+        android:id="@+id/progress" android:layout_width="match_parent"
+        android:layout_height="52dp" android:layout_gravity="top|start"
+        android:layout_marginTop="96dp" />
 
     <FrameLayout android:layout_width="79dp" android:layout_height="79dp"
         android:layout_gravity="top|start" android:layout_marginStart="28dp"
@@ -102,3 +95,4 @@
         android:layout_gravity="top|center_horizontal" android:layout_marginTop="820dp"
         android:text="@string/onb_connected" android:textColor="#FF667168" android:textSize="12sp" />
 </FrameLayout>
+</ScrollView>

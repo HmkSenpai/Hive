@@ -13,9 +13,10 @@ import com.example.hive.data.contract.HiveClient;
 import com.example.hive.data.contract.ResultCallback;
 import com.example.hive.data.contract.TcpHiveClient;
 import com.example.hive.protocol.envelope.ErrorPayload;
+import com.example.hive.protocol.model.User;
 import com.example.hive.protocol.payload.AuthPayloads;
 
-/** Parcours ouverture → découverte → activation → profil → accueil, branché au serveur TCP. */
+/** Parcours dynamique : découverte → matricule → connexion/activation → profil → accueil. */
 public final class OnboardingActivity extends AppCompatActivity implements OnboardingListener {
 
     private HiveClient client;
@@ -38,6 +39,7 @@ public final class OnboardingActivity extends AppCompatActivity implements Onboa
             client.resume(token, prefs.getLong("lastSeq", 0),
                     new ResultCallback<AuthPayloads.ResumeResponse>() {
                         @Override public void onSuccess(AuthPayloads.ResumeResponse value) {
+                            saveUser(value.user);
                             startHome();
                         }
                         @Override public void onError(ErrorPayload error) {
@@ -51,6 +53,8 @@ public final class OnboardingActivity extends AppCompatActivity implements Onboa
 
     private void show(Fragment fragment) {
         getSupportFragmentManager().beginTransaction()
+                .setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left,
+                        R.anim.fade_in, R.anim.fade_in)
                 .replace(R.id.onboardingContainer, fragment)
                 .commit();
     }
@@ -70,8 +74,10 @@ public final class OnboardingActivity extends AppCompatActivity implements Onboa
 
     @Override public void onMatriculeFound(String value) {
         matricule = value;
-        show(new ActivationFragment());
+        show(new LoginFragment());
     }
+
+    @Override public void onActivationRequired() { show(new ActivationFragment()); }
 
     @Override public void onLoginSuccess(AuthPayloads.AuthResponse result) {
         auth = result;
@@ -83,6 +89,7 @@ public final class OnboardingActivity extends AppCompatActivity implements Onboa
     @Override
     public void onProfileDone(String pseudo) {
         if (auth != null) {
+            saveUser(auth.user);
             prefs.edit()
                     .putString("address", serverAddress)
                     .putString("token", auth.token)
@@ -92,6 +99,19 @@ public final class OnboardingActivity extends AppCompatActivity implements Onboa
                     .apply();
         }
         startHome();
+    }
+
+    private void saveUser(User user) {
+        if (user == null) {
+            return;
+        }
+        String name = (user.getPrenom() == null ? "" : user.getPrenom()) + " "
+                + (user.getNom() == null ? "" : user.getNom());
+        prefs.edit()
+                .putString("user_name", name.trim())
+                .putString("user_role", user.getRole() == null ? "" : user.getRole().name())
+                .putString("user_matricule", user.getMatricule())
+                .apply();
     }
 
     private void startHome() {

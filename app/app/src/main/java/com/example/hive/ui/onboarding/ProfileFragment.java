@@ -19,6 +19,7 @@ public final class ProfileFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_profile, container, false);
+        ((ProgressHeaderView) view.findViewById(R.id.progress)).setProgress(100, true);
         EditText pseudo = view.findViewById(R.id.pseudoInput);
         View.OnClickListener done = v -> {
             if (getActivity() instanceof OnboardingListener) {

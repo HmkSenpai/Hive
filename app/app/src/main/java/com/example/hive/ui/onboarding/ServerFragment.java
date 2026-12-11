@@ -25,6 +25,7 @@ public final class ServerFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_server, container, false);
+        ((ProgressHeaderView) view.findViewById(R.id.progress)).setProgress(20, true);
 
         ImageView loader = view.findViewById(R.id.hexLoader);
         ObjectAnimator animator = ObjectAnimator.ofFloat(loader, "alpha", 1f, 0.45f, 1f);

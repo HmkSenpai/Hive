@@ -15,10 +15,12 @@
             <LinearLayout android:orientation="vertical" android:layout_width="wrap_content"
                 android:layout_height="wrap_content" android:layout_gravity="end|center_vertical"
                 android:layout_marginEnd="52dp" android:gravity="end">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="@string/feed_user" android:textColor="@color/ink" android:textSize="16sp" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="@string/feed_class" android:textColor="@color/white" android:textSize="12sp" />
+                <TextView android:id="@+id/feedUserName" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/feed_user"
+                    android:textColor="@color/ink" android:textSize="16sp" />
+                <TextView android:id="@+id/feedUserRole" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/feed_class"
+                    android:textColor="@color/white" android:textSize="12sp" />
             </LinearLayout>
             <ImageView android:layout_width="33dp" android:layout_height="33dp"
                 android:layout_gravity="end|center_vertical" android:layout_marginEnd="16dp"

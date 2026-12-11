@@ -73,4 +73,8 @@
     <string name="onb_activate_lead2">Choisissez un mot de passe pour sécuriser votre accès sur le réseau de l\'école.</string>
     <string name="onb_profile_lead2">Ajoutez une photo et un pseudo pour vos échanges (facultatif).</string>
     <string name="onb_card_label">Carte Etudiant</string>
+    <string name="onb_login_title">Connexion</string>
+    <string name="onb_login_lead">Votre compte est déjà activé. Saisissez votre mot de passe pour continuer.</string>
+    <string name="onb_login_hint">Mot de passe</string>
+    <string name="onb_login_button">Se connecter</string>
 </resources>

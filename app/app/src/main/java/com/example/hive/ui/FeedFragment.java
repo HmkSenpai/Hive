@@ -1,5 +1,6 @@
 package com.example.hive.ui;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -66,6 +67,12 @@ public final class FeedFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_feed, container, false);
 
         repository = ((MainActivity) requireActivity()).getFeedRepository();
+        SharedPreferences prefs = requireActivity().getSharedPreferences("hive_session", 0);
+        String userName = prefs.getString("user_name", getString(R.string.feed_user));
+        String userRole = prefs.getString("user_role", getString(R.string.feed_class));
+        ((TextView) view.findViewById(R.id.feedUserName)).setText(userName);
+        ((TextView) view.findViewById(R.id.feedUserRole)).setText(userRole);
+
         cardArea = view.findViewById(R.id.cardArea);
         pinnedDots = view.findViewById(R.id.pinnedDots);
         announcementList = view.findViewById(R.id.announcementList);
