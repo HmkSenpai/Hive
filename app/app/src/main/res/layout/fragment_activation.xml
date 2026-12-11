@@ -50,7 +50,7 @@
         android:layout_gravity="top|start" android:layout_marginStart="56dp"
         android:layout_marginTop="305dp" android:text="@string/onb_password"
         android:textColor="@color/ink" android:textSize="15sp" />
-    <EditText android:id="@+id/passwordInput" android:layout_width="290dp"
+    <EditText android:id="@+id/passwordInput" android:layout_width="match_parent" android:layout_marginStart="24dp" android:layout_marginEnd="24dp"
         android:layout_height="44dp" android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="334dp" android:background="@drawable/bg_field_amber"
         android:paddingStart="14dp" android:paddingEnd="44dp" android:inputType="textPassword"
@@ -60,7 +60,7 @@
         android:layout_marginTop="345dp" android:src="@drawable/onb_eye"
         android:contentDescription="@null" />
 
-    <LinearLayout android:orientation="horizontal" android:layout_width="272dp"
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_marginStart="24dp" android:layout_marginEnd="24dp"
         android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="399dp">
         <ImageView android:layout_width="14dp" android:layout_height="14dp"
@@ -76,7 +76,7 @@
             android:layout_weight="1" android:layout_marginStart="5dp" android:text="@string/onb_rule_num"
             android:textColor="@color/ink" android:textSize="10sp" />
     </LinearLayout>
-    <LinearLayout android:orientation="horizontal" android:layout_width="272dp"
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_marginStart="24dp" android:layout_marginEnd="24dp"
         android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="423dp">
         <ImageView android:layout_width="14dp" android:layout_height="14dp"
@@ -95,7 +95,7 @@
         android:layout_gravity="top|start" android:layout_marginStart="56dp"
         android:layout_marginTop="456dp" android:text="@string/onb_password_confirm"
         android:textColor="@color/ink" android:textSize="15sp" />
-    <EditText android:id="@+id/passwordConfirm" android:layout_width="290dp"
+    <EditText android:id="@+id/passwordConfirm" android:layout_width="match_parent" android:layout_marginStart="24dp" android:layout_marginEnd="24dp"
         android:layout_height="44dp" android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="482dp" android:background="@drawable/bg_search"
         android:paddingStart="14dp" android:paddingEnd="44dp" android:inputType="textPassword"
@@ -105,7 +105,7 @@
         android:layout_marginTop="493dp" android:src="@drawable/onb_eye"
         android:contentDescription="@null" />
 
-    <TextView android:id="@+id/btnActivate" android:layout_width="262dp"
+    <TextView android:id="@+id/btnActivate" android:layout_width="match_parent" android:layout_marginStart="70dp" android:layout_marginEnd="70dp"
         android:layout_height="33dp" android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="539dp" android:background="@drawable/bg_cta"
         android:gravity="center" android:text="@string/onb_continue"

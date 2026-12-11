@@ -50,9 +50,9 @@
             <View android:layout_width="312dp" android:layout_height="168dp"
                 android:layout_gravity="start|top" android:layout_marginStart="73dp"
                 android:layout_marginTop="8dp" android:background="@drawable/bg_stack_grey" />
-            <FrameLayout android:id="@+id/cardArea" android:layout_width="325dp"
+            <FrameLayout android:id="@+id/cardArea" android:layout_width="match_parent"
                 android:layout_height="185dp" android:layout_gravity="start|top"
-                android:layout_marginStart="43dp" />
+                android:layout_marginStart="43dp" android:layout_marginEnd="34dp" />
         </FrameLayout>
 
         <LinearLayout android:id="@+id/pinnedDots" android:orientation="horizontal"
@@ -75,8 +75,9 @@
                     android:textSize="14sp" android:clickable="true" android:focusable="true" />
             </LinearLayout>
 
-            <EditText android:id="@+id/feedSearch" android:layout_width="354dp"
-                android:layout_height="44dp" android:layout_gravity="center_horizontal"
+            <EditText android:id="@+id/feedSearch" android:layout_width="match_parent"
+                android:layout_height="44dp" android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
                 android:background="@drawable/bg_search" android:hint="@string/feed_search_hint"
                 android:drawableStart="@drawable/ic_search" android:drawableEnd="@drawable/ic_adjust"
                 android:drawablePadding="12dp" android:paddingStart="14dp" android:paddingEnd="14dp"
@@ -85,22 +86,26 @@
 
             <LinearLayout android:orientation="horizontal" android:layout_width="match_parent"
                 android:layout_height="20dp" android:layout_marginTop="10dp" android:layout_marginBottom="6dp"
-                android:gravity="center">
-                <TextView android:id="@+id/chipAll" android:layout_width="62dp" android:layout_height="20dp"
+                android:paddingStart="16dp" android:paddingEnd="16dp" android:gravity="center">
+                <TextView android:id="@+id/chipAll" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="20dp"
                     android:background="@drawable/bg_chip_on" android:gravity="center"
                     android:text="@string/feed_filter_all" android:textColor="@color/ink"
                     android:textSize="11sp" android:clickable="true" android:focusable="true" />
-                <TextView android:id="@+id/chipSchool" android:layout_width="92dp" android:layout_height="20dp"
+                <TextView android:id="@+id/chipSchool" android:layout_width="0dp"
+                    android:layout_weight="1.4" android:layout_height="20dp"
                     android:layout_marginStart="6dp" android:background="@drawable/bg_chip_off"
                     android:gravity="center" android:text="@string/feed_filter_school"
                     android:textColor="@color/ink" android:textSize="11sp"
                     android:clickable="true" android:focusable="true" />
-                <TextView android:id="@+id/chipRoom" android:layout_width="84dp" android:layout_height="20dp"
+                <TextView android:id="@+id/chipRoom" android:layout_width="0dp"
+                    android:layout_weight="1.2" android:layout_height="20dp"
                     android:layout_marginStart="6dp" android:background="@drawable/bg_chip_off"
                     android:gravity="center" android:text="@string/feed_filter_room"
                     android:textColor="@color/ink" android:textSize="11sp"
                     android:clickable="true" android:focusable="true" />
-                <TextView android:id="@+id/chipSite" android:layout_width="104dp" android:layout_height="20dp"
+                <TextView android:id="@+id/chipSite" android:layout_width="0dp"
+                    android:layout_weight="1.5" android:layout_height="20dp"
                     android:layout_marginStart="6dp" android:background="@drawable/bg_chip_off"
                     android:gravity="center" android:text="@string/feed_filter_site"
                     android:textColor="@color/ink" android:textSize="11sp"

@@ -43,12 +43,12 @@
         android:layout_height="wrap_content" android:layout_gravity="top|start"
         android:layout_marginStart="56dp" android:layout_marginTop="329dp"
         android:textColor="@color/ink" android:textSize="16sp" />
-    <EditText android:id="@+id/loginPassword" android:layout_width="290dp"
+    <EditText android:id="@+id/loginPassword" android:layout_width="match_parent" android:layout_marginStart="24dp" android:layout_marginEnd="24dp"
         android:layout_height="48dp" android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="372dp" android:background="@drawable/bg_field_amber"
         android:hint="@string/onb_login_hint" android:inputType="textPassword"
         android:paddingHorizontal="14dp" android:textColor="@color/ink" android:textSize="15sp" />
-    <TextView android:id="@+id/btnLogin" android:layout_width="338.5dp"
+    <TextView android:id="@+id/btnLogin" android:layout_width="match_parent" android:layout_marginStart="24dp" android:layout_marginEnd="24dp"
         android:layout_height="55dp" android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="470dp" android:background="@drawable/bg_cta"
         android:gravity="center" android:text="@string/onb_login_button"
