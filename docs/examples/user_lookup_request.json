@@ -1,0 +1,6 @@
+{
+  "v": 1,
+  "type": "USER_LOOKUP",
+  "id": "c-lookup-1",
+  "payload": { "matricule": "24T118" }
+}

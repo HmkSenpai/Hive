@@ -132,6 +132,9 @@ Pour un vocal : `mime` = `audio/mp4` (AAC), `durationMs` renseigné.
 | `AUTH_ACTIVATE` | C→S | `{ "matricule": "21A001", "newPassword": "…" }` (premier login) | `{ "user": User, "token": "…", "lastSeq": 0 }` |
 | `AUTH_RESUME` | C→S | `{ "token": "…", "lastSeq": 8800 }` | `{ "user": User, "missed": [Événement…] }` |
 | `AUTH_LOGOUT` | C→S | `{}` | `{}` |
+| `USER_LOOKUP` | C→S | `{ "matricule": "24T118" }` (avant authentification, après `HELLO`) | `{ "found": true, "matricule": "24T118", "nom": "TRAORÉ", "prenom": "Amina", "filiere": "ITT", "niveau": "L2", "salle": "ITT2-IR", "activated": false }` ; si introuvable : `{ "found": false }` |
+
+`USER_LOOKUP` est une recherche publique et **limitée** : elle ne renvoie ni mot de passe, ni jeton, ni messages. Elle sert uniquement à afficher la carte étudiant et à décider si l'app doit proposer l'activation (`activated: false`) ou la connexion (`activated: true`). Aucune session n'est créée.
 
 `HELLO` doit être le premier message. `AUTH_LOGIN` répond `ACTIVATION_REQUIRED` si le compte n'a jamais été activé ; l'app enchaîne alors avec `AUTH_ACTIVATE`.
 
@@ -265,3 +268,4 @@ Pour que l'app et le serveur avancent en parallèle :
 |---|---|---|
 | 1 (brouillon) | 2026-11-28 | Première version |
 | 1 (brouillon) | 2026-12-04 | Plafond de 5 publications épinglées par réponse `FEED_LIST` |
+| 1 (brouillon) | 2026-12-12 | Ajout de `USER_LOOKUP` (recherche publique limitée d'un matricule) |

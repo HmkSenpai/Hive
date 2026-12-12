@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "type": "USER_LOOKUP",
+  "replyTo": "c-lookup-1",
+  "ok": true,
+  "payload": {
+    "found": true,
+    "matricule": "24T118",
+    "nom": "TRAORÉ",
+    "prenom": "Amina",
+    "filiere": "ITT",
+    "niveau": "L2",
+    "salle": "ITT2-IR",
+    "activated": false
+  }
+}

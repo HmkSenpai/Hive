@@ -11,6 +11,7 @@ public final class MessageType {
     public static final String AUTH_ACTIVATE = "AUTH_ACTIVATE";
     public static final String AUTH_RESUME = "AUTH_RESUME";
     public static final String AUTH_LOGOUT = "AUTH_LOGOUT";
+    public static final String USER_LOOKUP = "USER_LOOKUP";
 
     // Groupes et utilisateurs
     public static final String GROUP_LIST = "GROUP_LIST";

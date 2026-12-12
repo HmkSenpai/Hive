@@ -111,4 +111,30 @@ public final class AuthPayloads {
             this.missed = missed != null ? missed : new ArrayList<>();
         }
     }
+
+    public static class LookupRequest {
+        public String matricule;
+
+        public LookupRequest() {
+        }
+
+        public LookupRequest(String matricule) {
+            this.matricule = matricule;
+        }
+    }
+
+    /** Réponse publique et limitée à USER_LOOKUP : aucun secret n'est transmis. */
+    public static class LookupResponse {
+        public boolean found;
+        public String matricule;
+        public String nom;
+        public String prenom;
+        public String filiere;
+        public String niveau;
+        public String salle;
+        public boolean activated;
+
+        public LookupResponse() {
+        }
+    }
 }
