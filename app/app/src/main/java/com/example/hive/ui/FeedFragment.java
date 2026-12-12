@@ -72,6 +72,10 @@ public final class FeedFragment extends Fragment {
         String userRole = prefs.getString("user_role", getString(R.string.feed_class));
         ((TextView) view.findViewById(R.id.feedUserName)).setText(userName);
         ((TextView) view.findViewById(R.id.feedUserRole)).setText(userRole);
+        String address = prefs.getString("address", null);
+        if (address != null) {
+            ((TextView) view.findViewById(R.id.feedServerIp)).setText(address);
+        }
 
         cardArea = view.findViewById(R.id.cardArea);
         pinnedDots = view.findViewById(R.id.pinnedDots);

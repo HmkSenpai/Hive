@@ -7,7 +7,7 @@
 
         <FrameLayout android:layout_width="match_parent" android:layout_height="65dp"
             android:background="@drawable/bg_header">
-            <TextView android:layout_width="wrap_content" android:layout_height="15dp"
+            <TextView android:id="@+id/feedServerIp" android:layout_width="wrap_content" android:layout_height="15dp"
                 android:layout_gravity="start|center_vertical" android:layout_marginStart="30dp"
                 android:background="@drawable/bg_ip_pill" android:gravity="center"
                 android:paddingHorizontal="9dp" android:text="@string/feed_server_ip"

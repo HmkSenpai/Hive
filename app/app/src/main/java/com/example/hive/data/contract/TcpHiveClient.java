@@ -47,6 +47,9 @@ public final class TcpHiveClient implements HiveClient {
     private DataOutputStream out;
     private volatile boolean connected;
     private volatile boolean closed;
+    private volatile String sessionToken;
+    private volatile long lastSeq;
+    private volatile Runnable sessionExpiredListener;
 
     /** Client sans adresse : sert uniquement à la découverte UDP. */
     public TcpHiveClient() {
@@ -56,6 +59,17 @@ public final class TcpHiveClient implements HiveClient {
     /** Client connecté à "hôte:port". */
     public TcpHiveClient(String address) {
         this.address = address;
+    }
+
+    /** Jeton de session rejoué automatiquement sur chaque nouvelle connexion TCP. */
+    public void setSession(String token, long lastSeq) {
+        this.sessionToken = token;
+        this.lastSeq = lastSeq;
+    }
+
+    /** Notifié sur le thread principal quand le jeton stocké n'est plus valide. */
+    public void setSessionExpiredListener(Runnable listener) {
+        this.sessionExpiredListener = listener;
     }
 
     @Override
@@ -168,31 +182,71 @@ public final class TcpHiveClient implements HiveClient {
         String[] parts = address.split(":");
         String host = parts[0];
         int port = parts.length > 1 ? Integer.parseInt(parts[1]) : ProtocolConstants.DEFAULT_PORT;
-        socket = new Socket();
-        socket.connect(new java.net.InetSocketAddress(host, port), 5000);
-        socket.setTcpNoDelay(true);
-        in = new DataInputStream(socket.getInputStream());
-        out = new DataOutputStream(socket.getOutputStream());
-        Thread reader = new Thread(this::readLoop, "hive-reader");
-        reader.setDaemon(true);
-        reader.start();
+        Socket newSocket = new Socket();
+        try {
+            newSocket.connect(new java.net.InetSocketAddress(host, port), 5000);
+            newSocket.setTcpNoDelay(true);
+            socket = newSocket;
+            in = new DataInputStream(socket.getInputStream());
+            out = new DataOutputStream(socket.getOutputStream());
+            Thread reader = new Thread(this::readLoop, "hive-reader");
+            reader.setDaemon(true);
+            reader.start();
 
+            ErrorPayload helloError = awaitAck("c-hello", RequestEnvelope.of(
+                    MessageType.HELLO, "c-hello", new AuthPayloads.HelloRequest(
+                            ProtocolConstants.PROTOCOL_VERSION, "0.1.0", "android")));
+            if (helloError != null) {
+                throw new IOException(helloError.getMessage());
+            }
+            if (sessionToken != null) {
+                ErrorPayload resumeError = awaitAck("c-resume", RequestEnvelope.of(
+                        MessageType.AUTH_RESUME, "c-resume",
+                        new AuthPayloads.ResumeRequest(sessionToken, lastSeq)));
+                if (resumeError != null) {
+                    if ("TOKEN_INVALID".equals(resumeError.getCode())) {
+                        sessionToken = null;
+                        Runnable listener = sessionExpiredListener;
+                        if (listener != null) {
+                            main.post(listener);
+                        }
+                    }
+                    throw new IOException(resumeError.getCode() + " : "
+                            + resumeError.getMessage());
+                }
+            }
+            connected = true;
+        } catch (IOException | InterruptedException | com.example.hive.protocol.ProtocolException e) {
+            connected = false;
+            socket = null;
+            in = null;
+            out = null;
+            try {
+                newSocket.close();
+            } catch (IOException ignored) {
+            }
+            throw e;
+        }
+    }
+
+    /** Envoie une requête de handshake et attend son accusé ou son erreur. */
+    private ErrorPayload awaitAck(String id, RequestEnvelope envelope)
+            throws IOException, InterruptedException, com.example.hive.protocol.ProtocolException {
         CountDownLatch latch = new CountDownLatch(1);
         final ErrorPayload[] error = new ErrorPayload[1];
-        String id = "c-hello";
         pending.put(id, new Pending() {
             @Override public void deliver(ResponseEnvelope env) { latch.countDown(); }
             @Override public void fail(ErrorPayload e) { error[0] = e; latch.countDown(); }
         });
-        send(RequestEnvelope.of(MessageType.HELLO, id, new AuthPayloads.HelloRequest(
-                ProtocolConstants.PROTOCOL_VERSION, "0.1.0", "android")));
-        if (!latch.await(5, TimeUnit.SECONDS)) {
-            throw new IOException("Le serveur n'a pas répondu à HELLO.");
+        try {
+            send(envelope);
+            if (!latch.await(5, TimeUnit.SECONDS)) {
+                throw new IOException("Le serveur n'a pas répondu à " + envelope.getType() + ".");
+            }
+            return error[0];
+        } finally {
+            pending.remove(id);
         }
-        if (error[0] != null) {
-            throw new IOException(error[0].getMessage());
-        }
-        connected = true;
     }
 
     private synchronized void send(RequestEnvelope envelope) throws IOException,
