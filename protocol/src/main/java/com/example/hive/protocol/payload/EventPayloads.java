@@ -5,7 +5,7 @@ import com.example.hive.protocol.model.Group;
 import com.example.hive.protocol.model.Message;
 
 /**
- * Payloads des événements poussés par le serveur.
+ * Payloads des evenements pousses par le serveur.
  */
 public final class EventPayloads {
 

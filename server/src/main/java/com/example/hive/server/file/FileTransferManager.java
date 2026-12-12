@@ -19,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Gestionnaire des transferts de fichiers et messages vocaux (envoi par morceaux, reprise et téléchargement).
+ * Gestionnaire des transferts de fichiers et messages vocaux (envoi par morceaux, reprise et telechargement).
  */
 public class FileTransferManager {
 
@@ -120,7 +120,7 @@ public class FileTransferManager {
             throws ServerException, IOException {
         UploadSession session = activeUploads.get(transferId);
         if (session == null || session.uploaderId != userId) {
-            throw new ServerException(ErrorCode.TRANSFER_UNKNOWN, "Transfert inconnu ou expiré.");
+            throw new ServerException(ErrorCode.TRANSFER_UNKNOWN, "Transfert inconnu ou expire.");
         }
         synchronized (session) {
             if (index < session.nextIndex) {
@@ -133,7 +133,7 @@ public class FileTransferManager {
             }
             if (session.bytesWritten + data.length > config.getMaxFileSize()
                     || session.bytesWritten + data.length > session.expectedSize) {
-                throw new ServerException(ErrorCode.FILE_TOO_LARGE, "La taille reçue dépasse la limite autorisée.");
+                throw new ServerException(ErrorCode.FILE_TOO_LARGE, "La taille reçue depasse la limite autorisee.");
             }
             try (OutputStream out = Files.newOutputStream(session.tempPath, StandardOpenOption.APPEND)) {
                 out.write(data);
@@ -146,7 +146,7 @@ public class FileTransferManager {
     public int getUploadNextIndex(long userId, int transferId) throws ServerException {
         UploadSession session = activeUploads.get(transferId);
         if (session == null || session.uploaderId != userId) {
-            throw new ServerException(ErrorCode.TRANSFER_UNKNOWN, "Transfert inconnu ou expiré.");
+            throw new ServerException(ErrorCode.TRANSFER_UNKNOWN, "Transfert inconnu ou expire.");
         }
         synchronized (session) {
             return session.nextIndex;
@@ -157,7 +157,7 @@ public class FileTransferManager {
             throws ServerException, IOException, SQLException {
         UploadSession session = activeUploads.get(transferId);
         if (session == null || session.uploaderId != userId) {
-            throw new ServerException(ErrorCode.TRANSFER_UNKNOWN, "Transfert inconnu ou expiré.");
+            throw new ServerException(ErrorCode.TRANSFER_UNKNOWN, "Transfert inconnu ou expire.");
         }
         synchronized (session) {
             if (session.nextIndex != chunkCount) {
@@ -190,7 +190,7 @@ public class FileTransferManager {
         try {
             stored = fileRepository.findById(fileId);
         } catch (SQLException e) {
-            throw new ServerException(ErrorCode.INTERNAL, "Erreur de lecture des métadonnées fichier.");
+            throw new ServerException(ErrorCode.INTERNAL, "Erreur de lecture des metadonnees fichier.");
         }
         if (stored == null) {
             throw new ServerException(ErrorCode.NOT_FOUND, "Fichier introuvable.");

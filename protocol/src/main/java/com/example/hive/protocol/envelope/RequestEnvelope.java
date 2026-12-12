@@ -5,7 +5,7 @@ import com.example.hive.protocol.ProtocolJson;
 import com.google.gson.JsonObject;
 
 /**
- * Enveloppe de requête envoyée par le client vers le serveur.
+ * Enveloppe de requête envoyee par le client vers le serveur.
  */
 public class RequestEnvelope {
 

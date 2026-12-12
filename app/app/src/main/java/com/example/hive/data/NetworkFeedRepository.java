@@ -7,7 +7,7 @@ import com.example.hive.protocol.payload.FeedPayloads;
 
 import java.util.List;
 
-/** Répository du fil branché sur FEED_LIST du serveur Hive. */
+/** Repository du fil branche sur FEED_LIST du serveur Hive. */
 public final class NetworkFeedRepository implements FeedRepository {
 
     private final HiveClient client;

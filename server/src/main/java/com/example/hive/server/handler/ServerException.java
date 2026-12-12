@@ -1,7 +1,7 @@
 package com.example.hive.server.handler;
 
 /**
- * Exception métier associée à un code d'erreur du protocole Hive.
+ * Exception metier associee à un code d'erreur du protocole Hive.
  */
 public class ServerException extends Exception {
 

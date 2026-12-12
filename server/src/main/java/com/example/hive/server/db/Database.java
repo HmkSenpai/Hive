@@ -10,7 +10,7 @@ import java.sql.Statement;
 import java.util.concurrent.locks.ReentrantLock;
 
 /**
- * Gestionnaire de la connexion SQLite et initialisation du schéma Hive.
+ * Gestionnaire de la connexion SQLite et initialisation du schema Hive.
  */
 public class Database implements AutoCloseable {
 

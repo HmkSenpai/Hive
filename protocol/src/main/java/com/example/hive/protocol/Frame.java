@@ -4,7 +4,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
 /**
- * Représentation d'une trame binaire du protocole Hive.
+ * Representation d'une trame binaire du protocole Hive.
  */
 public final class Frame {
 
@@ -33,7 +33,7 @@ public final class Frame {
 
     public static Frame fileChunk(int transferId, int chunkIndex, byte[] data) throws ProtocolException {
         if (chunkIndex < 0) {
-            throw new ProtocolException("Index de morceau négatif : " + chunkIndex);
+            throw new ProtocolException("Index de morceau negatif : " + chunkIndex);
         }
         byte[] safeData = data == null ? new byte[0] : Arrays.copyOf(data, data.length);
         if (safeData.length + 8 > ProtocolConstants.MAX_FILE_CHUNK_FRAME_BYTES) {

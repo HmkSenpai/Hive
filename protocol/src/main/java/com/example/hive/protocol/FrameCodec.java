@@ -10,7 +10,7 @@ import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Encodage et décodage des trames TCP selon le format :
+ * Encodage et decodage des trames TCP selon le format :
  * [longueur : 4 octets big-endian][type : 1 octet][charge utile : n octets].
  */
 public final class FrameCodec {
@@ -19,7 +19,7 @@ public final class FrameCodec {
     }
 
     /**
-     * Lit une trame complète depuis le flux. Retourne {@code null} si le flux est fermé proprement
+     * Lit une trame complète depuis le flux. Retourne {@code null} si le flux est ferme proprement
      * avant le premier octet d'en-tête.
      */
     public static Frame readFrame(InputStream in) throws IOException, ProtocolException {
@@ -75,12 +75,12 @@ public final class FrameCodec {
                 return Frame.fileChunk(transferId, index, chunkData);
 
             default:
-                throw new ProtocolException("Type de trame non géré : " + type);
+                throw new ProtocolException("Type de trame non gere : " + type);
         }
     }
 
     /**
-     * Écrit une trame complète sur le flux de sortie.
+     * ecrit une trame complète sur le flux de sortie.
      */
     public static void writeFrame(OutputStream out, Frame frame) throws IOException {
         DataOutputStream dos = out instanceof DataOutputStream ? (DataOutputStream) out : new DataOutputStream(out);
@@ -90,7 +90,7 @@ public final class FrameCodec {
     }
 
     /**
-     * Sérialise une trame en tableau d'octets prêt à l'envoi.
+     * Serialise une trame en tableau d'octets prêt à l'envoi.
      */
     public static byte[] encodeToBytes(Frame frame) {
         FrameType type = frame.getType();

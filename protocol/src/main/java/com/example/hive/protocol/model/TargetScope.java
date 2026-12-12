@@ -1,7 +1,7 @@
 package com.example.hive.protocol.model;
 
 /**
- * Portée de ciblage d'une annonce du fil d'actualités.
+ * Portee de ciblage d'une annonce du fil d'actualites.
  */
 public enum TargetScope {
     ALL,

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Payloads liés au fil d'actualités et aux annonces.
+ * Payloads lies au fil d'actualites et aux annonces.
  */
 public final class FeedPayloads {
 

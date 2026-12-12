@@ -3,7 +3,7 @@
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="@color/white" android:clipChildren="false">
 
-    <!-- Motif en nid d'abeille : trois calques Figma pivotés de 18,7°. -->
+    <!-- Motif en nid d'abeille : trois calques Figma pivotes de 18,7°. -->
     <ImageView android:layout_width="623dp" android:layout_height="215dp"
         android:layout_gravity="top|start" android:layout_marginStart="-168dp"
         android:layout_marginTop="194dp" android:rotation="18.7"

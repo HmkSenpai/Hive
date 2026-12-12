@@ -1,7 +1,7 @@
 package com.example.hive.protocol.model;
 
 /**
- * Représentation d'un groupe ou d'une conversation directe.
+ * Representation d'un groupe ou d'une conversation directe.
  */
 public class Group {
 

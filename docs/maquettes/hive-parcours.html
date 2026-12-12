@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hive — Maquettes (parcours d'installation + écrans principaux)</title>
+<title>Hive — Maquettes (parcours d'installation + ecrans principaux)</title>
 <style>
 /* ============================================================
    Jetons de couleur — retenus tels quels depuis la frame Figma
@@ -11,9 +11,9 @@
    ============================================================ */
 :root{
   --amber:#FFB000;        /* accent : barres, pastilles, CTA */
-  --yellow:#FFBD12;       /* surfaces : barre d'app, panneaux, pastille d'étape */
+  --yellow:#FFBD12;       /* surfaces : barre d'app, panneaux, pastille d'etape */
   --cream:#FFEBB8;        /* panneau de saisie manuelle */
-  --ink:#201E18;          /* texte principal / boutons foncés */
+  --ink:#201E18;          /* texte principal / boutons fonces */
   --brown:#4E1800;        /* titre de l'accueil */
   --badge:#713B00;        /* pastille de %, liens sur fond clair */
   --hex-empty:#E9E3D6;    /* hexagone non atteint */
@@ -52,7 +52,7 @@ body{
 @media (max-width:470px){ .shot{zoom:.82} }
 
 /* ============================================================
-   Cadre d'écran — 402 × 874, identique aux frames Figma
+   Cadre d'ecran — 402 × 874, identique aux frames Figma
    ============================================================ */
 .screen{
   position:relative;width:402px;height:874px;overflow:hidden;
@@ -91,8 +91,8 @@ body{
 /* le 100 % possède son propre export (28 px au lieu de 25 px) */
 .s5 .pct{left:228px;width:28px;height:22.45px;padding-top:6.5px;background-image:url(assets/badge-pct-100.svg)}
 
-/* ---------- En-tête d'étape ---------- */
-/* 35 px = moyenne des trois gauches utilisées dans la frame (28 / 44 / 34) */
+/* ---------- En-tête d'etape ---------- */
+/* 35 px = moyenne des trois gauches utilisees dans la frame (28 / 44 / 34) */
 .step{position:absolute;left:35px;top:168px;width:343px;display:flex;gap:11px;align-items:center}
 .step__num{position:relative;flex:0 0 79px;width:79px;height:79px;display:grid;place-items:center}
 .step__num::before{
@@ -100,7 +100,7 @@ body{
   border-radius:50%;background:var(--yellow);
 }
 .step__num i{position:relative;font:700 34px/1 var(--sans);font-style:normal;color:#fff}
-/* largeurs de sous-titre identiques à la frame : 248 px (étapes 1-2), 269 px (étapes 3-4) */
+/* largeurs de sous-titre identiques à la frame : 248 px (etapes 1-2), 269 px (etapes 3-4) */
 .step__text{width:248px}
 .step__text h2{margin:0 0 -4px;font:500 24px/1.35 var(--sans);color:var(--ink);white-space:nowrap}
 .step__text p{margin:0;font:400 13px/1.35 var(--sans);color:var(--muted)}
@@ -117,7 +117,7 @@ body{
   font:400 14px/1.35 var(--sans);color:#000;
 }
 
-/* ---------- Pied de page : réglage + état serveur ---------- */
+/* ---------- Pied de page : reglage + etat serveur ---------- */
 .slider{position:absolute;left:93px;top:773px;width:217px;height:23px}
 .server{
   position:absolute;left:0;top:820px;width:100%;margin:0;text-align:center;
@@ -169,7 +169,7 @@ body{
 .home__cta .txt img{width:21px;height:21px}
 
 /* ============================================================
-   2 · Détection du serveur
+   2 · Detection du serveur
    ============================================================ */
 .scan__text{
   position:absolute;left:50%;top:368px;transform:translateX(-50%);width:203px;margin:0;
@@ -315,7 +315,7 @@ body{
 .s5 .legal{top:617px}
 
 /* ============================================================
-   6 · Fil d'actualités
+   6 · Fil d'actualites
    ============================================================ */
 .feedhead{
   position:absolute;left:0;top:0;width:402px;height:133px;
@@ -336,8 +336,8 @@ body{
 .search input::placeholder{color:#706D61;opacity:1}
 .search input:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
 
-/* les enfants sont positionnés par rapport à .tabbar (top:808) :
-   -47 px → 761 px à l'écran, 10 px → 818 px, soit les valeurs de la frame Figma */
+/* les enfants sont positionnes par rapport à .tabbar (top:808) :
+   -47 px → 761 px à l'ecran, 10 px → 818 px, soit les valeurs de la frame Figma */
 .tabbar{position:absolute;left:0;top:808px;width:402px;height:66px;background:#080808}
 .tab--active{position:absolute;left:162px;top:-47px;width:86px;height:86px}
 .tab--active .hex{position:absolute;left:5.76px;top:2.17px;width:74.48px;height:81.67px}
@@ -430,7 +430,7 @@ body{
 }
 .filsec__head a:hover{text-decoration:underline}
 
-/* carte épinglée : deux cartes grises décalées derrière la carte noire */
+/* carte epinglee : deux cartes grises decalees derrière la carte noire */
 .pinstack{position:absolute;left:22px;top:138px;width:363px;height:185px}
 .pinstack__back{
   position:absolute;left:0;top:8px;width:312px;height:168px;
@@ -468,7 +468,7 @@ body{
 }
 .s6 .search > img:first-child{left:17px;top:14px;width:15px;height:15px}
 .s6 .search input{left:44px;top:12px;width:265px;height:20px;line-height:18px}
-/* règle partagée .search > img plus spécifique : la surcharger explicitement */
+/* règle partagee .search > img plus specifique : la surcharger explicitement */
 .s6 .search > img.search__adjust{left:313px;top:8px;width:22px;height:22px}
 .filtags{position:absolute;left:62px;top:457px;width:278px;height:20px;display:flex;gap:9px}
 .filtag{
@@ -627,7 +627,7 @@ body{
 .composer__send img{width:19px;height:19px}
 
 /* ============================================================
-   Notes d'amélioration
+   Notes d'amelioration
    ============================================================ */
 .notes{
   max-width:1080px;margin:56px auto 0;background:#1e1e22;border:1px solid #2e2e34;
@@ -645,12 +645,12 @@ body{
 <header class="page-head">
   <h1>Hive — Maquettes du parcours et de l'application</h1>
   <p>
-    Les écrans 1 à 5 reproduisent la frame Figma <code>No Ai</code> (fichier <code>Hive</code>)
-    comme référence visuelle — taille 402 × 874, couleurs, typographie et positions — puis sont
-    corrigés là où la maquette d'origine comportait des défauts. L'écran 6 suit la frame refaite
-    <code>Accueil - Fil</code> du même fichier. Figma ne contient pas d'écran de discussion :
-    les écrans <b>7 et 8</b> (liste des discussions, conversation) sont conçus dans ce même
-    style, à partir des modèles de <code>protocol.md</code>. Détail complet dans les notes.
+    Les ecrans 1 à 5 reproduisent la frame Figma <code>No Ai</code> (fichier <code>Hive</code>)
+    comme reference visuelle — taille 402 × 874, couleurs, typographie et positions — puis sont
+    corriges là où la maquette d'origine comportait des defauts. L'ecran 6 suit la frame refaite
+    <code>Accueil - Fil</code> du même fichier. Figma ne contient pas d'ecran de discussion :
+    les ecrans <b>7 et 8</b> (liste des discussions, conversation) sont conçus dans ce même
+    style, à partir des modèles de <code>protocol.md</code>. Detail complet dans les notes.
   </p>
 </header>
 
@@ -658,31 +658,31 @@ body{
 
   <!-- ══════════ 1 · Accueil ══════════ -->
   <figure class="shot">
-    <section class="screen s1" aria-label="Écran d'accueil">
+    <section class="screen s1" aria-label="ecran d'accueil">
       <div class="hcomb hcomb--a"><img src="assets/honeycomb-a.svg" alt=""></div>
       <div class="hcomb hcomb--b"><img src="assets/honeycomb-a.svg" alt=""></div>
       <div class="hcomb hcomb--c"><img src="assets/honeycomb-b.svg" alt=""></div>
 
       <img class="home__logo" src="assets/logo-hive.png" alt="Hive">
-      <p class="home__tag">Le réseau local du campus</p>
+      <p class="home__tag">Le reseau local du campus</p>
 
       <div class="home__panel"></div>
-      <h1 class="home__title">Toute votre école<br>au même endroit.</h1>
+      <h1 class="home__title">Toute votre ecole<br>au même endroit.</h1>
       <p class="home__lead">
         Connectez-vous avec votre matricule pour rejoindre automatiquement votre salle,
-        suivre le fil de l’école et échanger en temps réel.
+        suivre le fil de l’ecole et echanger en temps reel.
       </p>
       <button class="home__cta" type="button">
         <img class="bg" src="assets/btn-seconnecter.svg" alt="">
         <span class="txt">Se connecter <img src="assets/arrow-more.svg" alt=""></span>
       </button>
     </section>
-    <figcaption><b>1 · Accueil</b>Écran d'ouverture</figcaption>
+    <figcaption><b>1 · Accueil</b>ecran d'ouverture</figcaption>
   </figure>
 
-  <!-- ══════════ 2 · Détection du serveur ══════════ -->
+  <!-- ══════════ 2 · Detection du serveur ══════════ -->
   <figure class="shot">
-    <section class="screen s2" aria-label="Étape 1 — Détection du serveur">
+    <section class="screen s2" aria-label="etape 1 — Detection du serveur">
       <header class="appbar">
         <button class="appbar__back" type="button" aria-label="Revenir en arrière">
           <img src="assets/back-arrow.svg" alt="">
@@ -698,12 +698,12 @@ body{
       <div class="step">
         <span class="step__num" aria-hidden="true"><i>1</i></span>
         <div class="step__text">
-          <h2>Détection du serveur</h2>
-          <p>Assurez-vous d’être connecté au réseau interne de l’établissement</p>
+          <h2>Detection du serveur</h2>
+          <p>Assurez-vous d’être connecte au reseau interne de l’etablissement</p>
         </div>
       </div>
 
-      <p class="scan__text">Recherche du serveur sur le Wi-Fi de l’école…</p>
+      <p class="scan__text">Recherche du serveur sur le Wi-Fi de l’ecole…</p>
       <img class="scan__loader" src="assets/loader-hex-anim.svg?v=2" alt="">
 
       <button class="manual__toggle" type="button" aria-expanded="true" aria-controls="manual-panel">
@@ -719,12 +719,12 @@ body{
         <button class="manual__btn" type="button">Connecter</button>
       </div>
     </section>
-    <figcaption><b>2 · Étape 1 — Détection du serveur</b>Scan automatique + saisie manuelle</figcaption>
+    <figcaption><b>2 · etape 1 — Detection du serveur</b>Scan automatique + saisie manuelle</figcaption>
   </figure>
 
   <!-- ══════════ 3 · Matricule ══════════ -->
   <figure class="shot">
-    <section class="screen s3" aria-label="Étape 2 — Matricule">
+    <section class="screen s3" aria-label="etape 2 — Matricule">
       <header class="appbar">
         <button class="appbar__back" type="button" aria-label="Revenir en arrière">
           <img src="assets/back-arrow.svg" alt="">
@@ -741,7 +741,7 @@ body{
         <span class="step__num" aria-hidden="true"><i>2</i></span>
         <div class="step__text">
           <h2>Matricule</h2>
-          <p>Saisissez votre matricule pour vérifier votre dossier et rejoindre votre salle.</p>
+          <p>Saisissez votre matricule pour verifier votre dossier et rejoindre votre salle.</p>
         </div>
       </div>
 
@@ -756,12 +756,12 @@ body{
         </div>
 
         <div class="idcard">
-          <p class="idcard__label">Carte étudiant</p>
+          <p class="idcard__label">Carte etudiant</p>
           <img class="idcard__bg" src="assets/card-bg.svg" alt="">
           <img class="idcard__hex" src="assets/card-hex.svg" alt="">
           <span class="idcard__year">2026-2027</span>
           <span class="idcard__status">COMPTE À ACTIVER</span>
-          <p class="idcard__name">Nom : Amina Traoré</p>
+          <p class="idcard__name">Nom : Amina Traore</p>
           <p class="idcard__meta">Matricule : 24T118<br>Filière : ITT - L2</p>
         </div>
       </form>
@@ -769,14 +769,14 @@ body{
       <button class="cta" type="button"><img src="assets/btn-continuer.svg" alt=""><span>Continuer</span></button>
 
       <img class="slider" src="assets/slider.svg" alt="">
-      <p class="server">Serveur connecté : <span>192.168.1.10</span></p>
+      <p class="server">Serveur connecte : <span>192.168.1.10</span></p>
     </section>
-    <figcaption><b>3 · Étape 2 — Matricule</b>Vérification du dossier</figcaption>
+    <figcaption><b>3 · etape 2 — Matricule</b>Verification du dossier</figcaption>
   </figure>
 
   <!-- ══════════ 4 · Activation du compte ══════════ -->
   <figure class="shot">
-    <section class="screen s4" aria-label="Étape 3 — Activation du compte">
+    <section class="screen s4" aria-label="etape 3 — Activation du compte">
       <header class="appbar">
         <button class="appbar__back" type="button" aria-label="Revenir en arrière">
           <img src="assets/back-arrow.svg" alt="">
@@ -793,11 +793,11 @@ body{
         <span class="step__num" aria-hidden="true"><i>3</i></span>
         <div class="step__text">
           <h2>Activez votre compte</h2>
-          <p>Choisissez un mot de passe pour sécuriser votre accès sur le réseau de l’école.</p>
+          <p>Choisissez un mot de passe pour securiser votre accès sur le reseau de l’ecole.</p>
         </div>
       </div>
 
-      <div class="pwbar" role="img" aria-label="Étape 3 sur 4">
+      <div class="pwbar" role="img" aria-label="etape 3 sur 4">
         <span class="on"></span><span></span>
       </div>
 
@@ -817,7 +817,7 @@ body{
             <li data-rule="len"><img src="assets/check-off.svg" alt="">Au moins 8 caractères</li>
             <li data-rule="num"><img src="assets/check-off.svg" alt="">Au moins 1 chiffre</li>
             <li data-rule="up"><img src="assets/check-off.svg" alt="">Au moins 1 majuscule</li>
-            <li data-rule="sym"><img src="assets/check-off.svg" alt="">1 caractère spécial</li>
+            <li data-rule="sym"><img src="assets/check-off.svg" alt="">1 caractère special</li>
           </ul>
         </div>
 
@@ -836,20 +836,20 @@ body{
 
       <p class="legal">
         En activant votre compte, vous acceptez
-        <a href="#">le règlement intérieur de l'école</a> et
-        <a href="#">les règles de confidentialité de Hive</a>
+        <a href="#">le règlement interieur de l'ecole</a> et
+        <a href="#">les règles de confidentialite de Hive</a>
       </p>
 
       <img class="slider" src="assets/slider.svg" alt="">
-      <p class="server">Serveur connecté : <span>192.168.1.10</span></p>
+      <p class="server">Serveur connecte : <span>192.168.1.10</span></p>
       <button class="switch-server" type="button">Changer de serveur</button>
     </section>
-    <figcaption><b>4 · Étape 3 — Activation du compte</b>Mot de passe + critères en direct</figcaption>
+    <figcaption><b>4 · etape 3 — Activation du compte</b>Mot de passe + critères en direct</figcaption>
   </figure>
 
   <!-- ══════════ 5 · Profil ══════════ -->
   <figure class="shot">
-    <section class="screen s5" aria-label="Étape 4 — Votre profil">
+    <section class="screen s5" aria-label="etape 4 — Votre profil">
       <header class="appbar">
         <button class="appbar__back" type="button" aria-label="Revenir en arrière">
           <img src="assets/back-arrow.svg" alt="">
@@ -866,11 +866,11 @@ body{
         <span class="step__num" aria-hidden="true"><i>4</i></span>
         <div class="step__text">
           <h2>Votre profil</h2>
-          <p>Ajoutez une photo et un pseudo pour vos échanges (facultatif).</p>
+          <p>Ajoutez une photo et un pseudo pour vos echanges (facultatif).</p>
         </div>
       </div>
 
-      <div class="pwbar" role="img" aria-label="Étape 4 sur 4">
+      <div class="pwbar" role="img" aria-label="etape 4 sur 4">
         <span class="on"></span><span class="on"></span>
       </div>
 
@@ -892,20 +892,20 @@ body{
 
       <p class="legal">
         En activant votre compte, vous acceptez
-        <a href="#">le règlement intérieur de l'école</a> et
-        <a href="#">les règles de confidentialité de Hive</a>
+        <a href="#">le règlement interieur de l'ecole</a> et
+        <a href="#">les règles de confidentialite de Hive</a>
       </p>
 
       <img class="slider" src="assets/slider.svg" alt="">
-      <p class="server">Serveur connecté : <span>192.168.1.10</span></p>
+      <p class="server">Serveur connecte : <span>192.168.1.10</span></p>
       <button class="switch-server" type="button">Changer de serveur</button>
     </section>
-    <figcaption><b>5 · Étape 4 — Votre profil</b>Facultatif : photo et pseudo</figcaption>
+    <figcaption><b>5 · etape 4 — Votre profil</b>Facultatif : photo et pseudo</figcaption>
   </figure>
 
   <!-- ══════════ 6 · Fil ══════════ -->
   <figure class="shot">
-    <section class="screen s6" aria-label="Accueil — fil d'actualités">
+    <section class="screen s6" aria-label="Accueil — fil d'actualites">
       <header class="filhead">
         <div class="filhead__ip"><span>192.168.1.10</span></div>
         <div class="filhead__id">
@@ -915,22 +915,22 @@ body{
         <img class="filhead__avatar" src="assets/icon-user.svg" alt="">
       </header>
 
-      <section class="pinsec" aria-label="Annonce épinglée">
+      <section class="pinsec" aria-label="Annonce epinglee">
         <div class="filsec__head">
           <img src="assets/ic-pin-fil.svg" alt="">
-          <h2>Épinglé</h2>
+          <h2>epingle</h2>
           <a href="#">Tout voir</a>
         </div>
         <div class="pinstack">
           <div class="pinstack__back" aria-hidden="true"></div>
           <div class="pinstack__back pinstack__back--right" aria-hidden="true"></div>
           <article class="pinstack__card">
-            <span class="pinstack__tag">Toute l'école</span>
+            <span class="pinstack__tag">Toute l'ecole</span>
             <span class="pinstack__time">il y a 1 h</span>
             <h3>Sortie scolaire</h3>
             <p class="pinstack__body">
               Rendez-vous à 8 h devant le portail principal. Pensez à votre carte
-              et à l'autorisation signée.
+              et à l'autorisation signee.
             </p>
             <a class="pinstack__link" href="#">Voir l'annonce</a>
           </article>
@@ -951,13 +951,13 @@ body{
         </div>
         <div class="filtags" role="group" aria-label="Filtrer les annonces">
           <button class="filtag filtag--on" type="button" aria-pressed="true">Tous</button>
-          <button class="filtag" type="button" aria-pressed="false">Toute l'école</button>
+          <button class="filtag" type="button" aria-pressed="false">Toute l'ecole</button>
           <button class="filtag" type="button" aria-pressed="false">Ma salle</button>
         </div>
         <div class="annlist">
           <article class="ann">
             <span class="ann__hex" aria-hidden="true"><img src="assets/hex-annonce.svg" alt=""></span>
-            <span class="ann__who">Site de l'école</span>
+            <span class="ann__who">Site de l'ecole</span>
             <span class="ann__time">il y a 1 h</span>
             <h3 class="ann__title">Inscriptions au concours d'excellence ouvertes</h3>
             <p class="ann__body">Candidatures reçues jusqu'au 30 novembre, avec le bulletin du 1er semestre.</p>
@@ -965,7 +965,7 @@ body{
           </article>
           <article class="ann">
             <span class="ann__hex" aria-hidden="true"><img src="assets/hex-annonce.svg" alt=""></span>
-            <span class="ann__who">Site de l'école</span>
+            <span class="ann__who">Site de l'ecole</span>
             <span class="ann__time">il y a 6 h</span>
             <h3 class="ann__title">Inscriptions au concours d'excellence ouvertes</h3>
             <p class="ann__body">Candidatures reçues jusqu'au 30 novembre, avec le bulletin du 1er semestre.</p>
@@ -973,7 +973,7 @@ body{
           </article>
           <article class="ann">
             <span class="ann__hex" aria-hidden="true"><img src="assets/hex-annonce.svg" alt=""></span>
-            <span class="ann__who">Site de l'école</span>
+            <span class="ann__who">Site de l'ecole</span>
             <span class="ann__time">il y a 1 h</span>
             <h3 class="ann__title">Inscriptions au concours d'excellence ouvertes</h3>
             <p class="ann__body">Candidatures reçues jusqu'au 30 novembre, avec le bulletin du 1er semestre.</p>
@@ -981,7 +981,7 @@ body{
           </article>
           <article class="ann">
             <span class="ann__hex" aria-hidden="true"><img src="assets/hex-annonce.svg" alt=""></span>
-            <span class="ann__who">Site de l'école</span>
+            <span class="ann__who">Site de l'ecole</span>
             <span class="ann__time">il y a 1 h</span>
             <h3 class="ann__title">Inscriptions au concours d'excellence ouvertes</h3>
             <p class="ann__body">Candidatures reçues jusqu'au 30 novembre, avec le bulletin du 1er semestre.</p>
@@ -1007,11 +1007,11 @@ body{
         <div class="tab--active">
           <img class="hex" src="assets/nav-hex.svg" alt="">
           <img class="ico" src="assets/icon-doc.svg" alt="">
-          <span class="lbl">Actualités</span>
+          <span class="lbl">Actualites</span>
         </div>
       </nav>
     </section>
-    <figcaption><b>6 · Accueil — Fil</b>Frame Figma « Accueil - Fil » : épinglé, recherche, filtres et annonces</figcaption>
+    <figcaption><b>6 · Accueil — Fil</b>Frame Figma « Accueil - Fil » : epingle, recherche, filtres et annonces</figcaption>
   </figure>
 
   <!-- ══════════ 7 · Discussions ══════════ -->
@@ -1019,7 +1019,7 @@ body{
     <section class="screen s7" aria-label="Discussions">
       <header class="feedhead">
         <img class="feedhead__logo" src="assets/logo-hive-sm.png" alt="Hive">
-        <p class="feedhead__status">Réseau local • Connecté</p>
+        <p class="feedhead__status">Reseau local • Connecte</p>
         <img class="feedhead__hex" src="assets/hex-topright.svg" alt="">
         <div class="search">
           <img src="assets/icon-search2.svg" alt="">
@@ -1046,7 +1046,7 @@ body{
               <span class="row__time">14:32</span>
             </div>
             <div class="row__bot">
-              <span class="row__prev">Moussa : le cours est déplacé en B2 à 10h</span>
+              <span class="row__prev">Moussa : le cours est deplace en B2 à 10h</span>
               <span class="row__badge" aria-label="3 messages non lus">3</span>
             </div>
           </div>
@@ -1056,11 +1056,11 @@ body{
           <span class="hexav hexav--lg hexav--group" aria-hidden="true">PR</span>
           <div class="row__main">
             <div class="row__top">
-              <span class="row__name">Projet Réseaux</span>
+              <span class="row__name">Projet Reseaux</span>
               <span class="row__time">12:05</span>
             </div>
             <div class="row__bot">
-              <span class="row__prev">Fatou : j'ai envoyé le TP3.pdf</span>
+              <span class="row__prev">Fatou : j'ai envoye le TP3.pdf</span>
               <span class="row__badge" aria-label="1 message non lu">1</span>
             </div>
           </div>
@@ -1070,11 +1070,11 @@ body{
           <span class="hexav hexav--lg hexav--site" aria-hidden="true">CE</span>
           <div class="row__main">
             <div class="row__top">
-              <span class="row__name">Conseil des étudiants</span>
+              <span class="row__name">Conseil des etudiants</span>
               <span class="row__time">lun.</span>
             </div>
             <div class="row__bot">
-              <span class="row__prev">Élection des délégués : le vote est ouvert</span>
+              <span class="row__prev">election des delegues : le vote est ouvert</span>
               <span class="row__badge" aria-label="2 messages non lus">2</span>
             </div>
           </div>
@@ -1123,7 +1123,7 @@ body{
           <span class="hexav hexav--lg hexav--group" aria-hidden="true">RM</span>
           <div class="row__main">
             <div class="row__top">
-              <span class="row__name">Révisions maths</span>
+              <span class="row__name">Revisions maths</span>
               <span class="row__time">mar.</span>
             </div>
             <div class="row__bot">
@@ -1150,11 +1150,11 @@ body{
         <div class="tab--active">
           <img class="hex" src="assets/nav-hex.svg" alt="">
           <img class="ico" src="assets/icon-doc.svg" alt="">
-          <span class="lbl">Actualités</span>
+          <span class="lbl">Actualites</span>
         </div>
       </nav>
     </section>
-    <figcaption><b>7 · Discussions</b>Salles, groupes et messages privés, avec non-lus</figcaption>
+    <figcaption><b>7 · Discussions</b>Salles, groupes et messages prives, avec non-lus</figcaption>
   </figure>
 
   <!-- ══════════ 8 · Conversation ══════════ -->
@@ -1179,7 +1179,7 @@ body{
           <div class="msg__col">
             <span class="msg__who">Moussa</span>
             <div class="msg__bubble">
-              <p>Salut ! Le cours de réseaux est déplacé en B2 à 10h.</p>
+              <p>Salut ! Le cours de reseaux est deplace en B2 à 10h.</p>
             </div>
             <span class="msg__time">14:31</span>
           </div>
@@ -1266,8 +1266,8 @@ body{
         <button class="composer__add" type="button" aria-label="Joindre un fichier">
           <img src="assets/icon-plus.svg" alt="">
         </button>
-        <label class="sr-only" for="msg">Écrire un message</label>
-        <input class="composer__field" id="msg" type="text" placeholder="Écrire un message…"
+        <label class="sr-only" for="msg">ecrire un message</label>
+        <input class="composer__field" id="msg" type="text" placeholder="ecrire un message…"
                autocomplete="off" spellcheck="false">
         <button class="composer__mic" type="button" aria-label="Enregistrer un message vocal">
           <img src="assets/ic-mic.svg" alt="">
@@ -1277,132 +1277,132 @@ body{
         </button>
       </form>
     </section>
-    <figcaption><b>8 · Conversation</b>Texte, image, fichier, vocal et accusé de lecture</figcaption>
+    <figcaption><b>8 · Conversation</b>Texte, image, fichier, vocal et accuse de lecture</figcaption>
   </figure>
 
 </main>
 
 <!-- ══════════ Notes ══════════ -->
 <details class="notes">
-  <summary>Ce qui a été corrigé ou amélioré par rapport à la frame « No Ai »</summary>
+  <summary>Ce qui a ete corrige ou ameliore par rapport à la frame « No Ai »</summary>
 
-  <h3>Défauts corrigés</h3>
+  <h3>Defauts corriges</h3>
   <ul>
     <li><b>Coquille</b> « Confiiguration Manuelle » → « Configuration Manuelle ».</li>
     <li><b>Accents manquants</b> « les regles de confidentialite » → « les règles de
-      confidentialité » ; « Carte Etudiant » → « Carte étudiant ».</li>
+      confidentialite » ; « Carte Etudiant » → « Carte etudiant ».</li>
     <li><b>Barre de progression à 20 %</b> : la frame affichait 3 hexagones remplis au lieu de
       2. Le remplissage suit maintenant <code>hexagones = pourcentage / 10</code>, et la pastille
-      de % est recentrée sous le dernier hexagone atteint (au lieu d'être positionnée à la main,
-      ce qui la décalait d'un hexagone sur trois des quatre écrans).</li>
-    <li><b>Lien « Changer de serveur » invisible</b> : placé à <code>y = 890</code> sur un écran
-      de 874 px, il était rogné hors cadre sur les étapes 3 et 4. Remonté sous la ligne
-      « Serveur connecté ».</li>
-    <li><b>En-tête d'étape décalé</b> : la frame utilisait trois gauche différentes
-      (28 / 34 / 44 px) selon l'écran. Le bloc est maintenant centré de façon identique partout,
-      et la hauteur de la barre d'application est unifiée (74 px au lieu de 71 / 74 / 76).</li>
-    <li><b>Pastille d'étape hétérogène</b> : l'étape 1 utilisait un pictogramme
-      <code>icons8_1st</code>, les étapes 2 à 4 un cercle + un caractère dans une autre police.
-      Un seul composant est utilisé pour les quatre.</li>
-    <li><b>Titre de l'étape 4</b> en Roboto Bold alors que les étapes 1 à 3 sont en Medium →
-      uniformisé en Medium.</li>
-    <li><b>Pied de page</b> : « Serveur connecté » n'apparaît pas sur l'étape 1 — cohérent,
+      de % est recentree sous le dernier hexagone atteint (au lieu d'être positionnee à la main,
+      ce qui la decalait d'un hexagone sur trois des quatre ecrans).</li>
+    <li><b>Lien « Changer de serveur » invisible</b> : place à <code>y = 890</code> sur un ecran
+      de 874 px, il etait rogne hors cadre sur les etapes 3 et 4. Remonte sous la ligne
+      « Serveur connecte ».</li>
+    <li><b>En-tête d'etape decale</b> : la frame utilisait trois gauche differentes
+      (28 / 34 / 44 px) selon l'ecran. Le bloc est maintenant centre de façon identique partout,
+      et la hauteur de la barre d'application est unifiee (74 px au lieu de 71 / 74 / 76).</li>
+    <li><b>Pastille d'etape heterogène</b> : l'etape 1 utilisait un pictogramme
+      <code>icons8_1st</code>, les etapes 2 à 4 un cercle + un caractère dans une autre police.
+      Un seul composant est utilise pour les quatre.</li>
+    <li><b>Titre de l'etape 4</b> en Roboto Bold alors que les etapes 1 à 3 sont en Medium →
+      uniformise en Medium.</li>
+    <li><b>Pied de page</b> : « Serveur connecte » n'apparaît pas sur l'etape 1 — coherent,
       le serveur n'est pas encore joint à ce stade.</li>
   </ul>
 
-  <h3>Accessibilité</h3>
+  <h3>Accessibilite</h3>
   <ul>
-    <li><b>Contrastes relevés</b> (WCAG AA 4,5:1 pour le texte, 3:1 pour les contours) :
+    <li><b>Contrastes releves</b> (WCAG AA 4,5:1 pour le texte, 3:1 pour les contours) :
       <code>#A4A2A2</code> 2,5:1 → <code>#757575</code> ;
       <code>#BFBFBF</code> 1,9:1 → <code>#757575</code> ;
       <code>#FFB000</code> sur blanc 1,8:1 → <code>#713B00</code> pour « Passer » et les liens
-      juridiques (l'ambre reste sur fond noir de la carte étudiant, où il obtient 11,5:1) ;
-      <code>#F35A2A</code> sur le jaune 2,0:1 → <code>#713B00</code> pour « Réseau local •
-      Connecté » ; <code>#878787</code> → <code>#6B6B6B</code> ; le texte du pied de page passe
+      juridiques (l'ambre reste sur fond noir de la carte etudiant, où il obtient 11,5:1) ;
+      <code>#F35A2A</code> sur le jaune 2,0:1 → <code>#713B00</code> pour « Reseau local •
+      Connecte » ; <code>#878787</code> → <code>#6B6B6B</code> ; le texte du pied de page passe
       sur la pilule grise grâce à <code>#4A544C</code>.</li>
     <li><b>Contours de champ</b> <code>#A4A2A2</code> (2,5:1) → <code>#949494</code> (3,0:1).
-      La bordure ambre du premier champ reste décorative : l'indicateur de focus réel est un
+      La bordure ambre du premier champ reste decorative : l'indicateur de focus reel est un
       contour <code>#201E18</code> bien visible au clavier.</li>
-    <li><b>Repères sémantiques</b> : <code>lang="fr"</code>, vrais <code>&lt;label for&gt;</code>,
+    <li><b>Repères semantiques</b> : <code>lang="fr"</code>, vrais <code>&lt;label for&gt;</code>,
       <code>aria-label</code> sur les boutons icône (retour, œil, ajout de photo),
       <code>aria-expanded</code> sur le basculement manuel, <code>role="img" +
       aria-label</code> sur les barres de progression.</li>
-    <li><b>Critères mot de passe réellement interactifs</b> : dans la frame, les quatre pastilles
+    <li><b>Critères mot de passe reellement interactifs</b> : dans la frame, les quatre pastilles
       sont vertes alors que le champ est vide. Ici elles passent de <code>check-off</code> à
       <code>check-on</code> uniquement quand la règle est satisfaite.</li>
     <li><b>Cibles tactiles</b> : les boutons de la frame font 31 à 33 px de haut, alors
       qu'Android demande 48 dp. La maquette garde les dimensions d'origine pour rester fidèle
-      au visuel — <b>à porter à 48 dp à l'implémentation</b>, la zone cliquable des boutons
-      icône (œil, retour) étant déjà élargie à 38-44 px ici.</li>
+      au visuel — <b>à porter à 48 dp à l'implementation</b>, la zone cliquable des boutons
+      icône (œil, retour) etant dejà elargie à 38-44 px ici.</li>
     <li>Le champ IP, le champ pseudo et le champ de recherche sont de vrais
       <code>&lt;input&gt;</code>, saisissables et navigables au clavier.</li>
   </ul>
 
-  <h3>Cohérence et données</h3>
+  <h3>Coherence et donnees</h3>
   <ul>
-    <li><b>Deux ambres assumés</b> et conservés tels quels, mais nommés : <code>--yellow
-      #FFBD12</code> pour les surfaces (barre d'app, panneaux, pastille d'étape) et
+    <li><b>Deux ambres assumes</b> et conserves tels quels, mais nommes : <code>--yellow
+      #FFBD12</code> pour les surfaces (barre d'app, panneaux, pastille d'etape) et
       <code>--amber #FFB000</code> pour l'accent (barres de progression, CTA, badge).</li>
-    <li><b>Données personnelles</b> : les écrans 1 à 5 et 7 à 8 utilisent un exemple fictif
-      (Amina Traoré / 24T118), conformément à AGENTS.md §8 et §10 — aucune donnée d'étudiant
-      ne doit atterrir dans le dépôt. L'en-tête de l'écran 6 conserve le nom et la filière
+    <li><b>Donnees personnelles</b> : les ecrans 1 à 5 et 7 à 8 utilisent un exemple fictif
+      (Amina Traore / 24T118), conformement à AGENTS.md §8 et §10 — aucune donnee d'etudiant
+      ne doit atterrir dans le depôt. L'en-tête de l'ecran 6 conserve le nom et la filière
       (<code>Hinmaka Nyeyambe</code> / <code>ITT3-IR</code>) de la frame Figma fournie.</li>
-    <li><b>Polices</b> : Roboto et Inter sont utilisées si elles sont installées, sinon la pile
+    <li><b>Polices</b> : Roboto et Inter sont utilisees si elles sont installees, sinon la pile
       système (<code>Segoe UI</code>) prend le relais. Aucun appel à un CDN externe, la maquette
-      reste utilisable hors ligne sur le réseau de l'école.</li>
-    <li><b>Assets</b> : les SVG/PNG ont été exportés de Figma dans
-      <code>docs/maquettes/assets/</code> — seuls ceux réellement utilisés sont conservés
-      (41 fichiers : 36 exportés + 5 dessinés), et aucun lien vers les
+      reste utilisable hors ligne sur le reseau de l'ecole.</li>
+    <li><b>Assets</b> : les SVG/PNG ont ete exportes de Figma dans
+      <code>docs/maquettes/assets/</code> — seuls ceux reellement utilises sont conserves
+      (41 fichiers : 36 exportes + 5 dessines), et aucun lien vers les
       URL temporaires du MCP ne subsiste dans le code.</li>
-    <li><b>Interactions ajoutées</b> : bascule œil/mot de passe, validation en direct des
-      critères, activation/désactivation de la configuration manuelle, alternance des couleurs
-      du loader (formes fixes) désactivée si <code>prefers-reduced-motion</code>.</li>
-    <li><b>Fil refait dans Figma</b> : l'écran 6 reproduit la frame <code>Accueil - Fil</code>
-      (402 × 874) — en-tête jaune, annonce épinglée sur carte noire, recherche, filtres et
-      liste d'annonces du site. Les textes de la frame ont été <b>uniformisés</b> en français
-      correct : « il y a 1 h » et « il y a 6 h » (sans apostrophe), « Toute l'école » et
-      « Site de l'école » (avec accent), « Voir l'annonce » (même formulation partout).</li>
-    <li><b>Piste restée ouverte</b> : le lien « Changer de serveur » n'existe dans la frame que
-      sur les étapes 3 et 4 — à confirmer s'il doit aussi figurer dès l'étape 2.</li>
+    <li><b>Interactions ajoutees</b> : bascule œil/mot de passe, validation en direct des
+      critères, activation/desactivation de la configuration manuelle, alternance des couleurs
+      du loader (formes fixes) desactivee si <code>prefers-reduced-motion</code>.</li>
+    <li><b>Fil refait dans Figma</b> : l'ecran 6 reproduit la frame <code>Accueil - Fil</code>
+      (402 × 874) — en-tête jaune, annonce epinglee sur carte noire, recherche, filtres et
+      liste d'annonces du site. Les textes de la frame ont ete <b>uniformises</b> en français
+      correct : « il y a 1 h » et « il y a 6 h » (sans apostrophe), « Toute l'ecole » et
+      « Site de l'ecole » (avec accent), « Voir l'annonce » (même formulation partout).</li>
+    <li><b>Piste restee ouverte</b> : le lien « Changer de serveur » n'existe dans la frame que
+      sur les etapes 3 et 4 — à confirmer s'il doit aussi figurer dès l'etape 2.</li>
   </ul>
 
-  <h3>Écrans conçus hors frame Figma (7 à 8)</h3>
+  <h3>ecrans conçus hors frame Figma (7 à 8)</h3>
   <ul>
-    <li><b>Fil (écran 6)</b> — reproduit la frame <code>Accueil - Fil</code> : l'annonce
-      épinglée (<code>pinned: true</code>) occupe une carte noire au-dessus de deux cartes
-      grises décalées, avec la pastille « Toute l'école » issue de <code>target.scope</code>.
-      La liste est composée d'annonces collectées sur le site (<code>source: SCHOOL_SITE</code>)
-      et les filtres « Tous / Toute l'école / Ma salle » traduisent les portées du fil. Les
-      heures sont affichées « il y a 1 h » / « il y a 6 h », sans apostrophe.</li>
-    <li><b>Discussions (écran 7)</b> — une ligne par <code>Group</code>, avec la couleur de
+    <li><b>Fil (ecran 6)</b> — reproduit la frame <code>Accueil - Fil</code> : l'annonce
+      epinglee (<code>pinned: true</code>) occupe une carte noire au-dessus de deux cartes
+      grises decalees, avec la pastille « Toute l'ecole » issue de <code>target.scope</code>.
+      La liste est composee d'annonces collectees sur le site (<code>source: SCHOOL_SITE</code>)
+      et les filtres « Tous / Toute l'ecole / Ma salle » traduisent les portees du fil. Les
+      heures sont affichees « il y a 1 h » / « il y a 6 h », sans apostrophe.</li>
+    <li><b>Discussions (ecran 7)</b> — une ligne par <code>Group</code>, avec la couleur de
       l'hexagone portant le type : <b>ambre</b> = <code>ROOM</code> (votre salle),
       <b>crème</b> = <code>USER</code>, <b>noir</b> = <code>CHANNEL</code>,
-      <b>gris</b> = <code>DIRECT</code>. Le dernier message prévisualise le champ
+      <b>gris</b> = <code>DIRECT</code>. Le dernier message previsualise le champ
       <code>preview</code>, le compteur ambre reprend <code>unreadCount</code>. L'onglet
-      « Discussions » passe en ambre pour montrer l'état actif.</li>
-    <li><b>Conversation (écran 8)</b> — les trois valeurs de <code>Message.kind</code> :
+      « Discussions » passe en ambre pour montrer l'etat actif.</li>
+    <li><b>Conversation (ecran 8)</b> — les trois valeurs de <code>Message.kind</code> :
       <b>TEXT</b> (bulles), <b>FILE</b> (tuile « PDF » avec nom et taille), <b>VOICE</b>
       (lecture + forme d'onde + <code>durationMs</code>). Une image jointe passe par
       <code>kind: FILE</code> avec un MIME <code>image/*</code>. Les bulles sortantes
-      affichent l'accusé de lecture correspondant à <code>EVT_READ</code> (« Lu » +
-      double coche). Le séparateur de date et le groupe de bulles d'un même expéditeur
-      évitent de répéter le nom à chaque message.</li>
-    <li><b>Contrastes vérifiés</b> sur les nouveaux éléments : texte <code>#4E1800</code> sur
+      affichent l'accuse de lecture correspondant à <code>EVT_READ</code> (« Lu » +
+      double coche). Le separateur de date et le groupe de bulles d'un même expediteur
+      evitent de repeter le nom à chaque message.</li>
+    <li><b>Contrastes verifies</b> sur les nouveaux elements : texte <code>#4E1800</code> sur
       crème 12,2:1 ; <code>#201E18</code> sur ambre 9,1:1 ; <code>#713B00</code> sur le jaune
       5,4:1 (sous-titre de l'en-tête de discussion) ; <code>#6B6B6B</code> sur le champ de
       saisie 4,7:1 ; <code>#4A544C</code> sur la pastille de date 6,2:1.</li>
-    <li><b>Repris tel quel de la frame</b> : le libellé blanc <code>ITT3-IR</code> sur le jaune
-      de l'en-tête (contraste insuffisant) — à passer en brun foncé à l'implémentation si le
+    <li><b>Repris tel quel de la frame</b> : le libelle blanc <code>ITT3-IR</code> sur le jaune
+      de l'en-tête (contraste insuffisant) — à passer en brun fonce à l'implementation si le
       critère AA doit s'appliquer à tous les textes.</li>
-    <li><b>Assets — 41 fichiers locaux</b> : 36 exportés de Figma, dont 5 nouveaux pour
-      l'écran 6 (<code>ic-pin-fil</code>, <code>dots-pin</code>, <code>icon-adjust</code>,
-      <code>hex-annonce</code>, <code>icon-user</code>), et 5 dessinés pour les écrans 7-8
+    <li><b>Assets — 41 fichiers locaux</b> : 36 exportes de Figma, dont 5 nouveaux pour
+      l'ecran 6 (<code>ic-pin-fil</code>, <code>dots-pin</code>, <code>icon-adjust</code>,
+      <code>hex-annonce</code>, <code>icon-user</code>), et 5 dessines pour les ecrans 7-8
       (<code>ic-mic</code>, <code>ic-send</code>, <code>ic-play</code>,
       <code>ic-check2</code>, <code>photo-emploi</code>). Aucune URL temporaire du MCP ne
-      subsiste dans le code et aucune police distante n'est appelée. Les avatars des
-      discussions restent dessinés en CSS (<code>clip-path</code>).</li>
-    <li><b>À décider</b> : l'état vide du fil (aucune publication), le bouton « nouvelle
-      discussion » et l'onglet Commerce ne sont pas développés ici — hors périmètre de la
+      subsiste dans le code et aucune police distante n'est appelee. Les avatars des
+      discussions restent dessines en CSS (<code>clip-path</code>).</li>
+    <li><b>À decider</b> : l'etat vide du fil (aucune publication), le bouton « nouvelle
+      discussion » et l'onglet Commerce ne sont pas developpes ici — hors perimètre de la
       demande.</li>
   </ul>
 </details>
@@ -1422,7 +1422,7 @@ body{
     });
   });
 
-  /* --- Critères du mot de passe, vérifiés en direct --- */
+  /* --- Critères du mot de passe, verifies en direct --- */
   var pw1 = document.getElementById("pw1");
   var rules = {
     len: function (v) { return v.length >= 8; },
@@ -1436,7 +1436,7 @@ body{
       document.querySelectorAll("#rules li").forEach(function (li) {
         var ok = rules[li.dataset.rule](v);
         li.querySelector("img").src = ok ? "assets/check-on.svg" : "assets/check-off.svg";
-        li.setAttribute("aria-label", li.textContent.trim() + (ok ? " : validé" : " : manquant"));
+        li.setAttribute("aria-label", li.textContent.trim() + (ok ? " : valide" : " : manquant"));
       });
     });
   }

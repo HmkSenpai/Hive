@@ -1,7 +1,7 @@
 package com.example.hive.protocol.payload;
 
 /**
- * Payloads liés aux transferts de fichiers et messages vocaux.
+ * Payloads lies aux transferts de fichiers et messages vocaux.
  */
 public final class FilePayloads {
 

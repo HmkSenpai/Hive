@@ -12,7 +12,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.hive.R;
 
-/** Écran provisoire pour les onglets non encore implémentés. */
+/** ecran provisoire pour les onglets non encore implementes. */
 public final class PlaceholderFragment extends Fragment {
 
     private static final String ARG_TITLE = "title";

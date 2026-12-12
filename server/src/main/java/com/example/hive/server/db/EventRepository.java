@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Gestion de la séquence d'événements par utilisateur pour la resynchronisation.
+ * Gestion de la sequence d'evenements par utilisateur pour la resynchronisation.
  */
 public class EventRepository {
 
@@ -117,7 +117,7 @@ public class EventRepository {
                         try {
                             events.add(new EventEnvelope(type, seq, ProtocolJson.parseObject(json)));
                         } catch (ProtocolException e) {
-                            throw new SQLException("Payload d'événement corrompu pour seq=" + seq, e);
+                            throw new SQLException("Payload d'evenement corrompu pour seq=" + seq, e);
                         }
                     }
                 }

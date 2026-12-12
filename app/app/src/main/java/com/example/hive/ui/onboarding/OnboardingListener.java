@@ -2,7 +2,7 @@ package com.example.hive.ui.onboarding;
 
 import com.example.hive.protocol.payload.AuthPayloads;
 
-/** Événements du parcours, reçus par OnboardingActivity. */
+/** evenements du parcours, reçus par OnboardingActivity. */
 public interface OnboardingListener {
     void onIntroContinue();
     void onServerConnected(String address);

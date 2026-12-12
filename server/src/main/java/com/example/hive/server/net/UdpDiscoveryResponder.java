@@ -8,7 +8,7 @@ import java.net.SocketException;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Répondeur UDP permettant aux téléphones sur le réseau local de découvrir le serveur Hive.
+ * Repondeur UDP permettant aux telephones sur le reseau local de decouvrir le serveur Hive.
  */
 public class UdpDiscoveryResponder implements Runnable, AutoCloseable {
 
@@ -30,7 +30,7 @@ public class UdpDiscoveryResponder implements Runnable, AutoCloseable {
     public void run() {
         try (DatagramSocket sock = new DatagramSocket(discoveryPort)) {
             this.socket = sock;
-            ServerLogger.info("UDP", "Découverte locale active sur le port UDP " + discoveryPort);
+            ServerLogger.info("UDP", "Decouverte locale active sur le port UDP " + discoveryPort);
             byte[] buf = new byte[256];
             while (running) {
                 DatagramPacket packet = new DatagramPacket(buf, buf.length);
@@ -46,11 +46,11 @@ public class UdpDiscoveryResponder implements Runnable, AutoCloseable {
             }
         } catch (SocketException e) {
             if (running) {
-                ServerLogger.warn("UDP", "Socket de découverte arrêté : " + e.getMessage());
+                ServerLogger.warn("UDP", "Socket de decouverte arrête : " + e.getMessage());
             }
         } catch (IOException e) {
             if (running) {
-                ServerLogger.error("UDP", "Erreur découverte UDP", e);
+                ServerLogger.error("UDP", "Erreur decouverte UDP", e);
             }
         }
     }

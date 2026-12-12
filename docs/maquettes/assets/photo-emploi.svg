@@ -3,7 +3,7 @@
   <!-- bureau -->
   <rect width="240" height="130" fill="#CFC7B6"/>
 
-  <!-- feuille posée -->
+  <!-- feuille posee -->
   <g transform="rotate(-1.6 120 65)">
     <rect x="26" y="9" width="188" height="112" fill="#FFFFFF"/>
     <rect x="26" y="9" width="188" height="20" fill="#FFB000"/>

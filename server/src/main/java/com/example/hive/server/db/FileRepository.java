@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Accès aux métadonnées des fichiers et messages vocaux stockés sur disque.
+ * Accès aux metadonnees des fichiers et messages vocaux stockes sur disque.
  */
 public class FileRepository {
 

@@ -1,7 +1,7 @@
 package com.example.hive.protocol.model;
 
 /**
- * Pièce jointe (fichier ou message vocal) associée à un message ou une annonce.
+ * Pièce jointe (fichier ou message vocal) associee à un message ou une annonce.
  */
 public class Attachment {
 

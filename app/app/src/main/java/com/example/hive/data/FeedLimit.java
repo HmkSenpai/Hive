@@ -5,15 +5,15 @@ import com.example.hive.protocol.model.FeedPost;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Règle d'affichage du carrousel « Épinglé », issue de la PR contract. */
+/** Règle d'affichage du carrousel « epingle », issue de la PR contract. */
 public final class FeedLimit {
 
-    /** Plafond défini dans protocol.md §5.4 et Protocol.FEED_PINNED_LIMIT. */
+    /** Plafond defini dans protocol.md §5.4 et Protocol.FEED_PINNED_LIMIT. */
     public static final int PINNED_LIMIT = 5;
 
     private FeedLimit() { }
 
-    /** Renvoie au plus {@link #PINNED_LIMIT} publications épinglées, dans leur ordre d'origine. */
+    /** Renvoie au plus {@link #PINNED_LIMIT} publications epinglees, dans leur ordre d'origine. */
     public static List<FeedPost> capPinned(List<FeedPost> posts) {
         List<FeedPost> capped = new ArrayList<>();
         for (FeedPost post : posts) {

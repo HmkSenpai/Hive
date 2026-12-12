@@ -16,8 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Importateur CSV des étudiants (format : {@code matricule,nom,prenom,filiere,niveau,salle}).
- * Crée automatiquement les filières, les salles, les groupes {@code ROOM} et inscrit chaque étudiant.
+ * Importateur CSV des etudiants (format : {@code matricule,nom,prenom,filiere,niveau,salle}).
+ * Cree automatiquement les filières, les salles, les groupes {@code ROOM} et inscrit chaque etudiant.
  */
 public class StudentCsvImporter {
 

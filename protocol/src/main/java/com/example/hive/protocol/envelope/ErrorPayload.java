@@ -1,7 +1,7 @@
 package com.example.hive.protocol.envelope;
 
 /**
- * Détail d'erreur dans une réponse serveur ({@code ok: false}).
+ * Detail d'erreur dans une reponse serveur ({@code ok: false}).
  */
 public class ErrorPayload {
 

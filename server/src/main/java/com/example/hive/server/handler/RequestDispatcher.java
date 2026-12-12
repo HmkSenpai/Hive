@@ -225,7 +225,7 @@ public class RequestDispatcher {
                         System.currentTimeMillis()));
     }
 
-    /** Recherche publique et limitée d'un matricule (pas de mot de passe, pas de jeton). */
+    /** Recherche publique et limitee d'un matricule (pas de mot de passe, pas de jeton). */
     private ResponseEnvelope handleUserLookup(String id, JsonObject payload)
             throws ProtocolException, SQLException, ServerException {
         AuthPayloads.LookupRequest req = ProtocolJson.fromJsonElement(
@@ -258,7 +258,7 @@ public class RequestDispatcher {
         String matricule = req.matricule.trim();
         String rateKey = state.remoteIp + ":" + matricule;
         if (rateLimiter.isBlocked(rateKey)) {
-            throw new ServerException(ErrorCode.TOO_MANY_ATTEMPTS, "Trop de tentatives, réessayez plus tard.");
+            throw new ServerException(ErrorCode.TOO_MANY_ATTEMPTS, "Trop de tentatives, reessayez plus tard.");
         }
 
         AuthRepository.UserRecord record = authRepo.findByMatricule(matricule);
@@ -267,7 +267,7 @@ public class RequestDispatcher {
             throw new ServerException(ErrorCode.UNKNOWN_MATRICULE, "Matricule inconnu.");
         }
         if (!record.activated) {
-            throw new ServerException(ErrorCode.ACTIVATION_REQUIRED, "Compte non activé.");
+            throw new ServerException(ErrorCode.ACTIVATION_REQUIRED, "Compte non active.");
         }
         if (!authRepo.verifyPassword(record, req.password)) {
             rateLimiter.recordFailure(rateKey);
@@ -296,7 +296,7 @@ public class RequestDispatcher {
             throw new ServerException(ErrorCode.UNKNOWN_MATRICULE, "Matricule inconnu.");
         }
         if (record.activated) {
-            throw new ServerException(ErrorCode.FORBIDDEN, "Ce compte est déjà activé.");
+            throw new ServerException(ErrorCode.FORBIDDEN, "Ce compte est dejà active.");
         }
         authRepo.activateAccount(record.user.getId(), req.newPassword);
         auditRepo.log(record.user.getId(), "AUTH_ACTIVATE", "matricule=" + matricule);
@@ -332,7 +332,7 @@ public class RequestDispatcher {
         }
         AuthRepository.UserRecord record = authRepo.findByToken(req.token);
         if (record == null) {
-            throw new ServerException(ErrorCode.TOKEN_INVALID, "Jeton expiré ou invalide.");
+            throw new ServerException(ErrorCode.TOKEN_INVALID, "Jeton expire ou invalide.");
         }
         state.user = record.user;
         state.filiereId = record.filiereId;
@@ -375,7 +375,7 @@ public class RequestDispatcher {
         try {
             group = groupRepo.createUserGroup(req.name.trim(), state.user.getId(), req.memberIds);
         } catch (IllegalArgumentException e) {
-            throw new ServerException(ErrorCode.NOT_FOUND, "Un des membres spécifiés est introuvable.");
+            throw new ServerException(ErrorCode.NOT_FOUND, "Un des membres specifies est introuvable.");
         }
         List<Long> members = groupRepo.listMemberIds(group.getId());
         List<Long> others = withoutUser(members, state.user.getId());
@@ -561,7 +561,7 @@ public class RequestDispatcher {
         FeedTarget target = req.target != null && req.target.getScope() != null ? req.target : FeedTarget.all();
         if ((target.getScope() == TargetScope.FILIERE || target.getScope() == TargetScope.SALLE)
                 && target.getId() == null) {
-            throw new ServerException(ErrorCode.BAD_REQUEST, "target.id requis pour cette portée.");
+            throw new ServerException(ErrorCode.BAD_REQUEST, "target.id requis pour cette portee.");
         }
         String authorLabel = state.user.getPrenom() + " " + state.user.getNom();
         FeedPost post;

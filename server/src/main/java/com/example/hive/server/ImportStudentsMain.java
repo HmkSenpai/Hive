@@ -8,7 +8,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 /**
- * Point d'entrée en ligne de commande pour importer la liste officielle des étudiants.
+ * Point d'entree en ligne de commande pour importer la liste officielle des etudiants.
  */
 public class ImportStudentsMain {
 
@@ -26,9 +26,9 @@ public class ImportStudentsMain {
             StudentCsvImporter.ImportReport report = importer.importFile(csvPath);
             ServerLogger.info(
                     "CSV",
-                    "Import terminé : " + report.imported + " créés, "
+                    "Import termine : " + report.imported + " crees, "
                             + report.updated + " mis à jour, "
-                            + report.roomsCreated + " salles créées.");
+                            + report.roomsCreated + " salles creees.");
         }
     }
 }

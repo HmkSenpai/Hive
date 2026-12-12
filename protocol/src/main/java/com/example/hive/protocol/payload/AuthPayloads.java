@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Payloads liés au handshake et à l'authentification.
+ * Payloads lies au handshake et à l'authentification.
  */
 public final class AuthPayloads {
 
@@ -123,7 +123,7 @@ public final class AuthPayloads {
         }
     }
 
-    /** Réponse publique et limitée à USER_LOOKUP : aucun secret n'est transmis. */
+    /** Reponse publique et limitee à USER_LOOKUP : aucun secret n'est transmis. */
     public static class LookupResponse {
         public boolean found;
         public String matricule;

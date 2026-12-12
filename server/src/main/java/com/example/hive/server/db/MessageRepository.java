@@ -13,7 +13,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Accès aux données des messages et accusés de lecture.
+ * Accès aux donnees des messages et accuses de lecture.
  */
 public class MessageRepository {
 

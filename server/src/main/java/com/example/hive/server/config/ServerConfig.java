@@ -13,7 +13,7 @@ import java.util.Properties;
 import java.util.Set;
 
 /**
- * Configuration du serveur Hive chargée depuis un fichier {@code .properties} ou par défaut.
+ * Configuration du serveur Hive chargee depuis un fichier {@code .properties} ou par defaut.
  */
 public class ServerConfig {
 
@@ -36,8 +36,8 @@ public class ServerConfig {
     }
 
     /**
-     * Chemin de configuration par défaut : {@code server/config.properties} depuis la racine du
-     * dépôt, sinon {@code config.properties} quand on lance depuis le dossier du module serveur.
+     * Chemin de configuration par defaut : {@code server/config.properties} depuis la racine du
+     * depôt, sinon {@code config.properties} quand on lance depuis le dossier du module serveur.
      */
     public static Path defaultConfigPath() {
         Path fromRoot = Paths.get("server", "config.properties");

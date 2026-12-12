@@ -15,7 +15,7 @@ import com.example.hive.R;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Barre de progression en hexagones, animée lors du changement d'étape. */
+/** Barre de progression en hexagones, animee lors du changement d'etape. */
 public final class ProgressHeaderView extends FrameLayout {
 
     private static final int STEPS = 10;
@@ -59,7 +59,7 @@ public final class ProgressHeaderView extends FrameLayout {
         addView(badge);
     }
 
-    /** Met à jour la progression ; l'animation fait défiler le remplissage hexagone par hexagone. */
+    /** Met à jour la progression ; l'animation fait defiler le remplissage hexagone par hexagone. */
     public void setProgress(int percent, boolean animate) {
         int target = Math.round(percent / (100f / STEPS));
         badge.setText(percent + "%");

@@ -147,13 +147,13 @@ class HiveServerIntegrationTest {
                     sendDup.getPayload(), MessagePayloads.SendMessageResponse.class);
             assertEquals(msgRes1.message.getId(), msgRes2.message.getId());
 
-            // Paul reçoit EVT_MESSAGE en temps réel
+            // Paul reçoit EVT_MESSAGE en temps reel
             EventEnvelope evt = paul.awaitEvent(MessageType.EVT_MESSAGE);
             EventPayloads.MessageEvent evtPayload = ProtocolJson.fromJsonElement(
                     evt.getPayload(), EventPayloads.MessageEvent.class);
             assertEquals("Cours à 10h en B2", evtPayload.message.getBody());
 
-            // Paul lit le message puis déconnecte ; Marie envoie un second message pendant son absence
+            // Paul lit le message puis deconnecte ; Marie envoie un second message pendant son absence
             paul.request(MessageType.MESSAGE_READ, "p2",
                     new MessagePayloads.ReadRequest(room.getId(), msgRes1.message.getId()));
             EventEnvelope readEvt = marie.awaitEvent(MessageType.EVT_READ);
@@ -194,7 +194,7 @@ class HiveServerIntegrationTest {
                 assertEquals(1, sr.events.size());
             }
 
-            // Reconnexion depuis un autre client expulse la session précédente de Marie
+            // Reconnexion depuis un autre client expulse la session precedente de Marie
             try (TestClient marie2 = new TestClient("127.0.0.1", port)) {
                 assertTrue(marie2.hello("dev-marie-2").isOk());
                 assertTrue(marie2.request(
@@ -219,7 +219,7 @@ class HiveServerIntegrationTest {
             assertTrue(admin.request(
                     MessageType.AUTH_LOGIN, "al", new AuthPayloads.LoginRequest("ADM001", "secret123")).isOk());
 
-            // Un étudiant ne peut pas publier d'annonce
+            // Un etudiant ne peut pas publier d'annonce
             FeedPayloads.FeedPublishRequest forbiddenPub = new FeedPayloads.FeedPublishRequest();
             forbiddenPub.title = "Fausse alerte";
             forbiddenPub.body = "Test";
@@ -228,9 +228,9 @@ class HiveServerIntegrationTest {
             assertFalse(forbiddenResp.isOk());
             assertEquals(ErrorCode.FORBIDDEN, forbiddenResp.getError().getCode());
 
-            // L'administration publie une annonce -> reçue par l'étudiant
+            // L'administration publie une annonce -> reçue par l'etudiant
             FeedPayloads.FeedPublishRequest pub = new FeedPayloads.FeedPublishRequest();
-            pub.title = "Rentrée";
+            pub.title = "Rentree";
             pub.body = "Bienvenue à tous";
             pub.target = FeedTarget.all();
             pub.urgent = true;
@@ -239,7 +239,7 @@ class HiveServerIntegrationTest {
             EventEnvelope feedEvt = student.awaitEvent(MessageType.EVT_FEED_POST);
             assertNotNull(feedEvt);
 
-            // Sécurité fichiers : .exe refusé et taille > maxFileSize refusée
+            // Securite fichiers : .exe refuse et taille > maxFileSize refusee
             ResponseEnvelope badExt = student.request(
                     MessageType.FILE_UPLOAD_INIT,
                     "fu0",
@@ -290,7 +290,7 @@ class HiveServerIntegrationTest {
             long fileId = ProtocolJson.fromJsonElement(
                     end.getPayload(), FilePayloads.UploadEndResponse.class).fileId;
 
-            // Téléchargement du fichier par l'admin
+            // Telechargement du fichier par l'admin
             ResponseEnvelope dlInit = admin.request(
                     MessageType.FILE_DOWNLOAD_INIT,
                     "fd1",
@@ -362,7 +362,7 @@ class HiveServerIntegrationTest {
         ResponseEnvelope request(String type, String id, Object payload) throws Exception {
             FrameCodec.writeFrame(out, Frame.json(ProtocolJson.toJson(RequestEnvelope.of(type, id, payload))));
             ResponseEnvelope resp = responses.poll(5, TimeUnit.SECONDS);
-            assertNotNull(resp, "Timeout attente réponse pour " + type);
+            assertNotNull(resp, "Timeout attente reponse pour " + type);
             return resp;
         }
 
@@ -378,7 +378,7 @@ class HiveServerIntegrationTest {
                     return evt;
                 }
             }
-            throw new AssertionError("Événement attendu non reçu : " + expectedType);
+            throw new AssertionError("evenement attendu non reçu : " + expectedType);
         }
 
         Frame awaitChunk() throws Exception {

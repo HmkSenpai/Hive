@@ -1,7 +1,7 @@
 package com.example.hive.protocol;
 
 /**
- * Catalogue des types de messages JSON (requêtes/réponses et événements serveur).
+ * Catalogue des types de messages JSON (requêtes/reponses et evenements serveur).
  */
 public final class MessageType {
 
@@ -27,7 +27,7 @@ public final class MessageType {
     public static final String MESSAGE_HISTORY = "MESSAGE_HISTORY";
     public static final String MESSAGE_READ = "MESSAGE_READ";
 
-    // Fil d'actualités
+    // Fil d'actualites
     public static final String FEED_LIST = "FEED_LIST";
     public static final String FEED_PUBLISH = "FEED_PUBLISH";
     public static final String FEED_DELETE = "FEED_DELETE";
@@ -42,7 +42,7 @@ public final class MessageType {
     // Synchronisation
     public static final String SYNC = "SYNC";
 
-    // Événements serveur
+    // evenements serveur
     public static final String EVT_MESSAGE = "EVT_MESSAGE";
     public static final String EVT_GROUP_ADDED = "EVT_GROUP_ADDED";
     public static final String EVT_GROUP_UPDATED = "EVT_GROUP_UPDATED";

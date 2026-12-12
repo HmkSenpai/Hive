@@ -17,7 +17,7 @@ import com.example.hive.data.contract.ResultCallback;
 import com.example.hive.protocol.envelope.ErrorPayload;
 import com.example.hive.protocol.payload.AuthPayloads;
 
-/** Recherche réelle du matricule dans la base du serveur, puis choix du bon écran. */
+/** Recherche reelle du matricule dans la base du serveur, puis choix du bon ecran. */
 public final class MatriculeFragment extends Fragment {
 
     private EditText input;

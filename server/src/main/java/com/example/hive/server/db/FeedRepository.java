@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Accès aux données du fil d'actualités et des accusés de lecture d'annonces.
+ * Accès aux donnees du fil d'actualites et des accuses de lecture d'annonces.
  */
 public class FeedRepository {
 
@@ -178,7 +178,7 @@ public class FeedRepository {
                 ps.setString(1, FeedSource.SCHOOL_SITE.name());
                 ps.setString(2, title);
                 ps.setString(3, body);
-                ps.setString(4, "Site de l'école");
+                ps.setString(4, "Site de l'ecole");
                 ps.setLong(5, publishedAt);
                 ps.setString(6, url);
                 ps.executeUpdate();
@@ -219,6 +219,21 @@ public class FeedRepository {
                 ps.executeUpdate();
             }
             return true;
+        });
+    }
+
+    /** Attache une image déjà stockée à une annonce collectée sur le site de l'école. */
+    public void attachFile(long postId, long fileId) throws SQLException {
+        db.inTransaction(conn -> {
+            String sql = "INSERT OR IGNORE INTO feed_attachments(post_id, file_id, position) "
+                    + "SELECT ?, ?, COALESCE(MAX(position) + 1, 0) FROM feed_attachments WHERE post_id = ?";
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setLong(1, postId);
+                ps.setLong(2, fileId);
+                ps.setLong(3, postId);
+                ps.executeUpdate();
+            }
+            return Boolean.TRUE;
         });
     }
 

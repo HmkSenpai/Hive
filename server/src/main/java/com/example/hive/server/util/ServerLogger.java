@@ -5,7 +5,7 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Journalisation serveur simple et sans données sensibles (aucun mot de passe, jeton ou corps de message).
+ * Journalisation serveur simple et sans donnees sensibles (aucun mot de passe, jeton ou corps de message).
  */
 public final class ServerLogger {
 

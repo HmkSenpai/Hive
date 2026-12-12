@@ -4,10 +4,10 @@ import com.example.hive.protocol.envelope.ErrorPayload;
 import com.example.hive.protocol.payload.AuthPayloads;
 import com.example.hive.protocol.payload.FeedPayloads;
 
-/** Opérations du contrat utilisées par l'app. Implémentées par le client TCP. */
+/** Operations du contrat utilisees par l'app. Implementees par le client TCP. */
 public interface HiveClient {
 
-    /** Découverte UDP : renvoie "hôte:port". */
+    /** Decouverte UDP : renvoie "hôte:port". */
     void discoverServer(ResultCallback<String> callback);
 
     void hello(ResultCallback<AuthPayloads.HelloResponse> callback);

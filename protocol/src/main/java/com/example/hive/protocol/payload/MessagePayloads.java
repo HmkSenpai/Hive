@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Payloads liés à l'envoi et à l'historique des messages.
+ * Payloads lies à l'envoi et à l'historique des messages.
  */
 public final class MessagePayloads {
 

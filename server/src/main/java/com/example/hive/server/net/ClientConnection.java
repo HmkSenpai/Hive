@@ -190,9 +190,9 @@ public class ClientConnection implements Runnable {
         } catch (ServerException se) {
             enqueueJsonResponse(ResponseEnvelope.error("FILE_CHUNK", null, se.getCode(), se.getMessage()));
         } catch (IOException ioe) {
-            ServerLogger.error("FILE", "Erreur écriture morceau", ioe);
+            ServerLogger.error("FILE", "Erreur ecriture morceau", ioe);
             enqueueJsonResponse(ResponseEnvelope.error(
-                    "FILE_CHUNK", null, ErrorCode.INTERNAL, "Erreur d'écriture du fichier."));
+                    "FILE_CHUNK", null, ErrorCode.INTERNAL, "Erreur d'ecriture du fichier."));
         }
     }
 
@@ -210,7 +210,7 @@ public class ClientConnection implements Runnable {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } catch (IOException e) {
-            // Socket déjà fermé ou pair déconnecté : rien de plus à faire.
+            // Socket dejà ferme ou pair deconnecte : rien de plus à faire.
         } finally {
             close();
         }
@@ -220,7 +220,7 @@ public class ClientConnection implements Runnable {
         try {
             enqueue(Frame.json(ProtocolJson.toJson(response)));
         } catch (ProtocolException e) {
-            ServerLogger.error("TCP", "Réponse JSON trop grande", e);
+            ServerLogger.error("TCP", "Reponse JSON trop grande", e);
         }
     }
 
@@ -228,13 +228,13 @@ public class ClientConnection implements Runnable {
         try {
             enqueue(Frame.json(ProtocolJson.toJson(event)));
         } catch (ProtocolException e) {
-            ServerLogger.error("TCP", "Événement JSON trop grand", e);
+            ServerLogger.error("TCP", "evenement JSON trop grand", e);
         }
     }
 
     public void sendEventAndClose(EventEnvelope event) {
         sendEvent(event);
-        // Le writer vide la file puis ferme la connexion : l'événement est bien délivré.
+        // Le writer vide la file puis ferme la connexion : l'evenement est bien delivre.
         outboundQueue.offer(PoisonFrame.INSTANCE);
     }
 
@@ -261,7 +261,7 @@ public class ClientConnection implements Runnable {
             return;
         }
         if (!outboundQueue.offer(frame)) {
-            ServerLogger.warn("TCP", "File d'envoi saturée pour " + sessionState.remoteIp + ", déconnexion.");
+            ServerLogger.warn("TCP", "File d'envoi saturee pour " + sessionState.remoteIp + ", deconnexion.");
             close();
         }
     }

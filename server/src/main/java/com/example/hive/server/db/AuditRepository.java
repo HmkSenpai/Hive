@@ -5,7 +5,7 @@ import java.sql.SQLException;
 import java.sql.Types;
 
 /**
- * Journal d'audit en base de données pour les actions sensibles et d'administration.
+ * Journal d'audit en base de donnees pour les actions sensibles et d'administration.
  */
 public class AuditRepository {
 
@@ -34,7 +34,7 @@ public class AuditRepository {
                 return null;
             });
         } catch (SQLException ignored) {
-            // L'échec de l'audit ne doit pas faire planter l'action principale déjà journalisée.
+            // L'echec de l'audit ne doit pas faire planter l'action principale dejà journalisee.
         }
     }
 }

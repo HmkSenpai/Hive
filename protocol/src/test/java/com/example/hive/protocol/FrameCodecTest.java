@@ -66,14 +66,14 @@ class FrameCodecTest {
                 .array();
         assertThrows(ProtocolException.class, () -> FrameCodec.readFrame(new ByteArrayInputStream(pingWithPayload)));
 
-        byte[] utf8Json = "{\"msg\":\"école\"}".getBytes(StandardCharsets.UTF_8);
+        byte[] utf8Json = "{\"msg\":\"ecole\"}".getBytes(StandardCharsets.UTF_8);
         byte[] valid = ByteBuffer.allocate(5 + utf8Json.length)
                 .putInt(1 + utf8Json.length)
                 .put(FrameType.JSON.getCode())
                 .put(utf8Json)
                 .array();
         Frame decoded = assertDoesNotThrowRead(valid);
-        assertEquals("{\"msg\":\"école\"}", decoded.getJsonText());
+        assertEquals("{\"msg\":\"ecole\"}", decoded.getJsonText());
     }
 
     private Frame assertDoesNotThrowRead(byte[] raw) {

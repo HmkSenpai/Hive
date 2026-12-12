@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Registre des connexions TCP actives par utilisateur et diffusion des événements temps réel.
+ * Registre des connexions TCP actives par utilisateur et diffusion des evenements temps reel.
  */
 public class SessionManager {
 

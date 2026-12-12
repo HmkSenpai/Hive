@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   Hive — prototype du parcours d’entrée
-   Direction : solaire, chaleureuse,illustrée.
-   Un fichier, aucune dépendance, connexions simulées.
+   Hive — prototype du parcours d’entree
+   Direction : solaire, chaleureuse,illustree.
+   Un fichier, aucune dependance, connexions simulees.
    ========================================================= */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -318,7 +318,7 @@ input:focus-visible { outline: none; }
 }
 .device-caption .hex-dot { background: var(--solar); }
 
-/* ---------- téléphone ---------- */
+/* ---------- telephone ---------- */
 
 .device {
   width: 396px;
@@ -459,7 +459,7 @@ input:focus-visible { outline: none; }
   pointer-events: none;
 }
 
-/* ---------- partagé ---------- */
+/* ---------- partage ---------- */
 
 .brand-sm {
   display: inline-flex;
@@ -991,7 +991,7 @@ input:focus-visible { outline: none; }
 }
 
 /* =========================================================
-   Écran 1 — Découverte
+   ecran 1 — Decouverte
    ========================================================= */
 
 .discover-screen .hero {
@@ -1350,7 +1350,7 @@ input:focus-visible { outline: none; }
 .discovery-foot .micro-note { justify-content: flex-end; text-align: right; }
 
 /* =========================================================
-   Écran 2 — Connexion
+   ecran 2 — Connexion
    ========================================================= */
 
 .login-screen .scroll {
@@ -1494,7 +1494,7 @@ input:focus-visible { outline: none; }
 .login-foot { display: flex; flex-direction: column; gap: 9px; padding-top: 1px; }
 
 /* =========================================================
-   Écran 3 — Activation
+   ecran 3 — Activation
    ========================================================= */
 
 .activate-screen .hero {
@@ -1853,7 +1853,7 @@ input:focus-visible { outline: none; }
 }
 
 /* =========================================================
-   Écran bonus — Accueil
+   ecran bonus — Accueil
    ========================================================= */
 
 .home-screen .scroll {
@@ -2669,15 +2669,15 @@ input:focus-visible { outline: none; }
       <span class="brand-tag">Prototype</span>
     </div>
 
-    <nav class="steps" aria-label="Étapes du parcours">
-      <button class="step" type="button" data-go="discover" aria-current="step"><span class="step-num">01</span><span class="step-label">Découverte</span></button>
+    <nav class="steps" aria-label="etapes du parcours">
+      <button class="step" type="button" data-go="discover" aria-current="step"><span class="step-num">01</span><span class="step-label">Decouverte</span></button>
       <button class="step" type="button" data-go="login"><span class="step-num">02</span><span class="step-label">Connexion</span></button>
       <button class="step" type="button" data-go="activate"><span class="step-num">03</span><span class="step-label">Activation</span></button>
-      <button class="step" type="button" data-go="home" title="Épilogue, hors parcours"><span class="step-num">04</span><span class="step-label">Accueil</span></button>
+      <button class="step" type="button" data-go="home" title="epilogue, hors parcours"><span class="step-num">04</span><span class="step-label">Accueil</span></button>
     </nav>
 
     <div class="head-tools">
-      <button class="icon-btn" type="button" id="reset-btn" aria-label="Réinitialiser le parcours" title="Réinitialiser">
+      <button class="icon-btn" type="button" id="reset-btn" aria-label="Reinitialiser le parcours" title="Reinitialiser">
         <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
       </button>
       <button class="icon-btn" type="button" id="theme-btn" aria-label="Passer au thème sombre" aria-pressed="false" title="Thème">
@@ -2710,7 +2710,7 @@ input:focus-visible { outline: none; }
           <div class="camera" aria-hidden="true"></div>
 
           <div class="app" id="app">
-            <!-- 01 · découverte -->
+            <!-- 01 · decouverte -->
             <section class="screen discover-screen" data-screen="discover" aria-labelledby="discover-title">
               <div class="hero on-amber">
                 <div class="app-top">
@@ -2723,12 +2723,12 @@ input:focus-visible { outline: none; }
                   </span>
                   <span class="net-chip is-online" id="net-chip">
                     <i class="hex-dot" aria-hidden="true"></i>
-                    <span id="net-label">Wi-Fi école</span>
+                    <span id="net-label">Wi-Fi ecole</span>
                   </span>
                 </div>
 
                 <div class="hero-art" aria-hidden="true">
-                  <svg viewBox="0 0 260 170" role="img" aria-label="Une école reliée au réseau local">
+                  <svg viewBox="0 0 260 170" role="img" aria-label="Une ecole reliee au reseau local">
                     <ellipse cx="130" cy="151" rx="90" ry="9" fill="#17130D" opacity=".13"/>
                     <rect x="38" y="122" width="6" height="26" rx="3" fill="#17130D" opacity=".8"/>
                     <circle cx="41" cy="116" r="15" fill="#2CB98B"/>
@@ -2766,7 +2766,7 @@ input:focus-visible { outline: none; }
               <div class="scroll">
                 <div class="hero-copy">
                   <p class="eyebrow">Configuration · 01</p>
-                  <h1 id="discover-title" class="display" tabindex="-1">Ton école est <span class="hl">juste ici.</span></h1>
+                  <h1 id="discover-title" class="display" tabindex="-1">Ton ecole est <span class="hl">juste ici.</span></h1>
                   <p class="lead">Le serveur Hive est sur le Wi-Fi du campus. On le trouve pour toi, <strong>sans internet.</strong></p>
                 </div>
 
@@ -2787,7 +2787,7 @@ input:focus-visible { outline: none; }
 
                   <div class="pane" data-discover-pane="found" hidden>
                     <div class="found-top">
-                      <span class="pane-kicker"><i class="hex-dot" aria-hidden="true"></i>Serveur trouvé</span>
+                      <span class="pane-kicker"><i class="hex-dot" aria-hidden="true"></i>Serveur trouve</span>
                       <span class="latency">42 ms</span>
                     </div>
                     <div class="server-ident">
@@ -2798,8 +2798,8 @@ input:focus-visible { outline: none; }
                       </div>
                     </div>
                     <div class="server-meta">
-                      <span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Certificat école</span>
-                      <span><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Réseau local</span>
+                      <span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Certificat ecole</span>
+                      <span><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Reseau local</span>
                     </div>
                     <button class="btn btn-primary" type="button" id="continue-btn">
                       <span class="btn-label">Continuer</span>
@@ -2816,12 +2816,12 @@ input:focus-visible { outline: none; }
                       <span class="offline-ico" aria-hidden="true"><svg class="icon"><use href="#i-wifi-off"/></svg></span>
                       <div>
                         <p class="offline-title">Pas de serveur sur ce Wi-Fi.</p>
-                        <p class="offline-sub">Vérifie que tu es sur le réseau ITT-CAMPUS — pas le Wi-Fi invité — puis réessaie.</p>
+                        <p class="offline-sub">Verifie que tu es sur le reseau ITT-CAMPUS — pas le Wi-Fi invite — puis reessaie.</p>
                       </div>
                     </div>
                     <div class="offline-actions">
                       <button class="btn btn-primary" type="button" id="retry-scan">
-                        <span class="btn-label">Réessayer</span>
+                        <span class="btn-label">Reessayer</span>
                         <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
                       </button>
                       <button class="btn btn-ghost" type="button" id="offline-manual" aria-label="Saisir l'adresse du serveur">
@@ -2836,7 +2836,7 @@ input:focus-visible { outline: none; }
                     <span class="manual-ico" aria-hidden="true"><svg class="icon"><use href="#i-key"/></svg></span>
                     <span class="manual-copy">
                       <span class="manual-title">Entrer l'adresse à la main</span>
-                      <span class="manual-sub">Si la détection automatique est bloquée.</span>
+                      <span class="manual-sub">Si la detection automatique est bloquee.</span>
                     </span>
                     <span class="manual-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
                   </button>
@@ -2857,8 +2857,8 @@ input:focus-visible { outline: none; }
                 </div>
 
                 <div class="discovery-foot">
-                  <button class="link-btn" type="button" data-open-help><svg class="icon" aria-hidden="true"><use href="#i-lifebuoy"/></svg>Aide / Diagnostic réseau</button>
-                  <p class="micro-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Tout reste<br>sur le réseau local.</p>
+                  <button class="link-btn" type="button" data-open-help><svg class="icon" aria-hidden="true"><use href="#i-lifebuoy"/></svg>Aide / Diagnostic reseau</button>
+                  <p class="micro-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Tout reste<br>sur le reseau local.</p>
                 </div>
                 <p class="sr-only" id="discovery-live" aria-live="polite"></p>
               </div>
@@ -2867,7 +2867,7 @@ input:focus-visible { outline: none; }
             <!-- 02 · connexion -->
             <section class="screen login-screen" data-screen="login" aria-labelledby="login-title">
               <div class="app-top">
-                <button class="back-btn" type="button" id="login-back" aria-label="Revenir à la découverte du serveur">
+                <button class="back-btn" type="button" id="login-back" aria-label="Revenir à la decouverte du serveur">
                   <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
                 </button>
                 <span class="top-counter">02 / 03</span>
@@ -2890,7 +2890,7 @@ input:focus-visible { outline: none; }
                 <div class="server-banner">
                   <span class="sb-ico" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>
                   <div class="sb-copy">
-                    <p class="sb-title">Campus ITT <span class="mini">connecté</span></p>
+                    <p class="sb-title">Campus ITT <span class="mini">connecte</span></p>
                     <p class="sb-address"><span data-server-address>192.168.1.10:8443</span></p>
                   </div>
                   <button class="sb-change" type="button" id="change-server">Changer</button>
@@ -2900,18 +2900,18 @@ input:focus-visible { outline: none; }
                   <div class="field">
                     <div class="label-row">
                       <label class="label" for="matricule">Matricule</label>
-                      <span class="label-hint">Carte étudiante</span>
+                      <span class="label-hint">Carte etudiante</span>
                     </div>
                     <div class="input-wrap is-mono">
                       <input id="matricule" name="matricule" type="text" inputmode="text" autocapitalize="characters" autocomplete="username" spellcheck="false" placeholder="21A001" aria-describedby="matricule-hint">
                     </div>
-                    <p class="hint" id="matricule-hint">Le même que sur ta carte d'étudiant.</p>
+                    <p class="hint" id="matricule-hint">Le même que sur ta carte d'etudiant.</p>
                   </div>
 
                   <div class="field">
                     <div class="label-row">
                       <label class="label" for="login-password">Mot de passe</label>
-                      <span class="label-hint">TLS école</span>
+                      <span class="label-hint">TLS ecole</span>
                     </div>
                     <div class="input-wrap has-suffix">
                       <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Ton mot de passe" aria-describedby="login-error">
@@ -2922,7 +2922,7 @@ input:focus-visible { outline: none; }
                   </div>
 
                   <div class="form-extras">
-                    <button class="link-btn" type="button" data-open-forgot>Mot de passe oublié ?</button>
+                    <button class="link-btn" type="button" data-open-forgot>Mot de passe oublie ?</button>
                   </div>
 
                   <div id="login-error" aria-live="polite"></div>
@@ -2945,7 +2945,7 @@ input:focus-visible { outline: none; }
             <section class="screen activate-screen" data-screen="activate" aria-labelledby="activate-title">
               <div class="hero on-amber">
                 <div class="app-top">
-                  <span class="secure-chip"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Session sécurisée</span>
+                  <span class="secure-chip"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Session securisee</span>
                   <span class="top-counter is-dark">03 / 03</span>
                 </div>
                 <div class="activate-hero-row">
@@ -2983,7 +2983,7 @@ input:focus-visible { outline: none; }
                     </div>
                     <span class="identity-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Reconnu</span>
                   </div>
-                  <p class="activation-intro" style="margin-top:8px">Choisis un mot de passe <strong>rien qu'à toi</strong>. Il remplace celui de l'école.</p>
+                  <p class="activation-intro" style="margin-top:8px">Choisis un mot de passe <strong>rien qu'à toi</strong>. Il remplace celui de l'ecole.</p>
                 </div>
 
                 <form class="activation-form" id="activation-form" novalidate>
@@ -3006,7 +3006,7 @@ input:focus-visible { outline: none; }
                       <span class="label-hint">Une seconde fois</span>
                     </div>
                     <div class="input-wrap has-suffix">
-                      <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Répète le mot de passe">
+                      <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Repète le mot de passe">
                       <button class="pw-toggle" type="button" data-pw-toggle="confirm-password" aria-label="Afficher la confirmation">
                         <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
                       </button>
@@ -3052,13 +3052,13 @@ input:focus-visible { outline: none; }
                     </div>
                     <div class="confetti"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span><span class="c5"></span></div>
                   </div>
-                  <p class="success-kicker">Compte activé · 03 / 03</p>
+                  <p class="success-kicker">Compte active · 03 / 03</p>
                   <h1 class="display" tabindex="-1">C'est <span class="hl-cream">prêt</span>,<br>Marie.</h1>
-                  <p class="success-lead">Ton compte est activé. Tu es déjà dans le groupe de ta salle, avec tes camarades.</p>
+                  <p class="success-lead">Ton compte est active. Tu es dejà dans le groupe de ta salle, avec tes camarades.</p>
                   <div class="success-room">
                     <span class="hex-tile" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
                     <div class="sr-copy">
-                      <p class="sr-label">Groupe ajouté</p>
+                      <p class="sr-label">Groupe ajoute</p>
                       <p class="sr-title">ITT2-IR</p>
                       <p class="sr-meta">ITT · L2 · Campus ITT</p>
                     </div>
@@ -3092,7 +3092,7 @@ input:focus-visible { outline: none; }
 
                 <div class="home-hero">
                   <div class="hh-top">
-                    <span class="hh-tag">Campus ITT · synchronisé</span>
+                    <span class="hh-tag">Campus ITT · synchronise</span>
                     <span class="hh-hex" aria-hidden="true"></span>
                   </div>
                   <div class="hh-count">
@@ -3112,11 +3112,11 @@ input:focus-visible { outline: none; }
                 </div>
                 <article class="card pinned-card">
                   <div class="pinned-top">
-                    <span class="pin-tag"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Épinglé</span>
+                    <span class="pin-tag"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>epingle</span>
                     <span class="pinned-time">08:12</span>
                   </div>
                   <h3 class="pinned-title">Reprise des cours lundi, 8h00.</h3>
-                  <p class="pinned-body">La salle ITT2-IR reste la même. Pensez à apporter votre carte étudiante.</p>
+                  <p class="pinned-body">La salle ITT2-IR reste la même. Pensez à apporter votre carte etudiante.</p>
                   <div class="pinned-foot">
                     <span class="pinned-avatar" aria-hidden="true">AD</span>
                     <span class="pinned-author"><strong>Administration</strong> · Salle ITT2-IR</span>
@@ -3132,7 +3132,7 @@ input:focus-visible { outline: none; }
                     <span class="room-avatar a" aria-hidden="true">IR</span>
                     <span class="room-copy">
                       <span class="room-name">ITT2-IR <span class="room-unread">3</span></span>
-                      <span class="room-snippet">Marie : Le cours de réseau est décalé à 10h.</span>
+                      <span class="room-snippet">Marie : Le cours de reseau est decale à 10h.</span>
                     </span>
                     <span class="room-time">09:41</span>
                   </button>
@@ -3140,7 +3140,7 @@ input:focus-visible { outline: none; }
                     <span class="room-avatar b" aria-hidden="true">L2</span>
                     <span class="room-copy">
                       <span class="room-name">Licence 2 · ITT</span>
-                      <span class="room-snippet">Administration : Les emplois du temps sont publiés.</span>
+                      <span class="room-snippet">Administration : Les emplois du temps sont publies.</span>
                     </span>
                     <span class="room-time">Hier</span>
                   </button>
@@ -3210,7 +3210,7 @@ input:focus-visible { outline: none; }
       <p class="device-caption"><span class="hex-dot" aria-hidden="true"></span>Hive · aperçu Android · 392 px</p>
 
       <div class="mobile-states">
-        <span class="ms-label">États</span>
+        <span class="ms-label">etats</span>
         <div class="chips" data-chips></div>
       </div>
     </div>
@@ -3218,14 +3218,14 @@ input:focus-visible { outline: none; }
     <aside class="rail" aria-label="Notes de conception">
       <div class="rail-inner">
         <div>
-          <span class="rail-step" id="rail-step">Étape 01 · 03</span>
+          <span class="rail-step" id="rail-step">etape 01 · 03</span>
           <h2 id="rail-title">L'accueil qui rassure</h2>
-          <p class="rail-desc" id="rail-desc">Une illustration solaire, le réseau lisible et le serveur trouvé sans effort. La saisie manuelle reste discrète, pour les réseaux capricieux.</p>
+          <p class="rail-desc" id="rail-desc">Une illustration solaire, le reseau lisible et le serveur trouve sans effort. La saisie manuelle reste discrète, pour les reseaux capricieux.</p>
         </div>
 
         <div class="rail-block" id="rail-states-block">
           <div class="rail-block-head">
-            <h3>États à explorer</h3>
+            <h3>etats à explorer</h3>
             <span class="mono">cliquables</span>
           </div>
           <div class="chips" data-chips></div>
@@ -3263,7 +3263,7 @@ input:focus-visible { outline: none; }
           </div>
         </div>
 
-        <p class="rail-foot">Prototype statique — réseau, chargements et erreurs simulés. Aucune requête ne quitte la page.</p>
+        <p class="rail-foot">Prototype statique — reseau, chargements et erreurs simules. Aucune requête ne quitte la page.</p>
       </div>
     </aside>
   </main>
@@ -3281,46 +3281,46 @@ input:focus-visible { outline: none; }
 
   const META = {
     discover: {
-      step: "Étape 01 / 03",
+      step: "etape 01 / 03",
       title: "L'accueil qui rassure",
-      desc: "Une illustration solaire, le réseau lisible et le serveur trouvé sans effort. La saisie manuelle reste discrète, pour les réseaux capricieux.",
+      desc: "Une illustration solaire, le reseau lisible et le serveur trouve sans effort. La saisie manuelle reste discrète, pour les reseaux capricieux.",
       notes: [
-        "Le réseau et le serveur avant les identifiants.",
-        "Un seul CTA noir, une seule décision.",
+        "Le reseau et le serveur avant les identifiants.",
+        "Un seul CTA noir, une seule decision.",
         "L'erreur dit quoi faire — Wi-Fi, VLAN, adresse — jamais de jargon."
       ],
       chips: [
         ["scan", "Recherche"],
-        ["found", "Trouvé"],
-        ["offline", "Hors réseau"],
+        ["found", "Trouve"],
+        ["offline", "Hors reseau"],
         ["invalid", "Format"],
         ["unreachable", "Injoignable"]
       ]
     },
     login: {
-      step: "Étape 02 / 03",
+      step: "etape 02 / 03",
       title: "Reconnaître, pas interroger",
       desc: "Un grand bonjour, deux champs, le serveur toujours visible. Les erreurs restent humaines et n'exposent rien de technique.",
       notes: [
-        "Le serveur connecté reste rappelé au-dessus du formulaire.",
-        "Trois erreurs sobres : identifiants, compte non importé, tentatives limitées.",
-        "Le CTA garde sa largeur pendant le chargement TLS simulé."
+        "Le serveur connecte reste rappele au-dessus du formulaire.",
+        "Trois erreurs sobres : identifiants, compte non importe, tentatives limitees.",
+        "Le CTA garde sa largeur pendant le chargement TLS simule."
       ],
       chips: [
-        ["idle", "Défaut"],
+        ["idle", "Defaut"],
         ["loading", "Chargement"],
         ["invalid", "Identifiants"],
         ["locked", "Tentatives"]
       ]
     },
     activate: {
-      step: "Étape 03 / 03",
-      title: "Une étape, pas un formulaire",
-      desc: "L'identité est confirmée, la checklist se remplit en douceur et la salle est annoncée avant même l'entrée dans Hive.",
+      step: "etape 03 / 03",
+      title: "Une etape, pas un formulaire",
+      desc: "L'identite est confirmee, la checklist se remplit en douceur et la salle est annoncee avant même l'entree dans Hive.",
       notes: [
-        "Prénom, nom et matricule confirment le bon compte.",
+        "Prenom, nom et matricule confirment le bon compte.",
         "Trois critères visibles, sans compteur ni jargon.",
-        "L'affectation automatique à la salle est annoncée dès l'activation."
+        "L'affectation automatique à la salle est annoncee dès l'activation."
       ],
       chips: [
         ["form", "Formulaire"],
@@ -3330,11 +3330,11 @@ input:focus-visible { outline: none; }
       ]
     },
     home: {
-      step: "Épilogue",
+      step: "epilogue",
       title: "Bienvenue chez toi",
-      desc: "Aperçu de la destination après activation : fil, groupe de salle et raccourcis. Cet écran dépasse les trois étapes, il relie le parcours à l'usage quotidien.",
+      desc: "Aperçu de la destination après activation : fil, groupe de salle et raccourcis. Cet ecran depasse les trois etapes, il relie le parcours à l'usage quotidien.",
       notes: [
-        "Le groupe ITT2-IR apparaît immédiatement après activation.",
+        "Le groupe ITT2-IR apparaît immediatement après activation.",
         "Même langage : soleil, encre, cartes arrondies, hexagones rares.",
         "Le fil et la messagerie restent des aperçus de concept."
       ],
@@ -3345,30 +3345,30 @@ input:focus-visible { outline: none; }
   const SHEETS = {
     help: {
       kicker: "Aide",
-      title: "Diagnostic réseau",
+      title: "Diagnostic reseau",
       done: "J’ai compris",
       html: `
-        <p class="sheet-intro">Trois causes fréquentes quand le serveur reste introuvable.</p>
+        <p class="sheet-intro">Trois causes frequentes quand le serveur reste introuvable.</p>
         <ol class="diag-list">
           <li>
             <span class="diag-num" aria-hidden="true">01</span>
             <div>
               <p class="diag-title">Le bon Wi-Fi</p>
-              <p>Sélectionnez le réseau de l’école. Android peut basculer sur les données mobiles si ce Wi-Fi n’a pas internet.</p>
+              <p>Selectionnez le reseau de l’ecole. Android peut basculer sur les donnees mobiles si ce Wi-Fi n’a pas internet.</p>
             </div>
           </li>
           <li>
             <span class="diag-num" aria-hidden="true">02</span>
             <div>
-              <p class="diag-title">Isolation du réseau</p>
-              <p>Le Wi-Fi isole peut-être les appareils. Le serveur doit être joignable depuis le VLAN des étudiants.</p>
+              <p class="diag-title">Isolation du reseau</p>
+              <p>Le Wi-Fi isole peut-être les appareils. Le serveur doit être joignable depuis le VLAN des etudiants.</p>
             </div>
           </li>
           <li>
             <span class="diag-num" aria-hidden="true">03</span>
             <div>
               <p class="diag-title">Certificat TLS</p>
-              <p>Hive fait confiance au certificat de l’école. Si l’erreur persiste, signalez l’adresse du serveur à l’administration.</p>
+              <p>Hive fait confiance au certificat de l’ecole. Si l’erreur persiste, signalez l’adresse du serveur à l’administration.</p>
             </div>
           </li>
         </ol>
@@ -3380,15 +3380,15 @@ input:focus-visible { outline: none; }
     },
     forgot: {
       kicker: "Assistance",
-      title: "Mot de passe oublié ?",
+      title: "Mot de passe oublie ?",
       done: "Fermer",
       html: `
-        <p class="sheet-intro">Présentez-vous au secrétariat avec votre matricule ou contactez l’administration de l’école. Le mot de passe sera réinitialisé sur le serveur Hive.</p>
+        <p class="sheet-intro">Presentez-vous au secretariat avec votre matricule ou contactez l’administration de l’ecole. Le mot de passe sera reinitialise sur le serveur Hive.</p>
         <div class="server-pin">
           <span class="hex-dot" aria-hidden="true"></span>
           <span>Matricule · 21A001</span>
         </div>
-        <p class="hint">Aucun e-mail n’est nécessaire : tout se passe sur le réseau local.</p>
+        <p class="hint">Aucun e-mail n’est necessaire : tout se passe sur le reseau local.</p>
       `
     }
   };
@@ -3473,7 +3473,7 @@ input:focus-visible { outline: none; }
     state.networkOnline = online;
     netChip.classList.toggle("is-online", online);
     netChip.classList.toggle("is-offline", !online);
-    netLabel.textContent = online ? "Wi-Fi école" : "Hors réseau";
+    netLabel.textContent = online ? "Wi-Fi ecole" : "Hors reseau";
   };
 
   const updateAddresses = () => {
@@ -3526,7 +3526,7 @@ input:focus-visible { outline: none; }
     });
 
     const liveRegion = $(".mobile-states");
-    if (liveRegion) liveRegion.setAttribute("aria-label", `États de démonstration — ${meta.title}`);
+    if (liveRegion) liveRegion.setAttribute("aria-label", `etats de demonstration — ${meta.title}`);
   };
 
   const goTo = (name, options = {}) => {
@@ -3586,17 +3586,17 @@ input:focus-visible { outline: none; }
     setDiscoverMode("scan");
     state.chips.discover = "scan";
     syncChips();
-    discoveryLive.textContent = "Recherche du serveur sur le Wi-Fi de l’école.";
+    discoveryLive.textContent = "Recherche du serveur sur le Wi-Fi de l’ecole.";
     later("scan", () => {
       if (!state.networkOnline) return;
       setDiscoverMode("found");
       state.chips.discover = "found";
       syncChips();
-      discoveryLive.textContent = "Serveur Hive Campus ITT détecté sur le réseau local.";
+      discoveryLive.textContent = "Serveur Hive Campus ITT detecte sur le reseau local.";
     }, 2400);
   };
 
-  /* ---------- découverte : saisie manuelle ---------- */
+  /* ---------- decouverte : saisie manuelle ---------- */
 
   const setManual = (open) => {
     manualToggle.setAttribute("aria-expanded", String(open));
@@ -3659,8 +3659,8 @@ input:focus-visible { outline: none; }
         state.chips.discover = "found";
         syncChips();
         setManual(false);
-        discoveryLive.textContent = "Serveur joignable sur le réseau local.";
-        showToast("Serveur joignable · certificat école vérifié");
+        discoveryLive.textContent = "Serveur joignable sur le reseau local.";
+        showToast("Serveur joignable · certificat ecole verifie");
       } else {
         state.chips.discover = "unreachable";
         syncChips();
@@ -3669,10 +3669,10 @@ input:focus-visible { outline: none; }
             <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
             <div class="alert-copy">
               <p class="alert-title">Serveur injoignable</p>
-              <p class="alert-body">Vérifiez que vous êtes sur le bon Wi-Fi ou le VLAN de l’école, puis réessayez.</p>
+              <p class="alert-body">Verifiez que vous êtes sur le bon Wi-Fi ou le VLAN de l’ecole, puis reessayez.</p>
               <div class="alert-actions">
-                <button class="link-btn" type="button" data-retry-address>Réessayer</button>
-                <button class="link-btn" type="button" data-open-help>Diagnostic réseau</button>
+                <button class="link-btn" type="button" data-retry-address>Reessayer</button>
+                <button class="link-btn" type="button" data-open-help>Diagnostic reseau</button>
               </div>
             </div>
           </div>`;
@@ -3699,7 +3699,7 @@ input:focus-visible { outline: none; }
           <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
           <div class="alert-copy">
             <p class="alert-title">Identifiants invalides</p>
-            <p class="alert-body">Vérifiez votre matricule et votre mot de passe. Si votre compte n’a pas encore été importé, contactez l’administration.</p>
+            <p class="alert-body">Verifiez votre matricule et votre mot de passe. Si votre compte n’a pas encore ete importe, contactez l’administration.</p>
           </div>
         </div>`;
     }
@@ -3707,8 +3707,8 @@ input:focus-visible { outline: none; }
       <div class="alert" role="alert">
         <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
         <div class="alert-copy">
-          <p class="alert-title">Tentatives limitées</p>
-          <p class="alert-body">Trop de tentatives de connexion. Réessayez dans 5 minutes ou contactez l’administration avec votre matricule.</p>
+          <p class="alert-title">Tentatives limitees</p>
+          <p class="alert-body">Trop de tentatives de connexion. Reessayez dans 5 minutes ou contactez l’administration avec votre matricule.</p>
           <div class="alert-actions">
             <button class="link-btn" type="button" data-open-forgot>Contacter l’administration</button>
           </div>
@@ -3865,7 +3865,7 @@ input:focus-visible { outline: none; }
       confirmPassword.value = "";
       state.activateMode = "success";
       setActivateMode("success");
-      showToast("Compte activé · groupe ITT2-IR ajouté");
+      showToast("Compte active · groupe ITT2-IR ajoute");
     }, 1500);
   };
 
@@ -3925,7 +3925,7 @@ input:focus-visible { outline: none; }
     }
   };
 
-  /* ---------- réinitialisation ---------- */
+  /* ---------- reinitialisation ---------- */
 
   const resetPasswordToggles = () => {
     $$("[data-pw-toggle]").forEach((btn) => {
@@ -3982,10 +3982,10 @@ input:focus-visible { outline: none; }
     state.chips.activate = "form";
     goTo("discover");
     startScan();
-    showToast("Parcours réinitialisé");
+    showToast("Parcours reinitialise");
   };
 
-  /* ---------- événements ---------- */
+  /* ---------- evenements ---------- */
 
   $$(".step").forEach((btn) => {
     btn.addEventListener("click", () => goTo(btn.dataset.go));
@@ -4028,7 +4028,7 @@ input:focus-visible { outline: none; }
   matricule.addEventListener("input", () => {
     const caret = matricule.selectionStart;
     matricule.value = matricule.value.toUpperCase().replace(/\s+/g, "");
-    try { matricule.setSelectionRange(caret, caret); } catch (e) { /* champ non focalisé */ }
+    try { matricule.setSelectionRange(caret, caret); } catch (e) { /* champ non focalise */ }
     if (state.loginMode === "invalid") setLoginMode("idle");
     refreshLoginButton();
   });
@@ -4141,7 +4141,7 @@ input:focus-visible { outline: none; }
     if (retry) { runManualTest(); return; }
 
     const homeTab = event.target.closest("[data-home-tab]");
-    if (homeTab) { showToast("Aperçu limité au parcours d’entrée."); return; }
+    if (homeTab) { showToast("Aperçu limite au parcours d’entree."); return; }
   });
 
   $("#sheet-close").addEventListener("click", () => closeSheet());
@@ -4151,7 +4151,7 @@ input:focus-visible { outline: none; }
     if (event.key === "Escape" && state.sheetOpen) closeSheet();
   });
 
-  /* ---------- démarrage ---------- */
+  /* ---------- demarrage ---------- */
 
   updateClock();
   setInterval(updateClock, 30000);

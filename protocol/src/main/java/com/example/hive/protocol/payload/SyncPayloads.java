@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Payloads liés à la synchronisation incrémentale.
+ * Payloads lies à la synchronisation incrementale.
  */
 public final class SyncPayloads {
 

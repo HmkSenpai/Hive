@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Article ou annonce du fil d'actualités.
+ * Article ou annonce du fil d'actualites.
  */
 public class FeedPost {
 

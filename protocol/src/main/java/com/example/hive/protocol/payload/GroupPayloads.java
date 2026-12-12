@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Payloads liés aux groupes et à la recherche d'utilisateurs.
+ * Payloads lies aux groupes et à la recherche d'utilisateurs.
  */
 public final class GroupPayloads {
 

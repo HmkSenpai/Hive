@@ -16,7 +16,7 @@ import com.example.hive.protocol.envelope.ErrorPayload;
 import com.example.hive.protocol.model.User;
 import com.example.hive.protocol.payload.AuthPayloads;
 
-/** Parcours dynamique : découverte → matricule → connexion/activation → profil → accueil. */
+/** Parcours dynamique : decouverte → matricule → connexion/activation → profil → accueil. */
 public final class OnboardingActivity extends AppCompatActivity implements OnboardingListener {
 
     private HiveClient client;

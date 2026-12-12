@@ -8,7 +8,7 @@ import java.nio.file.Paths;
 import java.util.concurrent.CountDownLatch;
 
 /**
- * Point d'entrée principal du serveur Hive.
+ * Point d'entree principal du serveur Hive.
  */
 public class ServerMain {
 

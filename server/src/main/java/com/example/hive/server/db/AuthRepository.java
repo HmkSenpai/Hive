@@ -16,7 +16,7 @@ import java.util.List;
 import org.mindrot.jbcrypt.BCrypt;
 
 /**
- * Accès aux données utilisateurs et sessions d'authentification.
+ * Accès aux donnees utilisateurs et sessions d'authentification.
  */
 public class AuthRepository {
 
@@ -45,7 +45,7 @@ public class AuthRepository {
         return db.query(conn -> findUserByColumn(conn, "matricule", matricule));
     }
 
-    /** Informations publiques d'un étudiant, sans mot de passe ni jeton (USER_LOOKUP). */
+    /** Informations publiques d'un etudiant, sans mot de passe ni jeton (USER_LOOKUP). */
     public static final class LookupResult {
         public final boolean found;
         public final String matricule;
@@ -305,6 +305,17 @@ public class AuthRepository {
                 }
             }
             return ids;
+        });
+    }
+
+    /** Identifiant d'un compte existant pour rattacher les images importées par le collecteur. */
+    public Long findFirstUserId() throws SQLException {
+        return db.query(conn -> {
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "SELECT id FROM users ORDER BY id LIMIT 1");
+                 ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getLong(1) : null;
+            }
         });
     }
 

@@ -1,7 +1,7 @@
 package com.example.hive.protocol.model;
 
 /**
- * Cible d'une annonce du fil d'actualités (école, filière ou salle).
+ * Cible d'une annonce du fil d'actualites (ecole, filière ou salle).
  */
 public class FeedTarget {
 

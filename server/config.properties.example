@@ -5,7 +5,7 @@ server.version=0.1.0
 server.tcp.port=5050
 server.discovery.port=5051
 
-# Base de données SQLite et stockage des fichiers/vocaux
+# Base de donnees SQLite et stockage des fichiers/vocaux
 server.db.path=data/hive.db
 server.storage.dir=storage
 
@@ -13,11 +13,11 @@ server.storage.dir=storage
 server.file.chunkSize=32768
 server.file.maxSize=10485760
 
-# Collecteur du site de l'école (laisser vide pour désactiver)
-server.collector.url=
+# Flux RSS des actualites de l'ecole (laisser vide pour desactiver)
+server.collector.url=https://e-supptic.cm/feed/
 server.collector.intervalMinutes=30
 
-# Sécurité / limitation de débit
+# Securite / limitation de debit
 server.auth.maxAttempts=5
 server.auth.lockoutMs=300000
 server.sync.maxEvents=500

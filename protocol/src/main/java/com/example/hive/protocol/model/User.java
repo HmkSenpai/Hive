@@ -1,7 +1,7 @@
 package com.example.hive.protocol.model;
 
 /**
- * Représentation d'un utilisateur (étudiant, délégué, conseil, administration).
+ * Representation d'un utilisateur (etudiant, delegue, conseil, administration).
  */
 public class User {
 

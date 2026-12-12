@@ -1,7 +1,7 @@
 package com.example.hive.protocol.model;
 
 /**
- * Types de messages échangés dans un groupe.
+ * Types de messages echanges dans un groupe.
  */
 public enum MessageKind {
     TEXT,

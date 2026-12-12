@@ -1,6 +1,7 @@
 package com.example.hive.ui;
 
 import android.content.SharedPreferences;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -20,6 +21,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.hive.MainActivity;
 import com.example.hive.R;
+import com.example.hive.ui.article.ArticleActivity;
 import com.example.hive.data.FeedLimit;
 import com.example.hive.data.FeedRepository;
 import com.example.hive.data.contract.ResultCallback;
@@ -33,7 +35,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Écran 6 : fil d'actualités alimenté par FEED_LIST. */
+/** ecran 6 : fil d'actualites alimente par FEED_LIST. */
 public final class FeedFragment extends Fragment {
 
     private static final int FILTER_ALL = 0;
@@ -118,6 +120,17 @@ public final class FeedFragment extends Fragment {
         return view;
     }
 
+    private void openArticle(FeedPost post) {
+        Intent intent = new Intent(requireContext(), ArticleActivity.class);
+        intent.putExtra("postId", post.getId());
+        intent.putExtra("title", post.getTitle());
+        intent.putExtra("body", post.getBody());
+        if (post.getAttachments() != null && !post.getAttachments().isEmpty()) {
+            intent.putExtra("fileId", post.getAttachments().get(0).getFileId());
+        }
+        startActivity(intent);
+    }
+
     private static TargetScope scopeOf(FeedPost post) {
         return post.getTarget() == null ? TargetScope.ALL : post.getTarget().getScope();
     }
@@ -199,8 +212,7 @@ public final class FeedFragment extends Fragment {
                 RelativeTime.format(post.getPublishedAt()));
         ((TextView) card.findViewById(R.id.pinnedTitle)).setText(post.getTitle());
         ((TextView) card.findViewById(R.id.pinnedBody)).setText(post.getBody());
-        card.findViewById(R.id.pinnedLink).setOnClickListener(v -> Toast.makeText(
-                requireContext(), R.string.feed_soon, Toast.LENGTH_SHORT).show());
+        card.findViewById(R.id.pinnedLink).setOnClickListener(v -> openArticle(post));
     }
 
     private void renderDots() {
@@ -281,8 +293,7 @@ public final class FeedFragment extends Fragment {
                     RelativeTime.format(post.getPublishedAt()));
             ((TextView) row.findViewById(R.id.annTitle)).setText(post.getTitle());
             ((TextView) row.findViewById(R.id.annBody)).setText(post.getBody());
-            row.findViewById(R.id.annLink).setOnClickListener(v -> Toast.makeText(
-                    requireContext(), R.string.feed_soon, Toast.LENGTH_SHORT).show());
+            row.findViewById(R.id.annLink).setOnClickListener(v -> openArticle(post));
             announcementList.addView(row);
         }
     }

@@ -28,7 +28,7 @@ dependencies {
 
 tasks.register<JavaExec>("importStudents") {
     group = "application"
-    description = "Importe les étudiants depuis un fichier CSV"
+    description = "Importe les etudiants depuis un fichier CSV"
     classpath = sourceSets.main.get().runtimeClasspath
     mainClass.set("com.example.hive.server.ImportStudentsMain")
 }

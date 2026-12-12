@@ -1,6 +1,6 @@
 package com.hive.protocol;
 
-/** Types de requêtes, réponses et événements du contrat (protocol.md §5 et §6). */
+/** Types de requêtes, reponses et evenements du contrat (protocol.md §5 et §6). */
 public enum MessageType {
     HELLO, AUTH_LOGIN, AUTH_ACTIVATE, AUTH_RESUME, AUTH_LOGOUT,
     GROUP_LIST, GROUP_CREATE, GROUP_MEMBERS, GROUP_ADD_MEMBER, GROUP_LEAVE,

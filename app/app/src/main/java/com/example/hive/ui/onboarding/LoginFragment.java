@@ -16,7 +16,7 @@ import com.example.hive.data.contract.ResultCallback;
 import com.example.hive.protocol.envelope.ErrorPayload;
 import com.example.hive.protocol.payload.AuthPayloads;
 
-/** Connexion d'un compte déjà activé (AUTH_LOGIN du contrat). */
+/** Connexion d'un compte dejà active (AUTH_LOGIN du contrat). */
 public final class LoginFragment extends Fragment {
 
     @Nullable

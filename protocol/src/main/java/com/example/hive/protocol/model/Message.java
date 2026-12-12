@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Message échangé dans un groupe ou une conversation directe.
+ * Message echange dans un groupe ou une conversation directe.
  */
 public class Message {
 

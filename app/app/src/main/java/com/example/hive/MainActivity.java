@@ -15,7 +15,7 @@ import com.example.hive.ui.FeedFragment;
 import com.example.hive.ui.PlaceholderFragment;
 import com.example.hive.ui.onboarding.OnboardingActivity;
 
-/** Hôte des trois onglets : Actualités, Discussions, Commerce. */
+/** Hôte des trois onglets : Actualites, Discussions, Commerce. */
 public class MainActivity extends AppCompatActivity {
 
     private TcpHiveClient client;

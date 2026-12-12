@@ -1,7 +1,7 @@
 package com.example.hive.protocol;
 
 /**
- * Codes d'erreur standardisés renvoyés par le serveur.
+ * Codes d'erreur standardises renvoyes par le serveur.
  */
 public final class ErrorCode {
 

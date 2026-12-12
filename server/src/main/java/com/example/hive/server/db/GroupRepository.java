@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Accès aux données des groupes, conversations directes et membres.
+ * Accès aux donnees des groupes, conversations directes et membres.
  */
 public class GroupRepository {
 

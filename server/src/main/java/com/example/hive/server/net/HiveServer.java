@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Serveur TCP principal Hive : accepte les connexions clients, gère la base SQLite,
- * les transferts de fichiers, la découverte UDP et la collecte du site de l'école.
+ * les transferts de fichiers, la decouverte UDP et la collecte du site de l'ecole.
  */
 public class HiveServer implements AutoCloseable {
 
@@ -86,7 +86,7 @@ public class HiveServer implements AutoCloseable {
             return;
         }
         serverSocket = new ServerSocket(config.getTcpPort());
-        ServerLogger.info("SERVER", "Serveur Hive démarré sur le port TCP " + getPort());
+        ServerLogger.info("SERVER", "Serveur Hive demarre sur le port TCP " + getPort());
 
         acceptThread = new Thread(this::acceptLoop, "hive-accept");
         acceptThread.start();
@@ -101,7 +101,8 @@ public class HiveServer implements AutoCloseable {
 
         if (config.getSchoolSiteUrl() != null && !config.getSchoolSiteUrl().isBlank()) {
             siteCollector = new SchoolSiteCollector(
-                    config.getSchoolSiteUrl(), feedRepo, authRepo, sessionManager);
+                    config.getSchoolSiteUrl(), feedRepo, authRepo, sessionManager,
+                    fileRepo, config.getStorageDir());
             long intervalMin = Math.max(1, config.getCollectorIntervalMinutes());
             scheduler.scheduleAtFixedRate(
                     siteCollector::collectOnceSafe, 0, intervalMin, TimeUnit.MINUTES);
@@ -158,6 +159,6 @@ public class HiveServer implements AutoCloseable {
             database.close();
         } catch (SQLException ignored) {
         }
-        ServerLogger.info("SERVER", "Serveur Hive arrêté.");
+        ServerLogger.info("SERVER", "Serveur Hive arrête.");
     }
 }

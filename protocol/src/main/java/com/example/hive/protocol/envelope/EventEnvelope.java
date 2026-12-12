@@ -5,7 +5,7 @@ import com.example.hive.protocol.ProtocolJson;
 import com.google.gson.JsonObject;
 
 /**
- * Enveloppe d'événement poussé par le serveur vers le client (sans requête).
+ * Enveloppe d'evenement pousse par le serveur vers le client (sans requête).
  */
 public class EventEnvelope {
 

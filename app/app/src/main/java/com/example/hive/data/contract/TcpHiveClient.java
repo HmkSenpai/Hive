@@ -13,15 +13,21 @@ import com.example.hive.protocol.envelope.RequestEnvelope;
 import com.example.hive.protocol.envelope.ResponseEnvelope;
 import com.example.hive.protocol.payload.AuthPayloads;
 import com.example.hive.protocol.payload.FeedPayloads;
+import com.example.hive.protocol.payload.FilePayloads;
 
+import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
@@ -29,6 +35,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
 
 /** Client TCP conforme à protocol.md, utilisant les classes du module protocol. */
 public final class TcpHiveClient implements HiveClient {
@@ -40,6 +47,8 @@ public final class TcpHiveClient implements HiveClient {
     private final ExecutorService executor = Executors.newCachedThreadPool();
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Map<String, Pending> pending = new ConcurrentHashMap<>();
+    private final Map<Integer, DownloadSession> downloads = new ConcurrentHashMap<>();
+    private final Map<Integer, List<byte[]>> earlyChunks = new ConcurrentHashMap<>();
     private final AtomicLong ids = new AtomicLong();
 
     private Socket socket;
@@ -51,25 +60,80 @@ public final class TcpHiveClient implements HiveClient {
     private volatile long lastSeq;
     private volatile Runnable sessionExpiredListener;
 
-    /** Client sans adresse : sert uniquement à la découverte UDP. */
+    /** Client sans adresse : sert uniquement à la decouverte UDP. */
     public TcpHiveClient() {
         this(null);
     }
 
-    /** Client connecté à "hôte:port". */
+    /** Client connecte à "hôte:port". */
     public TcpHiveClient(String address) {
         this.address = address;
     }
 
-    /** Jeton de session rejoué automatiquement sur chaque nouvelle connexion TCP. */
+    /** Jeton de session rejoue automatiquement sur chaque nouvelle connexion TCP. */
     public void setSession(String token, long lastSeq) {
         this.sessionToken = token;
         this.lastSeq = lastSeq;
     }
 
-    /** Notifié sur le thread principal quand le jeton stocké n'est plus valide. */
+    /** Notifie sur le thread principal quand le jeton stocke n'est plus valide. */
     public void setSessionExpiredListener(Runnable listener) {
         this.sessionExpiredListener = listener;
+    }
+
+    /** Telecharge un fichier du serveur (image d'article) via FILE_DOWNLOAD_INIT + FILE_CHUNK. */
+    public void downloadFile(long fileId, File target, ResultCallback<File> callback) {
+        executor.execute(() -> {
+            try {
+                ensureConnected();
+                FilePayloads.DownloadInitResponse init = awaitRequest(
+                        MessageType.FILE_DOWNLOAD_INIT,
+                        new FilePayloads.DownloadInitRequest(fileId, 0),
+                        FilePayloads.DownloadInitResponse.class);
+                DownloadSession session = new DownloadSession(init.chunkCount, target, callback);
+                synchronized (downloads) {
+                    downloads.put(init.transferId, session);
+                    List<byte[]> buffered = earlyChunks.remove(init.transferId);
+                    if (buffered != null) {
+                        for (byte[] chunk : buffered) {
+                            acceptChunk(session, chunk);
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                fail(callback, e);
+            }
+        });
+    }
+
+    private static final class DownloadSession {
+        final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        final int chunkCount;
+        final File target;
+        final ResultCallback<File> callback;
+        int received;
+
+        DownloadSession(int chunkCount, File target, ResultCallback<File> callback) {
+            this.chunkCount = chunkCount;
+            this.target = target;
+            this.callback = callback;
+        }
+    }
+
+    private void acceptChunk(DownloadSession session, byte[] data) {
+        session.bytes.write(data, 0, data.length);
+        session.received++;
+        if (session.received < session.chunkCount) {
+            return;
+        }
+        try (FileOutputStream out = new FileOutputStream(session.target)) {
+            session.bytes.writeTo(out);
+            File result = session.target;
+            main.post(() -> session.callback.onSuccess(result));
+        } catch (IOException e) {
+            main.post(() -> session.callback.onError(
+                    new ErrorPayload("INTERNAL", e.getMessage())));
+        }
     }
 
     @Override
@@ -89,7 +153,7 @@ public final class TcpHiveClient implements HiveClient {
                 String text = new String(reply.getData(), 0, reply.getLength(),
                         StandardCharsets.UTF_8).trim();
                 if (!text.startsWith(DISCOVER_PREFIX)) {
-                    throw new IOException("Réponse de découverte invalide : " + text);
+                    throw new IOException("Reponse de decouverte invalide : " + text);
                 }
                 String[] parts = text.split(":");
                 String host = reply.getAddress().getHostAddress();
@@ -152,6 +216,10 @@ public final class TcpHiveClient implements HiveClient {
                 socket.close();
             }
         } catch (IOException ignored) {
+        }
+        synchronized (downloads) {
+            downloads.clear();
+            earlyChunks.clear();
         }
         executor.shutdownNow();
     }
@@ -229,7 +297,7 @@ public final class TcpHiveClient implements HiveClient {
         }
     }
 
-    /** Envoie une requête de handshake et attend son accusé ou son erreur. */
+    /** Envoie une requête de handshake et attend son accuse ou son erreur. */
     private ErrorPayload awaitAck(String id, RequestEnvelope envelope)
             throws IOException, InterruptedException, com.example.hive.protocol.ProtocolException {
         CountDownLatch latch = new CountDownLatch(1);
@@ -241,9 +309,44 @@ public final class TcpHiveClient implements HiveClient {
         try {
             send(envelope);
             if (!latch.await(5, TimeUnit.SECONDS)) {
-                throw new IOException("Le serveur n'a pas répondu à " + envelope.getType() + ".");
+                throw new IOException("Le serveur n'a pas repondu à " + envelope.getType() + ".");
             }
             return error[0];
+        } finally {
+            pending.remove(id);
+        }
+    }
+
+    /** Requete synchrone utilisée pour le handshake de telechargement. */
+    private <T> T awaitRequest(String type, Object payload, Class<T> clazz)
+            throws IOException, InterruptedException, com.example.hive.protocol.ProtocolException {
+        String id = "c-" + ids.incrementAndGet();
+        CountDownLatch latch = new CountDownLatch(1);
+        AtomicReference<T> value = new AtomicReference<>();
+        final ErrorPayload[] error = new ErrorPayload[1];
+        pending.put(id, new Pending() {
+            @Override public void deliver(ResponseEnvelope env) {
+                try {
+                    value.set(ProtocolJson.fromJsonElement(env.getPayload(), clazz));
+                } catch (Exception e) {
+                    error[0] = new ErrorPayload("INTERNAL", e.getMessage());
+                }
+                latch.countDown();
+            }
+            @Override public void fail(ErrorPayload e) {
+                error[0] = e;
+                latch.countDown();
+            }
+        });
+        try {
+            send(RequestEnvelope.of(type, id, payload));
+            if (!latch.await(10, TimeUnit.SECONDS)) {
+                throw new IOException("Le serveur n'a pas repondu à " + type + ".");
+            }
+            if (error[0] != null) {
+                throw new IOException(error[0].getCode() + " : " + error[0].getMessage());
+            }
+            return value.get();
         } finally {
             pending.remove(id);
         }
@@ -252,7 +355,7 @@ public final class TcpHiveClient implements HiveClient {
     private synchronized void send(RequestEnvelope envelope) throws IOException,
             com.example.hive.protocol.ProtocolException {
         if (out == null) {
-            throw new IOException("Connexion non établie.");
+            throw new IOException("Connexion non etablie.");
         }
         FrameCodec.writeFrame(out, Frame.json(ProtocolJson.toJson(envelope)));
     }
@@ -270,13 +373,30 @@ public final class TcpHiveClient implements HiveClient {
                     }
                     continue;
                 }
+                if (frame.getType() == com.example.hive.protocol.FrameType.FILE_CHUNK) {
+                    int transferId = frame.getTransferId();
+                    byte[] chunk = frame.getPayload();
+                    synchronized (downloads) {
+                        DownloadSession session = downloads.get(transferId);
+                        if (session == null) {
+                            List<byte[]> buffered = earlyChunks.computeIfAbsent(
+                                    transferId, key -> new ArrayList<>());
+                            if (buffered.size() < 64) {
+                                buffered.add(chunk);
+                            }
+                        } else {
+                            acceptChunk(session, chunk);
+                        }
+                    }
+                    continue;
+                }
                 if (frame.getType() != com.example.hive.protocol.FrameType.JSON) {
                     continue;
                 }
                 ResponseEnvelope env = ProtocolJson.fromJson(
                         frame.getJsonText(), ResponseEnvelope.class);
                 if (env.getReplyTo() == null) {
-                    continue; // événement serveur : ignoré pour l'instant
+                    continue; // evenement serveur : ignore pour l'instant
                 }
                 Pending p = pending.remove(env.getReplyTo());
                 if (p != null) {

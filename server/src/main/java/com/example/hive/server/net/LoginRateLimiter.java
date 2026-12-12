@@ -4,7 +4,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Limite les tentatives d'authentification échouées par matricule/adresse IP.
+ * Limite les tentatives d'authentification echouees par matricule/adresse IP.
  */
 public class LoginRateLimiter {
 

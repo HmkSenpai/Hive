@@ -41,7 +41,7 @@
                 android:textSize="14sp" android:clickable="true" android:focusable="true" />
         </LinearLayout>
 
-        <!-- Pile de cartes : les cartes noires sont ajoutées par le code, derrière les deux cartes grises. -->
+        <!-- Pile de cartes : les cartes noires sont ajoutees par le code, derrière les deux cartes grises. -->
         <FrameLayout android:id="@+id/pinnedStack" android:layout_width="match_parent"
             android:layout_height="185dp">
             <View android:layout_width="312dp" android:layout_height="168dp"
@@ -59,7 +59,7 @@
             android:layout_width="match_parent" android:layout_height="7dp"
             android:gravity="center_horizontal" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
 
-        <!-- Ce groupe se fige en haut de l'écran dès que son haut atteint le haut du ScrollView. -->
+        <!-- Ce groupe se fige en haut de l'ecran dès que son haut atteint le haut du ScrollView. -->
         <LinearLayout android:id="@+id/annoncesHeader" android:orientation="vertical"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:background="@color/white" android:elevation="4dp">
