@@ -113,6 +113,7 @@ public class RequestDispatcher {
                 case MessageType.AUTH_LOGIN -> DispatchResult.of(handleLogin(conn, state, id, payload));
                 case MessageType.AUTH_ACTIVATE -> DispatchResult.of(handleActivate(conn, state, id, payload));
                 case MessageType.AUTH_RESUME -> DispatchResult.of(handleResume(conn, state, id, payload));
+                case MessageType.USER_LOOKUP -> DispatchResult.of(handleUserLookup(id, payload));
                 case MessageType.AUTH_LOGOUT -> {
                     requireAuth(state);
                     yield DispatchResult.of(handleLogout(conn, state, id));
@@ -222,6 +223,27 @@ public class RequestDispatcher {
                         config.getChunkSize(),
                         config.getMaxFileSize(),
                         System.currentTimeMillis()));
+    }
+
+    /** Recherche publique et limitée d'un matricule (pas de mot de passe, pas de jeton). */
+    private ResponseEnvelope handleUserLookup(String id, JsonObject payload)
+            throws ProtocolException, SQLException, ServerException {
+        AuthPayloads.LookupRequest req = ProtocolJson.fromJsonElement(
+                payload, AuthPayloads.LookupRequest.class);
+        if (req == null || isBlank(req.matricule)) {
+            throw new ServerException(ErrorCode.BAD_REQUEST, "Matricule requis.");
+        }
+        AuthRepository.LookupResult found = authRepo.lookupPublic(req.matricule.trim());
+        AuthPayloads.LookupResponse response = new AuthPayloads.LookupResponse();
+        response.found = found.found;
+        response.matricule = found.matricule;
+        response.nom = found.nom;
+        response.prenom = found.prenom;
+        response.filiere = found.filiere;
+        response.niveau = found.niveau;
+        response.salle = found.salle;
+        response.activated = found.activated;
+        return ResponseEnvelope.ok(MessageType.USER_LOOKUP, id, response);
     }
 
     private ResponseEnvelope handleLogin(

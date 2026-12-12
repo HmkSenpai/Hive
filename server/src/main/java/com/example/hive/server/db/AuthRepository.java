@@ -45,6 +45,62 @@ public class AuthRepository {
         return db.query(conn -> findUserByColumn(conn, "matricule", matricule));
     }
 
+    /** Informations publiques d'un étudiant, sans mot de passe ni jeton (USER_LOOKUP). */
+    public static final class LookupResult {
+        public final boolean found;
+        public final String matricule;
+        public final String nom;
+        public final String prenom;
+        public final String filiere;
+        public final String niveau;
+        public final String salle;
+        public final boolean activated;
+
+        private LookupResult(boolean found, String matricule, String nom, String prenom,
+                             String filiere, String niveau, String salle, boolean activated) {
+            this.found = found;
+            this.matricule = matricule;
+            this.nom = nom;
+            this.prenom = prenom;
+            this.filiere = filiere;
+            this.niveau = niveau;
+            this.salle = salle;
+            this.activated = activated;
+        }
+
+        static LookupResult notFound() {
+            return new LookupResult(false, null, null, null, null, null, null, false);
+        }
+    }
+
+    public LookupResult lookupPublic(String matricule) throws SQLException {
+        if (matricule == null || matricule.isBlank()) {
+            return LookupResult.notFound();
+        }
+        return db.query(conn -> {
+            String sql = """
+                    SELECT u.matricule, u.nom, u.prenom, u.activated,
+                           f.code AS filiere_code, s.code AS salle_code, s.niveau AS niveau
+                    FROM users u
+                    LEFT JOIN filieres f ON f.id = u.filiere_id
+                    LEFT JOIN salles s ON s.id = u.salle_id
+                    WHERE u.matricule = ?
+                    """;
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, matricule.trim());
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (!rs.next()) {
+                        return LookupResult.notFound();
+                    }
+                    return new LookupResult(true,
+                            rs.getString("matricule"), rs.getString("nom"), rs.getString("prenom"),
+                            rs.getString("filiere_code"), rs.getString("niveau"),
+                            rs.getString("salle_code"), rs.getInt("activated") != 0);
+                }
+            }
+        });
+    }
+
     public UserRecord findById(long userId) throws SQLException {
         return db.query(conn -> findUserById(conn, userId));
     }
