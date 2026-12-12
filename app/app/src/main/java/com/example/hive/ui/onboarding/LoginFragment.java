@@ -25,6 +25,11 @@ public final class LoginFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_login, container, false);
         ((ProgressHeaderView) view.findViewById(R.id.progress)).setProgress(60, true);
+        view.findViewById(R.id.btnBack).setOnClickListener(v -> {
+            if (getActivity() instanceof OnboardingListener) {
+                ((OnboardingListener) getActivity()).onBack();
+            }
+        });
 
         OnboardingActivity activity = (OnboardingActivity) requireActivity();
         String matricule = activity.getMatricule();
@@ -49,7 +54,7 @@ public final class LoginFragment extends Fragment {
                         @Override public void onError(ErrorPayload error) {
                             if ("ACTIVATION_REQUIRED".equals(error.getCode())
                                     && getActivity() instanceof OnboardingListener) {
-                                ((OnboardingListener) getActivity()).onActivationRequired();
+                                ((OnboardingListener) getActivity()).onActivationRequired(matricule);
                             } else {
                                 errorText.setText(getString(R.string.onb_error, error.getMessage()));
                             }

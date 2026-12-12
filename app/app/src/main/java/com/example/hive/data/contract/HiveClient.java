@@ -12,6 +12,8 @@ public interface HiveClient {
 
     void hello(ResultCallback<AuthPayloads.HelloResponse> callback);
 
+    void lookup(String matricule, ResultCallback<AuthPayloads.LookupResponse> callback);
+
     void login(String matricule, String password, ResultCallback<AuthPayloads.AuthResponse> callback);
 
     void activate(String matricule, String newPassword,

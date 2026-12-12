@@ -43,48 +43,63 @@ public final class OnboardingActivity extends AppCompatActivity implements Onboa
                             startHome();
                         }
                         @Override public void onError(ErrorPayload error) {
-                            show(new IntroFragment());
+                            show(new IntroFragment(), false);
                         }
                     });
         } else {
-            show(new IntroFragment());
+            show(new IntroFragment(), false);
         }
     }
 
-    private void show(Fragment fragment) {
-        getSupportFragmentManager().beginTransaction()
+    private void show(Fragment fragment, boolean addToBack) {
+        androidx.fragment.app.FragmentTransaction tx = getSupportFragmentManager()
+                .beginTransaction()
                 .setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left,
                         R.anim.fade_in, R.anim.fade_in)
-                .replace(R.id.onboardingContainer, fragment)
-                .commit();
+                .replace(R.id.onboardingContainer, fragment);
+        if (addToBack) {
+            tx.addToBackStack(null);
+        }
+        tx.commit();
     }
 
     HiveClient getHiveClient() { return client; }
     String getMatricule() { return matricule; }
 
-    @Override public void onIntroContinue() { show(new ServerFragment()); }
+    @Override public void onIntroContinue() { show(new ServerFragment(), true); }
 
     @Override
     public void onServerConnected(String address) {
         serverAddress = address;
         client.close();
         client = new TcpHiveClient(address);
-        show(new MatriculeFragment());
+        show(new MatriculeFragment(), true);
     }
 
     @Override public void onMatriculeFound(String value) {
         matricule = value;
-        show(new LoginFragment());
+        show(new LoginFragment(), true);
     }
 
-    @Override public void onActivationRequired() { show(new ActivationFragment()); }
+    @Override public void onActivationRequired(String value) {
+        matricule = value;
+        show(new ActivationFragment(), true);
+    }
 
     @Override public void onLoginSuccess(AuthPayloads.AuthResponse result) {
         auth = result;
-        show(new ProfileFragment());
+        show(new ProfileFragment(), true);
     }
 
-    @Override public void onChangeServer() { show(new ServerFragment()); }
+    @Override public void onChangeServer() { show(new ServerFragment(), true); }
+
+    @Override public void onBack() {
+        if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+            getSupportFragmentManager().popBackStackImmediate();
+        } else {
+            show(new IntroFragment(), false);
+        }
+    }
 
     @Override
     public void onProfileDone(String pseudo) {

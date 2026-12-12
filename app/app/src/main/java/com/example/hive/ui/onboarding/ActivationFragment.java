@@ -25,6 +25,11 @@ public final class ActivationFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_activation, container, false);
         ((ProgressHeaderView) view.findViewById(R.id.progress)).setProgress(90, true);
+        view.findViewById(R.id.btnBack).setOnClickListener(v -> {
+            if (getActivity() instanceof OnboardingListener) {
+                ((OnboardingListener) getActivity()).onBack();
+            }
+        });
         EditText password = view.findViewById(R.id.passwordInput);
         EditText confirm = view.findViewById(R.id.passwordConfirm);
         TextView errorText = view.findViewById(R.id.activationError);

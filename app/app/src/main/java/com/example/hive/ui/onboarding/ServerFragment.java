@@ -26,6 +26,11 @@ public final class ServerFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_server, container, false);
         ((ProgressHeaderView) view.findViewById(R.id.progress)).setProgress(20, true);
+        view.findViewById(R.id.btnBack).setOnClickListener(v -> {
+            if (getActivity() instanceof OnboardingListener) {
+                ((OnboardingListener) getActivity()).onBack();
+            }
+        });
 
         ImageView loader = view.findViewById(R.id.hexLoader);
         ObjectAnimator animator = ObjectAnimator.ofFloat(loader, "alpha", 1f, 0.45f, 1f);

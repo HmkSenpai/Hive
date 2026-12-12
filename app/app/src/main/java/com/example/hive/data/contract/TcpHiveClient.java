@@ -95,6 +95,13 @@ public final class TcpHiveClient implements HiveClient {
     }
 
     @Override
+    public void lookup(String matricule,
+                       ResultCallback<AuthPayloads.LookupResponse> callback) {
+        request(MessageType.USER_LOOKUP, new AuthPayloads.LookupRequest(matricule),
+                AuthPayloads.LookupResponse.class, callback);
+    }
+
+    @Override
     public void login(String matricule, String password,
                       ResultCallback<AuthPayloads.AuthResponse> callback) {
         request(MessageType.AUTH_LOGIN, new AuthPayloads.LoginRequest(matricule, password),
